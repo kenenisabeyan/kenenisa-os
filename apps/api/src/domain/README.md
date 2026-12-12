@@ -1,7 +1,15 @@
 <div align="center">
 
+<a href="../../../../docs/architecture/README.md">
+  <img src="../../../../docs/assets/architecture-event-cascade.svg" alt="KENENISA OS Internal Cascade and Domain Event Bus Architecture" width="100%" />
+</a>
+
+<br />
+
 [![API Workspace](https://img.shields.io/badge/←_apps/api-0F172A?style=for-the-badge)](../../README.md)
-[![Domain Boundaries](https://img.shields.io/badge/Domain_Boundaries-3AB1EC?style=for-the-badge)](../../../../docs/architecture/domain-boundaries.md)
+[![Architecture Hub](https://img.shields.io/badge/Architecture-3AB1EC?style=for-the-badge)](../../../../docs/architecture/README.md)
+[![AI Core](https://img.shields.io/badge/AI_Core-A855F7?style=for-the-badge)](./intelligence/README.md)
+[![Cascades](https://img.shields.io/badge/Cascades-22C55E?style=for-the-badge)](./integration/README.md)
 
 </div>
 
@@ -11,21 +19,21 @@ Every business capability in `@kenenisa-os/api` lives as an isolated vertical do
 
 ---
 
-## 📐 Standard Slice Anatomy
+## 📐 Architectural Dependency Direction
 
-Each domain follows clean separation of concerns:
-
-```text
-<domain>/
-├── <domain>.routes.ts       # Express router bindings + requireAuth + Zod validate()
-├── <domain>.controller.ts   # HTTP request extraction + sendSuccess() formatting
-├── <domain>.service.ts      # Business invariants, userId scoping & Prisma orchestration
-└── (sub-engines)            # Pure algorithms (e.g., next-best-action, grounded AI engine)
+```mermaid
+flowchart LR
+    Routes["Express Routes<br/>(requireAuth + Zod)"] --> Ctrl["Controller<br/>(HTTP Extract & Format)"]
+    Ctrl --> Svc["Domain Service<br/>(Invariants & userId Scope)"]
+    Svc --> Prisma["Prisma Client<br/>(Perf + Cold Retry)"]
+    Svc --> Cascade["InternalCascadeService<br/>& DomainEventBus"]
+    Cascade --> Auto["AutomationEngineService<br/>(Max Depth 3)"]
 ```
 
-### Architectural Invariants
-- **Pure Domain Rules Enforced**: Circular dependency rejection (Tasks DAG), non-overlapping TimeBlock math (`startAt < endAt`), GPA/course evaluation, and deterministic 100-point NBA scoring live in testable services with zero controller bleed.
-- **Mandatory Multi-Tenant Ownership**: Every query & mutation requires explicit `userId` ownership filtering before modifying state.
+### Module Anatomy & Boundary Invariants
+- **Strict Layering**: `Routes → Controller → Service → Cascade / Prisma`. Controllers never access `prisma` directly, and services never touch HTTP `req`/`res`.
+- **Mandatory Multi-Tenant Ownership**: Every query & mutation requires explicit `userId` ownership filtering before reading or modifying state.
+- **Pure Domain Algorithms**: Circular dependency detection (Tasks DAG), non-overlapping TimeBlock checks (`startAt < endAt`), and deterministic 100-point NBA scoring remain 100% unit-testable.
 
 ---
 
@@ -33,9 +41,9 @@ Each domain follows clean separation of concerns:
 
 | Strategic & Execution | Planning & Time | Mastery & Growth | Intelligence & Platform |
 | :--- | :--- | :--- | :--- |
-| `workstreams/` | `planning/` | `academics/` | `intelligence/` (`context`, `memory`, `tools`, `safety`, `provider`) |
-| `goals/` | `results/` (`.xlsx` Export) | `graduation/` | `automation/` (Event Bus Rules) |
-| `projects/` | `reviews/` (Weekly Retro) | `learning/` | `integration/` (Cascade & External Sync) |
+| `workstreams/` | `planning/` | `academics/` | [`intelligence/`](./intelligence/README.md) (`context`, `memory`, `tools`, `safety`, `provider`) |
+| `goals/` | `results/` (`.xlsx` Export) | `graduation/` | [`automation/`](./automation/README.md) (`DomainEventBus` + Rule Engine) |
+| `projects/` | `reviews/` (Weekly Retro) | `learning/` | [`integration/`](./integration/README.md) (`InternalCascadeService` + Adapters) |
 | `milestones/` | `analytics/` | `skills/` | `auth/` (Argon2id + Sessions + Recovery) |
-| `tasks/` (DAG Blocker Safe) | — | `evidence/` | `users/` (Owner / Admin RBAC) |
+| `tasks/` (DAG Blocker Safe) | — | `evidence/` | `users/` (`OWNER` / `ADMIN` / `USER` RBAC) |
 | `dashboard/` (NBA Engine) | — | `opportunities/` | — |
