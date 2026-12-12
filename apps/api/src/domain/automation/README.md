@@ -14,7 +14,7 @@
 
 # ⚡ Automation Engine & Domain Event Bus
 
-Asynchronous, loop-protected reactive rule engine initialized cleanly on server boot inside [`src/server.ts`](../../../server.ts).
+Asynchronous, loop-protected reactive rule engine initialized cleanly on server boot inside [`src/server.ts`](../../server.ts).
 
 ---
 

@@ -90,7 +90,27 @@ Task Execution (Task DAG + NBA)
 </div>
 
 <details>
-<summary><strong>📐 Interactive Mermaid Topology — Request, Domain Services & Data Flow</strong></summary>
+<summary><strong>📐 Interactive Architectural Views — C4 Cloud Topology, Request Pipeline, Event Cascades &amp; Mermaid Topology</strong></summary>
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/architecture-c4-context.svg" alt="C4 Cloud Context Topology" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/architecture-request-lifecycle.svg" alt="Request Lifecycle and Server-Timing Telemetry" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/architecture-event-cascade.svg" alt="Internal Cascade and Domain Event Bus" width="100%" />
+</div>
+
+<br />
 
 ```mermaid
 flowchart LR
@@ -112,6 +132,8 @@ flowchart LR
     Prisma --> PG[("🐘 PostgreSQL 16+<br/>Neon Cloud / Docker")]
     Ops --> AI["🤖 AI Provider Factory<br/>Gemini • OpenAI • Grounded Engine"]
 ```
+
+- Full system architecture, state machines, sequence diagrams &amp; invariant contracts live in **[`docs/architecture/README.md`](./docs/architecture/README.md)**.
 
 </details>
 
@@ -340,7 +362,10 @@ npm run format:check               # Verifies Prettier formatting consistency
 | :--- | :--- | :--- |
 | **`apps/api`** | Express Modular Monolith • 21 Domain Modules • Neon Retry &amp; `Server-Timing` | [Backend README](./apps/api/README.md) |
 | &nbsp;&nbsp;↳ `prisma/` | 46 Prisma Models • 30 Enums • Migrations &amp; Seeding | [Schema README](./apps/api/prisma/README.md) |
+| &nbsp;&nbsp;↳ `src/middleware/` | Helmet, CORS, 3-Tier Rate Limits, `AsyncLocalStorage`, Auth &amp; Zod | [Middleware README](./apps/api/src/middleware/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/intelligence/` | AI Context Builder • Gemini/OpenAI/Grounded • `PROPOSE → CONFIRM` | [AI Core README](./apps/api/src/domain/intelligence/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/integration/` | Bidirectional DAG/Rollup Cascades &amp; GitHub/Google Sync Adapters | [Integration README](./apps/api/src/domain/integration/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/automation/` | Typed `DomainEventBus` (`MAX_CASCADE_DEPTH = 3`) &amp; Rule Engine | [Automation README](./apps/api/src/domain/automation/README.md) |
 | **`apps/web`** | React 19 + Vite 5 + Router v7 + Tailwind v3 (33 Pages • 19 Features) | [Frontend README](./apps/web/README.md) |
 | &nbsp;&nbsp;↳ `src/components/` | UI Primitives • `PageAiCopilot` • `PerformanceInspectorModal` | [Components README](./apps/web/src/components/README.md) |
 | &nbsp;&nbsp;↳ `e2e/` | 10 Playwright Full-Stack User Flow Specs | [E2E README](./apps/web/e2e/README.md) |
