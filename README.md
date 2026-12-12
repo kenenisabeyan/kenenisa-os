@@ -1,240 +1,324 @@
 <div align="center">
 
-# ⚡ KENENISA OS
-### *Autonomous Personal Engineering & Career Operating System*
+<a href="https://kenenisa-os.vercel.app">
+  <img src="./docs/assets/hero-banner.svg" alt="KENENISA OS — Autonomous Personal Engineering & Career Operating System" width="100%" />
+</a>
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React 19](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16+-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![Prisma ORM](https://img.shields.io/badge/Prisma-6.19-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-v3-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Vitest](https://img.shields.io/badge/Tests-109%20Passing-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
-[![Argon2id](https://img.shields.io/badge/Security-Argon2id%20%2B%20HttpOnly-8B5CF6?style=for-the-badge&logo=shield&logoColor=white)](#-security--authentication)
+<br />
+<br />
 
-<br/>
+[![Live App](https://img.shields.io/badge/LIVE_PLATFORM-kenenisa--os.vercel.app-3AB1EC?style=for-the-badge&logo=vercel&logoColor=white)](https://kenenisa-os.vercel.app)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.5+-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React 19](https://img.shields.io/badge/React-19.0-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![Express API](https://img.shields.io/badge/Express-4.21-0F172A?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![Prisma 6.19](https://img.shields.io/badge/Prisma-6.19.3-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon_16+-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Tests](https://img.shields.io/badge/Tests-21_API_%2B_12_Web_Suites-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--quality-gates)
 
-**A mission-critical, production-grade personal operating system built to orchestrate all dimensions of high-velocity engineering, academic mastery, career progression, learning graphs, and AI intelligence.**
+<br />
 
-[Explore Architecture](#-system-architecture--executive-overview) • [Core Capabilities](#-core-capabilities--features) • [Quick Start](#-quick-start--installation) • [Security & Auth](#-security--authentication-architecture) • [Documentation](#-engineering-documentation)
+**Enterprise-architected personal execution platform built to unify academic mastery, software engineering delivery, multi-horizon capacity planning, career pipeline orchestration, and grounded AI synthesis in one deterministic system.**
 
----
+<p>
+  <a href="#-operating-loop--hierarchy">Operating Loop</a> &nbsp;•&nbsp;
+  <a href="#-system-architecture">Architecture</a> &nbsp;•&nbsp;
+  <a href="#-the-7-strategic-workstreams">Workstreams</a> &nbsp;•&nbsp;
+  <a href="#-core-execution-engines">Core Engines</a> &nbsp;•&nbsp;
+  <a href="#-ai-intelligence--safety-core">AI Core</a> &nbsp;•&nbsp;
+  <a href="#-security--auth-architecture">Security</a> &nbsp;•&nbsp;
+  <a href="#-quick-start--deployment">Quick Start</a> &nbsp;•&nbsp;
+  <a href="./docs/README.md">Docs Portal</a>
+</p>
 
 </div>
 
-<br/>
+---
 
-## 🏛️ System Architecture & Executive Overview
+## ⚡ Executive Overview
 
-**KENENISA OS** is not a generic to-do list or lightweight hobby template. It is an **enterprise-architected, deterministic personal execution platform** tailored for senior engineers, academic researchers, and ambitious builders. 
+Most productivity tools fail engineers because they scatter context across disconnected notes, static checklists, and unverified schedules. **KENENISA OS** solves this with a strict relational **6-tier execution hierarchy**, **zero-contradictory-state domain modeling**, and **deterministic decision scoring** across **46 Prisma models**, **21 Express domain modules**, and **33 React application screens**.
 
-It synthesizes strategic planning, capacity scheduling, directed acyclic graph (DAG) task dependencies, continuous evidence tracking, career opportunities, and an AI intelligence core into a single cohesive system.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>🎯 Deterministic First, AI Second</strong><br />
+      Core priorities, Next Best Action ranking, dependency cycles, and capacity math run via auditable TypeScript formulas — never opaque heuristics.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🧱 Modular Monolith Monorepo</strong><br />
+      Clean boundary isolation between <code>apps/web</code>, <code>apps/api</code>, and <code>packages/shared</code> guarantees end-to-end Zod + TypeScript contract safety.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>⏱️ Microsecond Observability</strong><br />
+      Built-in <code>X-Request-ID</code> tracing, Pino structured logging, and real-time <code>Server-Timing</code> headers expose API &amp; DB query latency on every call.
+    </td>
+    <td width="50%" valign="top">
+      <strong>🛡️ Zero-Trust Personal Core</strong><br />
+      <code>Argon2id</code> memory-hard hashing, <code>SHA-256</code> hashed cookie sessions, strict <code>userId</code> Anti-IDOR scoping, and two-phase AI action confirmation.
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🔄 Operating Loop & Hierarchy
+
+<div align="center">
+  <img src="./docs/assets/operating-loop.svg" alt="6-Tier Operating Loop and Closed-Loop Execution" width="100%" />
+</div>
+
+One piece of engineering work updates the entire operating system simultaneously without manual duplicate entry:
+
+```text
+Task Execution (Task DAG + NBA)
+  ├── Updates Daily/Weekly Capacity (Planning & TimeBlock Engine)
+  ├── Advances Skill Mastery & Learning Minutes (Skill Graph)
+  ├── Attaches Proof-of-Work URLs & Commits (Evidence Engine)
+  ├── Feeds Completion Velocity & .xlsx Snapshots (Analytics & Results Engine)
+  └── Synthesizes Grounded Weekly Review Context (Review + Intelligence Core)
+```
+
+---
+
+## 🏛️ System Architecture
+
+<div align="center">
+  <img src="./docs/assets/architecture-blueprint.svg" alt="KENENISA OS Modular Monolith Architecture Blueprint" width="100%" />
+</div>
+
+<details>
+<summary><strong>📐 Interactive Mermaid Topology — Request, Domain Services & Data Flow</strong></summary>
 
 ```mermaid
-graph TD
-    User([👤 Engineer / Owner]) -->|Secured HttpOnly Session| WebUI["🖥️ Modern React 19 Frontend<br/>(Vite + Tailwind CSS)"]
-    WebUI -->|RESTful APIs / X-Request-ID| APIGateway["⚙️ Express API Gateway<br/>(Rate Limiting + Zod Validation)"]
-    
-    subgraph "Core Domain Services"
-        APIGateway --> AuthSvc["🔒 Auth & Session Service<br/>(Argon2id + SHA-256)"]
-        APIGateway --> PlanSvc["📅 Planning & Capacity Engine<br/>(Daily / Weekly / Workblocks)"]
-        APIGateway --> TaskSvc["⚡ Task & DAG Dependency Engine<br/>(Topological Resolution)"]
-        APIGateway --> LearnSvc["🧠 Skill Graph & Evidence Engine<br/>(Retrospectives & Milestones)"]
-        APIGateway --> AISvc["🤖 Intelligence Core Engine<br/>(Context Injection + Safety Guard)"]
+flowchart LR
+    User([👤 Owner / Engineer]) -->|HttpOnly Cookie / CORS| WebUI["🖥️ React 19 SPA<br/>Vite + Tailwind + Router v7"]
+    WebUI -->|Zod Contracts| Shared["📦 @kenenisa-os/shared<br/>DTOs • Schemas • Constants"]
+    WebUI -->|REST /api/v1 + X-Request-ID| Gateway["⚙️ Express API Gateway<br/>Helmet • RateLimit • Pino • Server-Timing"]
+
+    subgraph Monolith ["21 Modular Monolith Domain Services"]
+        direction TB
+        Strat["🎯 Strategy & DAG Engine<br/>Workstreams • Goals • Projects • Milestones • Tasks • NBA"]
+        Plan["📅 Multi-Horizon Planning<br/>Year / Month / Week / Day • TimeBlocks • Outcomes"]
+        Growth["🎓 Mastery & Career<br/>ASTU Academics • Graduation • Learning • Skills • Evidence • Opportunities"]
+        Ops["📊 Intelligence & Ops<br/>Analytics • Results .xlsx • Reviews • Automation • Integrations • AI Core"]
     end
-    
-    AuthSvc & PlanSvc & TaskSvc & LearnSvc & AISvc --> PrismaORM["🔷 Prisma ORM Layer"]
-    PrismaORM --> NeonDB[("🐘 PostgreSQL Database<br/>(High-Performance Cloud DB)")]
+
+    Gateway --> Strat & Plan & Growth & Ops
+    Shared -.->|Shared Validation| Gateway
+    Strat & Plan & Growth & Ops --> Prisma["🔷 Prisma ORM v6.19.3<br/>Query Perf Instrumentation"]
+    Prisma --> PG[("🐘 PostgreSQL 16+<br/>Neon Cloud / Docker")]
+    Ops --> AI["🤖 AI Provider Factory<br/>Gemini • OpenAI • Grounded Engine"]
 ```
 
----
-
-## 💎 The 7 Core Strategic Workstreams
-
-KENENISA OS organizes life, code, and career execution into 7 primary structural workstreams:
-
-| # | Workstream | Primary Scope & Focus | Priority Weight |
-| :-: | :--- | :--- | :-: |
-| 🎓 | **ASTU / Graduation** | 5th-year engineering coursework, assignments, capstones & exams | `10 / 10` |
-| 💻 | **Full-Stack Engineering** | High-concurrency web architecture, distributed systems & cloud | `9 / 10` |
-| 🤖 | **AI Engineering** | Autonomous agents, RAG pipelines, fine-tuning & ML research | `8 / 10` |
-| 🚀 | **EDOT SaaS** | Commercial software platforms, educational tools & product scaling | `7 / 10` |
-| 📊 | **Management & Leadership**| Agile frameworks, engineering management & executive roadmap execution | `6 / 10` |
-| 💼 | **Freelancing** | High-value client consulting, contracts & enterprise delivery | `5 / 10` |
-| 🌐 | **Personal Brand** | Technical writing, open-source impact & developer presence | `4 / 10` |
+</details>
 
 ---
 
-## ✨ Core Capabilities & Features
+## 💎 The 7 Strategic Workstreams
 
-### 1. 🎯 Next Best Action (NBA) Engine
-* **Deterministic Scoring Algorithm**: Evaluates priority weights, blocking dependencies, deadlines, and current capacity to determine the single highest-leverage task for right now.
-* **DAG Dependency Resolution**: Enforces topological ordering (`BLOCKS` / `BLOCKED_BY`) so you never attempt a task with unfulfilled prerequisites.
+Bootstrapped identically by [`apps/api/prisma/seed.ts`](./apps/api/prisma/seed.ts), every initiative maps cleanly to a weighted strategic pillar:
 
-### 2. 📅 Strategic Planning & Capacity Engine
-* **Available vs. Planned Capacity**: Compares daily 480-minute (8h) and weekly 2,400-minute (40h) work capacities with planned time blocks.
-* **Conflict & Over-Allocation Detection**: Automatic warning banners when tasks exceed available energy/time buffers.
-* **Time Blocking**: Live visual calendar blocks with state machines (`PLANNED`, `IN_PROGRESS`, `COMPLETED`, `INTERRUPTED`).
-
-### 3. 🧠 Skill Graph & Evidence Engine
-* **Skill Matrix**: Dynamic proficiency tracker (`NOVICE` &rarr; `EXPERT`) with target mastery timelines.
-* **Verified Evidence Linker**: Link GitHub PRs, live URLs, deployed prototypes, and research notes to skills and milestone completions.
-* **Weekly Retrospectives**: Structured weekly reviews capturing wins, retrospective learnings, and auto-generated action plans.
-
-### 4. 🤖 AI Intelligence Core
-* **Context Engine**: Gathers active workstreams, daily plans, upcoming deadlines, and user memory into structured LLM system prompts.
-* **Provider Abstraction**: Multi-provider support (OpenAI `gpt-4o-mini`, Anthropic, or zero-cost local `MockAIProvider`).
-* **Prompt-Injection Defense**: Sanitizes user queries and implements the **Action Confirmation Protocol** before triggering destructive actions.
-
-### 5. 📊 Real-Time Analytics & Excel Intelligence
-* **Productivity Velocity**: Completion rate tracking across workstreams, time utilization curves, and longitudinal trend lines.
-* **Spreadsheet Export**: Direct streaming export of comprehensive monthly and yearly reports in `.xlsx` binary format with auto-styled columns.
+| # | Workstream | Slug | Strategic Focus | Weight |
+| :-: | :--- | :--- | :--- | :-: |
+| 🎓 | **ASTU / Graduation** | `astu-graduation` | 5th-year coursework, capstone delivery, academic exams & CGPA mastery | **`10 / 10`** |
+| 💻 | **Full-Stack Engineering** | `fullstack-engineering` | Production web architecture, monorepo design & distributed systems | **`9 / 10`** |
+| 🤖 | **AI Engineering** | `ai-engineering` | LLM pipelines, grounded reasoning engines, agents & ML systems | **`8 / 10`** |
+| 🚀 | **EDOT** | `edot` | Commercial SaaS engineering, digital education tools & product scaling | **`7 / 10`** |
+| 📊 | **Management** | `management` | Agile systems, roadmap governance & engineering leadership studies | **`6 / 10`** |
+| 💼 | **Freelancing** | `freelancing` | High-value client consulting, contracts & commercial delivery | **`5 / 10`** |
+| 🌐 | **Personal Brand** | `personal-brand` | Technical writing, open-source presence & verified artifact publishing | **`4 / 10`** |
 
 ---
 
-## 🔒 Security & Authentication Architecture
+## ⚙️ Core Execution Engines
 
-Security in KENENISA OS is engineered to strict OWASP standards:
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>1. 🎯 Next Best Action (NBA) Engine</h4>
+      <p>Evaluates unblocked <code>READY</code> and <code>IN_PROGRESS</code> tasks using a transparent <strong>100-point scoring formula</strong> paired with a <strong>DFS/DAG dependency resolver</strong> so circular blockers can never be committed.</p>
+      <sub><a href="./docs/architecture/next-best-action.md">Read NBA Architecture →</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4>2. 📅 4-Horizon Planning & Capacity Engine</h4>
+      <p>Connects <code>YearPlan → MonthPlan → WeeklyPlan → DailyPlan</code> with collision-checked <code>TimeBlock</code> scheduling, daily/weekly minute budgets, and outcome verification states.</p>
+      <sub><a href="./docs/architecture/capacity-engine.md">Read Capacity Engine →</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>3. 🎓 ASTU Academics & Graduation Command</h4>
+      <p>Tracks 5th-year semesters, engineering courses, exam/assignment schedules, comprehension depth (<code>BEGINNER → EXPERT</code>), and target graduation countdown telemetry.</p>
+      <sub><a href="./apps/api/src/domain/graduation">Explore Graduation Domain →</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4>4. 🧠 Skill Graph, Evidence & Career Pipeline</h4>
+      <p>Links proof-of-work artifacts (GitHub repos, commits, deployments, certificates) directly to tasks, projects, skills, and opportunities (freelance, research, full-time).</p>
+      <sub><a href="./docs/api/opportunities.md">Explore Opportunities API →</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>5. 📊 Analytics & Styled Excel (.xlsx) Export</h4>
+      <p>Aggregates completion trends, time-allocation curves, and capacity utilization across periods — streaming formatted multi-sheet workbooks directly via <code>ExcelJS</code>.</p>
+      <sub><a href="./docs/excel-reporting.md">Read Reporting Spec →</a></sub>
+    </td>
+    <td width="50%" valign="top">
+      <h4>6. ⚡ Automation Bus & External Integrations</h4>
+      <p>Event-driven internal cascade triggers paired with integration bindings for <code>Google Calendar</code>, <code>Gmail</code>, <code>GitHub</code>, <code>Google Drive</code>, and custom webhooks.</p>
+      <sub><a href="./apps/api/src/domain/automation">Explore Automation Engine →</a></sub>
+    </td>
+  </tr>
+</table>
 
-```
-[Client Request] ──> [20 req / 15 min Rate Limiter] ──> [Zod Schema Validation]
-       │
-       ├──> Session Token ──> SHA-256 Hash Lookup in Database ──> User ID Isolation
-       │
-       └──> Password Management ──> Argon2id (Memory: 64MB, Iterations: 3)
-```
+<details>
+<summary><strong>🧮 Inspect Exact Deterministic NBA & Capacity Mathematical Formulas</strong></summary>
 
-- **Argon2id Password Hashing**: State-of-the-art cryptographic password protection (`$argon2id$...`).
-- **Cryptographic Session Tokens**: 256-bit random tokens transmitted via `HttpOnly`, `SameSite=Lax`, `Secure` cookies; only SHA-256 hashes stored in DB.
-- **Strict Anti-IDOR Scoping**: All database queries are explicitly partitioned by the authenticated `req.user.id`.
-- **Identity Self-Recovery**:
-  - **Forgot Password**: 6-digit numeric recovery verification code with automatic 15-minute expiration and cross-device session invalidation.
-  - **Forgot Email**: Name-based account discovery with instant 1-click clipboard copy and auto-fill sign-in.
-- **Audit Logging**: Comprehensive, sanitized security audit logs recording every `LOGIN_SUCCESS`, `LOGIN_FAILURE`, `LOGOUT`, and `PASSWORD_RESET`.
+#### Next Best Action 100-Point Scoring Model (`next-best-action.service.ts`)
+- **Priority Weight (`0–35 pts`)**: `P0` = `+35` | `P1` = `+27` | `P2` = `+18` | `P3` = `+9`
+- **Urgency / Due Date (`0–30 pts`)**: `Overdue` = `+30` | `Due Today` = `+25` | `Due Tomorrow` = `+18` | `Within 7d` = `+10`
+- **Strategic Alignment (`0–20 pts`)**: Workstream `priorityWeight` (up to `10`) + Project priority (`P0`=+10, `P1`=+7, `P2`=+5, `P3`=+2)
+- **Readiness Bonus (`0–10 pts`)**: Status `READY` with **0 unresolved `BLOCKS` dependencies** = `+10`
+- **Continuity Bonus (`0–5 pts`)**: Task already `IN_PROGRESS` = `+5`
+- **Deterministic Tie-Breaker**: `Total Score → Task Priority → Due Date (nulls last) → Project Priority → updatedAt → id`
+
+#### Non-Overlapping TimeBlock Invariant (`capacity-engine.md`)
+Two time blocks $A$ and $B$ collide if and only if:
+$$A.\text{startAt} < B.\text{endAt} \quad \land \quad A.\text{endAt} > B.\text{startAt}$$
+Server mutations reject overlaps with HTTP `400` (`TIME_BLOCK_CONFLICT`), preventing silent data corruption.
+
+</details>
 
 ---
 
-## 🚀 Quick Start & Installation
+## 🤖 AI Intelligence & Safety Core
 
-### Prerequisites
-- **Node.js**: v20.x or higher
-- **npm**: v10.x or higher
-- **PostgreSQL**: Local instance or Cloud Neon DB
+Implemented inside [`apps/api/src/domain/intelligence`](./apps/api/src/domain/intelligence), the Intelligence Core injects live database context and user memory without risking hallucinated mutations:
 
-### 1. Clone & Install
+| Layer | Implementation | Responsibility |
+| :--- | :--- | :--- |
+| **Provider Factory** | `GeminiProvider` → `OpenAIProvider` → `GroundedReasoningEngine` | Automatically selects live LLM or zero-cost DB-grounded synthesis |
+| **Context Service** | `ContextService` + `MemoryService` | Injects active tasks, workstreams, schedules, and long-term user preferences |
+| **Tool Registry** | `IntelligenceToolRegistry` | Read-only structured telemetry lookup & structured proposal generation |
+| **Safety Shield** | `IntelligenceSafetyService` | Input prompt sanitization + mandatory **Two-Phase `PROPOSE → CONFIRM`** protocol |
+| **Phase Profiler** | `performanceProfiler` | Tracks microsecond breakdown of Context, Inference, and DB execution |
+
+---
+
+## 🔐 Security & Auth Architecture
+
+<div align="center">
+  <img src="./docs/assets/security-shield.svg" alt="KENENISA OS Defense-in-Depth Security Pipeline" width="100%" />
+</div>
+
+- **Password Storage**: Memory-hard **Argon2id** hashing verified across auth flows (`$argon2id$...`).
+- **Session Model**: Cryptographically random 256-bit tokens sent via `HttpOnly`, `Secure`, `SameSite` cookies (`None` cross-origin in prod, `Lax` in dev); only `SHA-256` token hashes are persisted in PostgreSQL.
+- **Anti-IDOR & RBAC**: Every service query scopes explicitly to `req.user.id`, alongside administrative roles (`OWNER`, `ADMIN`, `USER`).
+- **Self-Recovery & Auditability**: Built-in `/forgot-email` lookup, `/forgot-password` recovery flow, and sanitized `AuditLog` persistence for every security event.
+
+---
+
+## 🚀 Quick Start & Deployment
+
+### Option A — Local Monorepo Workspace Setup
+
 ```bash
+# 1. Clone repository & install workspace dependencies
 git clone https://github.com/kenenisabeyan/kenenisa-os.git
 cd kenenisa-os
-
-# Install workspace dependencies across apps and shared packages
 npm install
-```
 
-### 2. Environment Configuration
-Copy the template and verify environment settings:
-```bash
+# 2. Configure environment variables
 cp .env.example .env
-```
+# Update DATABASE_URL in .env to your local PostgreSQL or Neon connection string
 
-Ensure your `DATABASE_URL` is configured in `apps/api/.env`:
-```env
-DATABASE_URL="postgresql://user:password@localhost:5432/kenenisa_os?schema=public"
-```
-
-### 3. Generate Database Client & Seed Owner Account
-```bash
-# Generate Prisma Client
+# 3. Generate Prisma Client, push/migrate schema & provision Owner account
 npm run db:generate --workspace=apps/api
-
-# Provision / Migrate Owner Account
+npm run db:migrate --workspace=apps/api
+npm run db:seed --workspace=apps/api
 npm run db:create-owner --workspace=apps/api
-```
 
-### 4. Run Development Servers
-```bash
-# Starts both Backend API (http://localhost:3000) and Frontend Web (http://localhost:5173)
+# 4. Boot both API (http://localhost:3000) & Web SPA (http://localhost:5173)
 npm run dev
 ```
 
----
+### Option B — Full-Stack Docker Compose
 
-## 🔑 Default Sign-In Credentials
+```bash
+# Database only (recommended for fast local hot-reload dev):
+docker compose -f docker/docker-compose.yml up postgres -d
 
-For local setup and initial access:
+# Full production stack (Postgres 16 + Express API + Nginx Web):
+docker compose -f docker/docker-compose.yml up --build -d
+```
 
-| Field | Default Value | Notes |
+<details>
+<summary><strong>🔑 Production Topology, Default Local Access & Key Environment Variables</strong></summary>
+
+#### Live Deployment Stack
+| Tier | Provider | Entry / Config |
 | :--- | :--- | :--- |
-| **Email** | `beyankenenisa@gmail.com` | Recoverable anytime via `/forgot-email` |
-| **Password** | `kenenisa@077215` | Resettable anytime via `/forgot-password` |
-| **Role** | `OWNER` | Root system access & administration |
+| **Web Frontend** | Vercel (`vercel.json`) | `https://kenenisa-os.vercel.app` (requires `VITE_API_URL`) |
+| **Backend API** | Render (`render.yaml`) | Express server bound to `node apps/api/dist/server.js` |
+| **PostgreSQL DB** | Neon Cloud | Serverless PostgreSQL with SSL & pooled connections |
 
-> [!TIP]
-> You can also click the **"⚡ Autofill Owner Credentials"** button on the [Login Page](http://localhost:5173/login) for instant 1-click access during local development.
+#### Default Seeded Local Credentials (`seed.ts`)
+| Field | Value | Notes |
+| :--- | :--- | :--- |
+| **Email** | `beyankenenisa@gmail.com` | Discoverable anytime via `/forgot-email` |
+| **Password** | `kenenisa@077215` | 1-click autofill helper available in local dev on `/login` |
+| **Role** | `OWNER` | Full system administration & user provisioning access |
+
+> [!IMPORTANT]
+> Never reuse seeded development credentials in public production environments — rotate password and `SESSION_SECRET` before exposing an instance publicly.
+
+</details>
 
 ---
 
 ## 🧪 Testing & Quality Gates
 
-KENENISA OS maintains zero-compromise code health standards:
+KENENISA OS enforces zero-warning TypeScript & ESLint validation in CI alongside **21 API suites (Vitest + Supertest)** and **12 Web suites (Vitest + JSDOM)** plus **Playwright E2E support**:
 
 ```bash
-# Run strict TypeScript typecheck across all workspaces
-npm run typecheck
-
-# Run automated unit & integration test suites (109+ tests)
-npm test
-
-# Run ESLint validation
-npm run lint
-
-# Compile production bundles
-npm run build
+npm run typecheck      # Strict monorepo TS project references + Web typecheck
+npm run lint           # ESLint across all workspaces (--max-warnings 0)
+npm test               # Runs Vitest suites in @kenenisa-os/api and @kenenisa-os/web
+npm run build          # Builds shared -> api -> web production artifacts
+npm run format:check   # Verifies Prettier formatting consistency
 ```
 
 ---
 
-## 📂 Project Structure
+## 📂 Workspace & Documentation Index
 
 ```text
 kenenisa-os/
 ├── apps/
-│   ├── api/                    # Express backend service
-│   │   ├── prisma/             # Schema & database seed scripts
-│   │   ├── src/
-│   │   │   ├── domain/         # Domain-Driven services (Auth, Tasks, Goals, etc.)
-│   │   │   ├── middleware/     # Rate limiter, auth guard, errorHandler
-│   │   │   ├── services/       # AI core, Audit logs, Excel reporting
-│   │   │   └── __tests__/      # 16 Vitest test suites (109 passing tests)
-│   └── web/                    # React 19 SPA frontend
-│       ├── src/
-│       │   ├── app/            # Providers, router & layout configuration
-│       │   ├── components/     # UI design system components & ProtectedRoute
-│       │   ├── features/       # Feature hooks, contexts (Auth, Planning, Tasks)
-│       │   └── pages/          # App pages (Dashboard, Login, Recovery, Kanban)
+│   ├── api/            → Express Modular Monolith (21 Domains • 46 Models)   [README](./apps/api/README.md)
+│   └── web/            → React 19 + Vite + Tailwind Design System (33 Pages) [README](./apps/web/README.md)
 ├── packages/
-│   └── shared/                 # Shared TypeScript models, DTOs & Zod schemas
-├── docs/                       # Complete engineering specs, runbooks & ADRs
-└── docker/                     # Dockerfile & Docker Compose configurations
+│   └── shared/         → Single-Source Zod Schemas, DTO Types & Constants    [README](./packages/shared/README.md)
+├── docs/               → Full Engineering Knowledge Graph & Runbooks         [Docs Portal](./docs/README.md)
+│   ├── api/            → REST Endpoint Contracts (/api/v1/*)                 [API Hub](./docs/api/README.md)
+│   ├── architecture/   → System Blueprints, ERD & Deterministic Algorithms   [Arch Hub](./docs/architecture/README.md)
+│   ├── decisions/      → 8 MADR Architecture Decision Records                [ADR Index](./docs/decisions/README.md)
+│   ├── development/    → Onboarding, Tooling & Database Scripts              [Dev Guide](./docs/development/README.md)
+│   └── requirements/   → Product Domains & Baseline Traceability             [Requirements](./docs/requirements/README.md)
+└── docker/             → Multi-container PostgreSQL, API & Nginx Stack
 ```
-
----
-
-## 📚 Engineering Documentation
-
-The repository includes comprehensive production documentation:
-
-- 📋 [**Strategic Product Baseline**](./docs/strategic-product-baseline.md) — 28-Domain Implementation Matrix & System Map.
-- 🗺️ [**Strategic Roadmap**](./docs/strategic-roadmap.md) — Execution priorities (`NOW`, `NEXT`, `LATER`).
-- 🔐 [**Security Architecture**](./docs/security.md) — Cryptographic hashing, IDOR isolation & token models.
-- 📡 [**REST API Reference**](./docs/api/README.md) — Full endpoint contracts, payloads & responses.
-- 🛠️ [**Production Runbook**](./docs/production-runbook.md) — Health check probes, incident triage & log correlation.
-- 🚀 [**Production Release Verification**](./docs/production-release.md) — Verification evidence & acceptance records.
 
 ---
 
 <div align="center">
 
-**Built with pride by [Kenenisa Beyan](https://github.com/kenenisabeyan)**  
-*Crafted for high-velocity software engineering excellence.*
+**Designed & Engineered by [Kenenisa Beyan](https://github.com/kenenisabeyan)**  
+*5th-Year Software Engineering Systems Architecture • Precision Execution • Built to Scale*
+
+[![GitHub Profile](https://img.shields.io/badge/GitHub-kenenisabeyan-181717?style=for-the-badge&logo=github)](https://github.com/kenenisabeyan)
+[![Docs Portal](https://img.shields.io/badge/Explore-Docs_Portal-3AB1EC?style=for-the-badge&logo=readthedocs&logoColor=white)](./docs/README.md)
 
 </div>

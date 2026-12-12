@@ -1,35 +1,44 @@
-# Product Requirements
+<div align="center">
 
-## KENENISA OS
+<a href="../README.md">
+  <img src="../assets/docs-portal-banner.svg" alt="KENENISA OS Product Requirements Traceability" width="100%" />
+</a>
 
-This directory will contain formal product requirements as they are defined and refined.
+<br />
 
----
+[![Root](https://img.shields.io/badge/←_Root-0F172A?style=for-the-badge&logo=github)](../../README.md)
+[![Docs Portal](https://img.shields.io/badge/Docs_Portal-3AB1EC?style=for-the-badge)](../README.md)
+[![Product Baseline](https://img.shields.io/badge/Baseline_Matrix-22C55E?style=for-the-badge)](../strategic-product-baseline.md)
+[![Roadmap](https://img.shields.io/badge/Roadmap-FF5A00?style=for-the-badge)](../strategic-roadmap.md)
 
-## Domains Under Scope
+</div>
 
-The following domains are in scope for KENENISA OS. Requirements will be documented in sub-files as each domain is implemented.
+# 📋 Product Requirements & Domain Traceability
 
-- ASTU academic work tracking
-- Individual final-year project management
-- Group final-year project management
-- Full-stack engineering learning track
-- AI engineering learning track
-- EDOT product development
-- Management studies
-- Freelancing pipeline
-- Personal brand management
-- Goals and milestones
-- Projects, tasks, and subtasks
-- Task dependencies
-- Time planning
-- Evidence and artefact tracking
-- Reviews and retrospectives
-- Productivity analytics
-- AI-assisted planning (future)
+Formal mapping between KENENISA OS product requirements, implemented backend domain modules, database entities, and UI workspaces.
 
 ---
 
-## Current Status
+## 🎯 Implemented Product Scope Matrix (`17+ Functional Tracks`)
 
-No requirements have been formally documented yet. This directory will be populated as each domain is designed and implemented.
+Every capability scoped during initial system planning has been implemented, integrated with Prisma, and surfaced inside [`apps/web`](../../apps/web/README.md) and [`apps/api`](../../apps/api/README.md):
+
+| Functional Pillar | Capabilities Delivered | Backend Module | Status |
+| :--- | :--- | :--- | :---: |
+| **Academic & ASTU 5th-Year** | Semesters, courses, exams, assignments & comprehension ratings | `academics`, `graduation` | ![Implemented](https://img.shields.io/badge/Status-Verified-22C55E?style=flat-square) |
+| **Strategic Hierarchy** | Workstreams (weighted), Goals, Projects & ordered Milestones | `workstreams`, `goals`, `projects`, `milestones` | ![Implemented](https://img.shields.io/badge/Status-Verified-22C55E?style=flat-square) |
+| **Task DAG Execution** | Tasks, Subtasks, Cycle-Safe `BLOCKS` dependencies & Next Best Action | `tasks`, `dashboard` | ![Implemented](https://img.shields.io/badge/Status-Verified-22C55E?style=flat-square) |
+| **Multi-Horizon Time Planning** | Year / Month / Week / Day Plans, collision-checked TimeBlocks & capacity | `planning`, `results` | ![Implemented](https://img.shields.io/badge/Status-Verified-22C55E?style=flat-square) |
+| **Engineering & AI Mastery** | Courses/books/tutorials tracker, activity minutes & `BEGINNER → EXPERT` skills | `learning`, `skills` | ![Implemented](https://img.shields.io/badge/Status-Verified-22C55E?style=flat-square) |
+| **Proof-of-Work Evidence** | Artifact capture linked to repos, commits, deployments & milestones | `evidence` | ![Implemented](https://img.shields.io/badge/Status-Verified-22C55E?style=flat-square) |
+| **Career & Freelance Pipeline** | Opportunity stages (`DISCOVERED → ACCEPTED/ACTIVE`) & follow-up timeline | `opportunities` | ![Implemented](https://img.shields.io/badge/Status-Verified-22C55E?style=flat-square) |
+| **Telemetry & Reporting** | Weekly reviews, longitudinal velocity curves & `.xlsx` Excel exports | `reviews`, `analytics`, `results` | ![Implemented](https://img.shields.io/badge/Status-Verified-22C55E?style=flat-square) |
+| **Grounded AI & Safety** | Context injection, memory engine & Two-Phase `PROPOSE → CONFIRM` guard | `intelligence`, `automation`, `integration` | ![Implemented](https://img.shields.io/badge/Status-Verified-22C55E?style=flat-square) |
+
+---
+
+## 🔗 Deep-Dive Governance Specifications
+
+- 📊 **[`strategic-product-baseline.md`](../strategic-product-baseline.md)** — Authoritative 28-domain verification matrix & product loop audit.
+- 🗺️ **[`strategic-roadmap.md`](../strategic-roadmap.md)** — Strategic priority horizons (`NOW`, `NEXT`, `LATER`).
+- 🧬 **[`product-evolution.md`](../product-evolution.md)** — Evidence-backed backlog (`PE-001`–`PE-010`) and longitudinal evolution workflow.
