@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-label="KENENISA OS Design System Color Tokens and Typography">
+  <defs>
+    <linearGradient id="dsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="dsClip">
+      <rect width="1200" height="240" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#dsClip)">
+    <rect width="1200" height="240" fill="url(#dsBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="238.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      OFFICIAL DESIGN SYSTEM — SEMANTIC COLOR TOKENS &amp; ROBOTO TYPOGRAPHY
+    </text>
+
+    <!-- 7 Swatch Cards (width=142px, gap=20px => 44 + 7*142 + 6*20 = 1158) -->
+    <!-- Swatch 1 -->
+    <g transform="translate(44, 54)">
+      <rect width="142" height="92" rx="12" fill="#111C33" stroke="#1E293B" />
+      <rect x="8" y="8" width="126" height="42" rx="8" fill="#3AB1EC" />
+      <text x="12" y="68" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Cyan</text>
+      <text x="12" y="83" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#7DD3FC">#3AB1EC</text>
+    </g>
+
+    <!-- Swatch 2 -->
+    <g transform="translate(206, 54)">
+      <rect width="142" height="92" rx="12" fill="#111C33" stroke="#1E293B" />
+      <rect x="8" y="8" width="126" height="42" rx="8" fill="#3B82F6" />
+      <text x="12" y="68" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Primary Blue</text>
+      <text x="12" y="83" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#93C5FD">#3B82F6</text>
+    </g>
+
+    <!-- Swatch 3 -->
+    <g transform="translate(368, 54)">
+      <rect width="142" height="92" rx="12" fill="#111C33" stroke="#1E293B" />
+      <rect x="8" y="8" width="126" height="42" rx="8" fill="#6366F1" />
+      <text x="12" y="68" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Indigo Focus</text>
+      <text x="12" y="83" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#A5B4FC">#6366F1</text>
+    </g>
+
+    <!-- Swatch 4 -->
+    <g transform="translate(530, 54)">
+      <rect width="142" height="92" rx="12" fill="#111C33" stroke="#1E293B" />
+      <rect x="8" y="8" width="126" height="42" rx="8" fill="#A855F7" />
+      <text x="12" y="68" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">AI Purple</text>
+      <text x="12" y="83" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#D8B4FE">#A855F7</text>
+    </g>
+
+    <!-- Swatch 5 -->
+    <g transform="translate(692, 54)">
+      <rect width="142" height="92" rx="12" fill="#111C33" stroke="#1E293B" />
+      <rect x="8" y="8" width="126" height="42" rx="8" fill="#FF5A00" />
+      <text x="12" y="68" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Priority P0</text>
+      <text x="12" y="83" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#FDBA74">#FF5A00</text>
+    </g>
+
+    <!-- Swatch 6 -->
+    <g transform="translate(854, 54)">
+      <rect width="142" height="92" rx="12" fill="#111C33" stroke="#1E293B" />
+      <rect x="8" y="8" width="126" height="42" rx="8" fill="#FFD700" />
+      <text x="12" y="68" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Milestone Gold</text>
+      <text x="12" y="83" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#FDE047">#FFD700</text>
+    </g>
+
+    <!-- Swatch 7 -->
+    <g transform="translate(1016, 54)">
+      <rect width="140" height="92" rx="12" fill="#111C33" stroke="#1E293B" />
+      <rect x="8" y="8" width="124" height="42" rx="8" fill="#22C55E" />
+      <text x="12" y="68" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Verified</text>
+      <text x="12" y="83" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#86EFAC">#22C55E</text>
+    </g>
+
+    <!-- Bottom Surface & Typography Strip -->
+    <g transform="translate(44, 162)">
+      <rect width="540" height="54" rx="11" fill="#111C33" stroke="#1E293B" />
+      <rect x="14" y="13" width="28" height="28" rx="6" fill="#F8FAFC" stroke="#334155" />
+      <rect x="48" y="13" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#334155" />
+      <rect x="82" y="13" width="28" height="28" rx="6" fill="#0F172A" stroke="#475569" />
+      <text x="126" y="26" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Light Workspace Foundation</text>
+      <text x="126" y="42" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#94A3B8">#F8FAFC Canvas • #FFFFFF Cards • #E2E8F0 Border</text>
+    </g>
+
+    <g transform="translate(604, 162)">
+      <rect width="552" height="54" rx="11" fill="#111C33" stroke="#1E293B" />
+      <text x="18" y="26" font-family="'Roboto', 'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">Typography: Google Roboto System (300 → 700)</text>
+      <text x="18" y="42" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#7DD3FC">--font-family-base: 'Roboto', sans-serif • pan-y Touch GPU Scroll</text>
+    </g>
+  </g>
+</svg>

@@ -51,15 +51,17 @@ This directory hosts the complete technical knowledge graph for **KENENISA OS** 
 
 ## 📚 Domain Specifications & Operational Guides
 
-### 🧠 Intelligence, Planning & Execution Models
+### 🧠 Intelligence, Planning, Schema & Infrastructure Guides
 | Topic | Focus | Document |
 | :--- | :--- | :--- |
 | **Strategic Product Baseline** | 28-domain matrix & operational completeness audit | [`strategic-product-baseline.md`](./strategic-product-baseline.md) |
+| **PostgreSQL Schema (46 Models)** | Cluster topology, migrations & seed workflows | [`apps/api/prisma/README.md`](../apps/api/prisma/README.md) |
 | **Strategic Planning & Multi-Horizon** | 4-horizon hierarchy (`Year → Month → Week → Day`) & outcomes | [`multi-horizon-planning.md`](./multi-horizon-planning.md) · [`planning-outcome-model.md`](./planning-outcome-model.md) |
-| **AI Intelligence Core & Tools** | Context builder, Gemini/OpenAI/Grounded engine & tool registry | [`intelligence-core.md`](./intelligence-core.md) · [`intelligence-tools.md`](./intelligence-tools.md) |
+| **AI Intelligence Core & Tools** | Context builder, Gemini/OpenAI/Grounded engine & tool registry | [`intelligence-core.md`](./intelligence-core.md) · [`AI Core README`](../apps/api/src/domain/intelligence/README.md) |
 | **AI Safety Guardrails** | Prompt injection sanitization & `PROPOSE → CONFIRM` protocol | [`ai-safety.md`](./ai-safety.md) · [`security.md`](./security.md) |
 | **Analytics & Excel Reporting** | Data dictionary, result intelligence & `.xlsx` workbook specs | [`analytics-data-dictionary.md`](./analytics-data-dictionary.md) · [`excel-reporting.md`](./excel-reporting.md) |
 | **Automation & Opportunities** | Event-driven automation rules & career pipeline workflows | [`automation-candidates.md`](./automation-candidates.md) · [`opportunities.md`](./opportunities.md) |
+| **Docker & E2E Verification** | Multi-container Postgres/API/Nginx stack & Playwright suites | [`docker/README.md`](../docker/README.md) · [`e2e/README.md`](../apps/web/e2e/README.md) |
 
 ### 🎨 Design System & Frontend Experience
 | Topic | Focus | Document |

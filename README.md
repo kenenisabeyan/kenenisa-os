@@ -194,9 +194,42 @@ Server mutations reject overlaps with HTTP `400` (`TIME_BLOCK_CONFLICT`), preven
 
 ---
 
+## 📅 Multi-Horizon Planning & Data Topology
+
+<div align="center">
+  <img src="./docs/assets/multi-horizon-planning.svg" alt="4-Horizon Planning Cascade and Excel Reporting" width="100%" />
+</div>
+
+<details>
+<summary><strong>🐘 Explore PostgreSQL Relational Topology (46 Models • 30 Enums) &amp; UI Design System Tokens</strong></summary>
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/data-erd-overview.svg" alt="KENENISA OS 46-Model PostgreSQL Data Architecture" width="100%" />
+</div>
+
+- Inspect schema models, migrations &amp; seed scripts in **[`apps/api/prisma/README.md`](./apps/api/prisma/README.md)**.
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/design-system-palette.svg" alt="KENENISA OS Design System Color Tokens and Roboto Typography" width="100%" />
+</div>
+
+- Inspect component system &amp; tokens in **[`apps/web/src/components/README.md`](./apps/web/src/components/README.md)**.
+
+</details>
+
+---
+
 ## 🤖 AI Intelligence & Safety Core
 
-Implemented inside [`apps/api/src/domain/intelligence`](./apps/api/src/domain/intelligence), the Intelligence Core injects live database context and user memory without risking hallucinated mutations:
+<div align="center">
+  <img src="./docs/assets/ai-intelligence-core.svg" alt="KENENISA OS AI Intelligence Core Pipeline" width="100%" />
+</div>
+
+Implemented inside [`apps/api/src/domain/intelligence`](./apps/api/src/domain/intelligence/README.md), the Intelligence Core injects live database context and user memory without risking hallucinated mutations:
 
 | Layer | Implementation | Responsibility |
 | :--- | :--- | :--- |
@@ -275,41 +308,45 @@ docker compose -f docker/docker-compose.yml up --build -d
 > [!IMPORTANT]
 > Never reuse seeded development credentials in public production environments — rotate password and `SESSION_SECRET` before exposing an instance publicly.
 
+#### Instant Health &amp; Readiness Probe (`cURL`)
+```bash
+# Verify process liveness and database connectivity
+curl -s http://localhost:3000/api/v1/health
+curl -s http://localhost:3000/api/v1/ready
+```
+
 </details>
 
 ---
 
 ## 🧪 Testing & Quality Gates
 
-KENENISA OS enforces zero-warning TypeScript & ESLint validation in CI alongside **21 API suites (Vitest + Supertest)** and **12 Web suites (Vitest + JSDOM)** plus **Playwright E2E support**:
+KENENISA OS enforces zero-warning TypeScript & ESLint validation in CI alongside **21 API suites (Vitest + Supertest)**, **12 Web unit suites (Vitest + JSDOM)**, and **10 Playwright E2E specs**:
 
 ```bash
-npm run typecheck      # Strict monorepo TS project references + Web typecheck
-npm run lint           # ESLint across all workspaces (--max-warnings 0)
-npm test               # Runs Vitest suites in @kenenisa-os/api and @kenenisa-os/web
-npm run build          # Builds shared -> api -> web production artifacts
-npm run format:check   # Verifies Prettier formatting consistency
+npm run typecheck                  # Strict monorepo TS project references + Web typecheck
+npm run lint                       # ESLint across all workspaces (--max-warnings 0)
+npm test                           # Runs Vitest suites in @kenenisa-os/api and @kenenisa-os/web
+npm run test:e2e --workspace=apps/web  # Runs 10 Playwright end-to-end browser specs
+npm run build                      # Builds shared -> api -> web production artifacts
+npm run format:check               # Verifies Prettier formatting consistency
 ```
 
 ---
 
-## 📂 Workspace & Documentation Index
+## 📂 Monorepo Explorer & Interactive Index
 
-```text
-kenenisa-os/
-├── apps/
-│   ├── api/            → Express Modular Monolith (21 Domains • 46 Models)   [README](./apps/api/README.md)
-│   └── web/            → React 19 + Vite + Tailwind Design System (33 Pages) [README](./apps/web/README.md)
-├── packages/
-│   └── shared/         → Single-Source Zod Schemas, DTO Types & Constants    [README](./packages/shared/README.md)
-├── docs/               → Full Engineering Knowledge Graph & Runbooks         [Docs Portal](./docs/README.md)
-│   ├── api/            → REST Endpoint Contracts (/api/v1/*)                 [API Hub](./docs/api/README.md)
-│   ├── architecture/   → System Blueprints, ERD & Deterministic Algorithms   [Arch Hub](./docs/architecture/README.md)
-│   ├── decisions/      → 8 MADR Architecture Decision Records                [ADR Index](./docs/decisions/README.md)
-│   ├── development/    → Onboarding, Tooling & Database Scripts              [Dev Guide](./docs/development/README.md)
-│   └── requirements/   → Product Domains & Baseline Traceability             [Requirements](./docs/requirements/README.md)
-└── docker/             → Multi-container PostgreSQL, API & Nginx Stack
-```
+| Workspace / Subsystem | Scope &amp; Scale | Guide |
+| :--- | :--- | :--- |
+| **`apps/api`** | Express Modular Monolith • 21 Domain Modules • Neon Retry &amp; `Server-Timing` | [Backend README](./apps/api/README.md) |
+| &nbsp;&nbsp;↳ `prisma/` | 46 Prisma Models • 30 Enums • Migrations &amp; Seeding | [Schema README](./apps/api/prisma/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/intelligence/` | AI Context Builder • Gemini/OpenAI/Grounded • `PROPOSE → CONFIRM` | [AI Core README](./apps/api/src/domain/intelligence/README.md) |
+| **`apps/web`** | React 19 + Vite 5 + Router v7 + Tailwind v3 (33 Pages • 19 Features) | [Frontend README](./apps/web/README.md) |
+| &nbsp;&nbsp;↳ `src/components/` | UI Primitives • `PageAiCopilot` • `PerformanceInspectorModal` | [Components README](./apps/web/src/components/README.md) |
+| &nbsp;&nbsp;↳ `e2e/` | 10 Playwright Full-Stack User Flow Specs | [E2E README](./apps/web/e2e/README.md) |
+| **`packages/shared`** | Single-Source DTO Types, Zod Validation Schemas &amp; Constants | [Shared README](./packages/shared/README.md) |
+| **`docker/`** | Multi-Stage `postgres:16`, API &amp; Nginx SPA Container Stack | [Docker README](./docker/README.md) |
+| **`docs/`** | Architecture Blueprints, API v1 Reference, 8 ADRs &amp; Ops Runbooks | [Docs Portal](./docs/README.md) |
 
 ---
 

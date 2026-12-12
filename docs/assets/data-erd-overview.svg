@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="KENENISA OS 46-Model PostgreSQL Data Architecture">
+  <defs>
+    <linearGradient id="erdBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="erdClip">
+      <rect width="1200" height="310" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#erdClip)">
+    <rect width="1200" height="310" fill="url(#erdBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="308.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      POSTGRESQL RELATIONAL TOPOLOGY — 46 PRISMA MODELS &amp; 30 ENUMS
+    </text>
+    <text x="1156" y="36" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#38BDF8">
+      Multi-Tenant userId Scoping • Cascade Safe
+    </text>
+
+    <!-- Row 1 -->
+    <!-- Cluster 1: Identity -->
+    <g transform="translate(44, 58)">
+      <rect width="350" height="108" rx="14" fill="#0F172A" stroke="#8B5CF6" stroke-width="1.4" />
+      <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#C4B5FD">01 IDENTITY &amp; SECURITY (4 MODELS)</text>
+      <text x="18" y="54" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">User • UserSettings • Session • AuditLog</text>
+      <text x="18" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Argon2id hashes, 256-bit SHA-256 session tokens,</text>
+      <text x="18" y="95" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">capacity budgets &amp; sanitized audit events</text>
+    </g>
+
+    <!-- Cluster 2: Strategy -->
+    <g transform="translate(425, 58)">
+      <rect width="350" height="108" rx="14" fill="#0F172A" stroke="#3AB1EC" stroke-width="1.4" />
+      <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#7DD3FC">02 STRATEGY &amp; DAG EXECUTION (8 MODELS)</text>
+      <text x="18" y="54" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Workstream • Goal • Project • Milestone</text>
+      <text x="18" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Task • TaskDependency (BLOCKS) • Tag • TaskTag</text>
+      <text x="18" y="95" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Cycle-protected task graph + Next Best Action</text>
+    </g>
+
+    <!-- Cluster 3: Planning -->
+    <g transform="translate(806, 58)">
+      <rect width="350" height="108" rx="14" fill="#0F172A" stroke="#3B82F6" stroke-width="1.4" />
+      <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#93C5FD">03 HORIZON PLANS &amp; RESULTS (10 MODELS)</text>
+      <text x="18" y="54" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">YearPlan • MonthPlan • WeeklyPlan • DailyPlan</text>
+      <text x="18" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">TimeBlock • WeeklyReview • PlanOutcome</text>
+      <text x="18" y="95" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">PlanOutcomeEvidence • Snapshot • ResultExportLog</text>
+    </g>
+
+    <!-- Row 2 -->
+    <!-- Cluster 4: Academics & Mastery -->
+    <g transform="translate(44, 182)">
+      <rect width="350" height="108" rx="14" fill="#0F172A" stroke="#22C55E" stroke-width="1.4" />
+      <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#86EFAC">04 ACADEMICS, SKILLS &amp; EVIDENCE (11 MODELS)</text>
+      <text x="18" y="54" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">AcademicSemester • AcademicCourse • Skill</text>
+      <text x="18" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">LearningItem • LearningActivity • Evidence</text>
+      <text x="18" y="95" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Cross-links to Tasks, Projects, Learning &amp; Skills</text>
+    </g>
+
+    <!-- Cluster 5: Career -->
+    <g transform="translate(425, 182)">
+      <rect width="350" height="108" rx="14" fill="#0F172A" stroke="#FF5A00" stroke-width="1.4" />
+      <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FDBA74">05 CAREER PIPELINE (6 MODELS)</text>
+      <text x="18" y="54" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Opportunity • OpportunityActivity</text>
+      <text x="18" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">OpportunitySkill • OpportunityProject</text>
+      <text x="18" y="95" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">OpportunityEvidence • OpportunityTask</text>
+    </g>
+
+    <!-- Cluster 6: AI & Integrations -->
+    <g transform="translate(806, 182)">
+      <rect width="350" height="108" rx="14" fill="#0F172A" stroke="#A855F7" stroke-width="1.4" />
+      <text x="18" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#D8B4FE">06 AI, AUTOMATION &amp; SYNC (7 MODELS)</text>
+      <text x="18" y="54" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Conversation • ConversationMessage • UserMemory</text>
+      <text x="18" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">AutomationRule • IntegrationAccount</text>
+      <text x="18" y="95" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">IntegrationSyncLog • IntegrationEntityMapping</text>
+    </g>
+  </g>
+</svg>

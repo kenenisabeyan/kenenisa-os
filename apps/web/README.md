@@ -30,22 +30,22 @@ The unified frontend experience for **KENENISA OS** — combining a public archi
   - **60-second Cold-Start Timeout & Telemetry Capture**: Parses `Server-Timing` response headers and tolerates Render free-tier wake-ups gracefully.
 - **Strict Design System** ([`docs/design-system.md`](../../docs/design-system.md)): Light canvas foundation (`#F8FAFC`), crisp card surfaces (`#FFFFFF`), Roboto typography hierarchy, high-speed GPU touch scrolling, and semantic brand palette (`#3AB1EC` Cyan, `#3B82F6` Blue, `#6366F1` Indigo, `#A855F7` Purple, `#FF5A00` Orange, `#22C55E` Green).
 
+<div align="center">
+  <img src="../../docs/assets/design-system-palette.svg" alt="KENENISA OS Design System Color Tokens and Typography" width="100%" />
+</div>
+
 ---
 
 ## 📂 Source Layout (`19 Features • 33 Pages`)
 
-```text
-src/
-├── app/
-│   ├── config/       # VITE_API_URL & VITE_API_BASE_URL normalization
-│   ├── providers/    # Root React contexts (Auth, Telemetry, UI state)
-│   └── router/       # Public routes, domain aliases & ProtectedRoute /app/*
-├── components/       # Reusable UI primitives, layouts, SerpentineRoadmap & perf inspector
-├── features/         # 19 feature API clients & domain hooks (tasks, planning, intelligence...)
-├── hooks/            # Motion, scroll-reveal & responsive helpers
-├── lib/              # api-client, webPerformanceProfiler & dateTime utilities
-└── pages/            # 33 page views (Command Center, Kanban, Gantt/Planning, Graduation, Analytics...)
-```
+| Path | Responsibility | Guide |
+| :--- | :--- | :--- |
+| `src/app/` | `config/`, `providers/`, and `router/` (`PublicLayout` + `ProtectedRoute /app/*`) | [`src/app/router/index.tsx`](./src/app/router/index.tsx) |
+| `src/components/` | UI primitives, layouts, `PageAiCopilot` & `PerformanceInspectorModal` | [`src/components/README.md`](./src/components/README.md) |
+| `src/features/` | 19 feature API clients & domain hooks (`tasks`, `planning`, `intelligence`...) | — |
+| `src/hooks/` &amp; `src/lib/` | `api-client` (60s resilience), `webPerformanceProfiler`, motion &amp; scroll reveal | [`src/lib/api-client.ts`](./src/lib/api-client.ts) |
+| `src/pages/` | 33 page views (Command Center, Kanban, Planning, Graduation, Analytics...) | — |
+| `e2e/` | 10 Playwright full-stack browser specs | [`e2e/README.md`](./e2e/README.md) |
 
 ---
 

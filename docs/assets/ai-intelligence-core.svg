@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="KENENISA OS AI Intelligence Core Pipeline">
+  <defs>
+    <linearGradient id="aiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="60%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#19132E" />
+    </linearGradient>
+    <linearGradient id="aiSpine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3AB1EC" />
+      <stop offset="50%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#22C55E" />
+    </linearGradient>
+    <clipPath id="aiClip">
+      <rect width="1200" height="260" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#aiClip)">
+    <rect width="1200" height="260" fill="url(#aiBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      AI INTELLIGENCE CORE — GROUNDED CONTEXT &amp; TWO-PHASE ACTION SAFETY
+    </text>
+    <rect x="920" y="19" width="236" height="24" rx="12" fill="#A855F7" fill-opacity="0.16" stroke="#A855F7" stroke-opacity="0.4" />
+    <text x="1038" y="35" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#D8B4FE">
+      MICROSECOND PHASE PROFILING
+    </text>
+
+    <line x1="140" y1="126" x2="1060" y2="126" stroke="url(#aiSpine)" stroke-width="2.5" stroke-opacity="0.6" />
+
+    <!-- Phase 1 -->
+    <g transform="translate(44, 62)">
+      <rect width="198" height="142" rx="13" fill="#0F172A" stroke="#3AB1EC" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#3AB1EC">PHASE 01</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Sanitize &amp; Thread</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Prompt Injection Defense</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">UUID Conversation Scope</text>
+      <text x="16" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#7DD3FC">SafetyService Guard</text>
+    </g>
+
+    <!-- Phase 2 -->
+    <g transform="translate(272, 62)">
+      <rect width="198" height="142" rx="13" fill="#0F172A" stroke="#3B82F6" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#60A5FA">PHASE 02</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Context &amp; Memory</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Live DB Workstreams/Tasks</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Long-Term UserMemory</text>
+      <text x="16" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#93C5FD">10-Turn History + Page</text>
+    </g>
+
+    <!-- Phase 3 -->
+    <g transform="translate(500, 62)">
+      <rect width="198" height="142" rx="13" fill="#0F172A" stroke="#A855F7" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#C084FC">PHASE 03</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Provider Factory</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">1. GeminiProvider API</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">2. OpenAIProvider API</text>
+      <text x="16" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#D8B4FE">3. Grounded DB Fallback</text>
+    </g>
+
+    <!-- Phase 4 -->
+    <g transform="translate(728, 62)">
+      <rect width="198" height="142" rx="13" fill="#0F172A" stroke="#FF5A00" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FB923C">PHASE 04</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Grounded Struct</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Verified Facts vs</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Inferences &amp; Next Actions</text>
+      <text x="16" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#FDBA74">Zero Hallucinated State</text>
+    </g>
+
+    <!-- Phase 5 -->
+    <g transform="translate(956, 62)">
+      <rect width="200" height="142" rx="13" fill="#0F172A" stroke="#22C55E" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#4ADE80">PHASE 05</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">2-Phase Confirm</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">AI Emits ActionProposal</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Owner Explicitly Approves</text>
+      <text x="16" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#86EFAC">POST /confirm Mutates</text>
+    </g>
+
+    <text x="600" y="234" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11.5" fill="#64748B">
+      Internal Event Cascade automatically links confirmed AI outputs back to Planning, Tasks &amp; Telemetry
+    </text>
+  </g>
+</svg>

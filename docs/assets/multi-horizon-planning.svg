@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-label="KENENISA OS 4-Horizon Planning Cascade and Excel Reporting">
+  <defs>
+    <linearGradient id="mhBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="mhClip">
+      <rect width="1200" height="250" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#mhClip)">
+    <rect width="1200" height="250" fill="url(#mhBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="248.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      4-HORIZON PLANNING CASCADE • CAPACITY BUDGETING • EXCEL (.XLSX) INTELLIGENCE
+    </text>
+
+    <!-- Connector line across horizons -->
+    <line x1="140" y1="126" x2="1060" y2="126" stroke="#334155" stroke-width="2.2" />
+
+    <!-- Horizon 1: Year -->
+    <g transform="translate(44, 58)">
+      <rect width="202" height="156" rx="14" fill="#0F172A" stroke="#7C3AED" stroke-width="1.4" />
+      <rect x="16" y="16" width="84" height="22" rx="6" fill="#7C3AED" fill-opacity="0.2" />
+      <text x="58" y="31" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#C4B5FD">YEARLY</text>
+      <text x="16" y="64" font-family="'Inter', sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">YearPlan</text>
+      <text x="16" y="88" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Macro North-Star OKRs</text>
+      <text x="16" y="106" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Workstream + Goal Link</text>
+      <text x="16" y="136" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#A78BFA">HORIZON: YEARLY</text>
+    </g>
+
+    <!-- Horizon 2: Month -->
+    <g transform="translate(268, 58)">
+      <rect width="202" height="156" rx="14" fill="#0F172A" stroke="#3AB1EC" stroke-width="1.4" />
+      <rect x="16" y="16" width="90" height="22" rx="6" fill="#3AB1EC" fill-opacity="0.2" />
+      <text x="61" y="31" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#7DD3FC">MONTHLY</text>
+      <text x="16" y="64" font-family="'Inter', sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">MonthPlan</text>
+      <text x="16" y="88" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Milestone Delivery Arcs</text>
+      <text x="16" y="106" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Monthly Snapshot Rolls</text>
+      <text x="16" y="136" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#38BDF8">HORIZON: MONTHLY</text>
+    </g>
+
+    <!-- Horizon 3: Week -->
+    <g transform="translate(492, 58)">
+      <rect width="202" height="156" rx="14" fill="#0F172A" stroke="#3B82F6" stroke-width="1.4" />
+      <rect x="16" y="16" width="84" height="22" rx="6" fill="#3B82F6" fill-opacity="0.2" />
+      <text x="58" y="31" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#93C5FD">WEEKLY</text>
+      <text x="16" y="64" font-family="'Inter', sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">WeeklyPlan</text>
+      <text x="16" y="88" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">2,400m (40h) Focus Cap</text>
+      <text x="16" y="106" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">WeeklyReview Retro Loop</text>
+      <text x="16" y="136" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#60A5FA">HORIZON: WEEKLY</text>
+    </g>
+
+    <!-- Horizon 4: Day + TimeBlock -->
+    <g transform="translate(716, 58)">
+      <rect width="202" height="156" rx="14" fill="#0F172A" stroke="#FF5A00" stroke-width="1.4" />
+      <rect x="16" y="16" width="76" height="22" rx="6" fill="#FF5A00" fill-opacity="0.2" />
+      <text x="54" y="31" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FDBA74">DAILY</text>
+      <text x="16" y="64" font-family="'Inter', sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Daily + Blocks</text>
+      <text x="16" y="88" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">480m (8h) Daily Cap</text>
+      <text x="16" y="106" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Zero-Overlap TimeBlocks</text>
+      <text x="16" y="136" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#FB923C">TIME_BLOCK_CONFLICT</text>
+    </g>
+
+    <!-- Result & Excel Output -->
+    <g transform="translate(940, 58)">
+      <rect width="216" height="156" rx="14" fill="#111F2E" stroke="#22C55E" stroke-width="1.5" />
+      <rect x="16" y="16" width="112" height="22" rx="6" fill="#22C55E" fill-opacity="0.2" />
+      <text x="72" y="31" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#86EFAC">VERIFIED OUT</text>
+      <text x="16" y="64" font-family="'Inter', sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">Results &amp; .xlsx</text>
+      <text x="16" y="88" font-family="'Inter', sans-serif" font-size="11.5" fill="#CBD5E1">Outcome Verification</text>
+      <text x="16" y="106" font-family="'Inter', sans-serif" font-size="11.5" fill="#CBD5E1">ExcelJS Styled Stream</text>
+      <text x="16" y="136" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#4ADE80">GET /results/export</text>
+    </g>
+  </g>
+</svg>

@@ -75,8 +75,9 @@ npm run lint --workspace=@kenenisa-os/api
 | Path | Role | Documentation |
 | :--- | :--- | :--- |
 | `src/domain/` | 21 domain slices (controllers, services, routes, AI core) | [`src/domain/README.md`](./src/domain/README.md) |
+| `src/domain/intelligence/` | AI Context Builder, Gemini/OpenAI/Grounded & Two-Phase safety | [`intelligence/README.md`](./src/domain/intelligence/README.md) |
 | `src/repositories/` | Encapsulated Prisma data-access rules & patterns | [`src/repositories/README.md`](./src/repositories/README.md) |
 | `src/schemas/` | Endpoint-specific Zod validators | [`src/schemas/README.md`](./src/schemas/README.md) |
 | `src/middleware/` | Auth guard, Zod validator, rate limiter, requestId, errorHandler | [`backend-architecture.md`](../../docs/architecture/backend-architecture.md) |
-| `prisma/` | 46-model relational schema (`schema.prisma`) & seed scripts | [`data-model.md`](../../docs/architecture/data-model.md) |
-| `src/__tests__/` | 21 API Vitest suites covering IDOR, cycles, AI & .xlsx export | [`testing.md`](../../docs/architecture/testing.md) |
+| `prisma/` | 46-model relational schema (`schema.prisma`), migrations & seeds | [`prisma/README.md`](./prisma/README.md) |
+| `src/__tests__/` | 21 API Vitest suites covering IDOR, cycles, AI & `.xlsx` export | [`testing.md`](../../docs/architecture/testing.md) |
