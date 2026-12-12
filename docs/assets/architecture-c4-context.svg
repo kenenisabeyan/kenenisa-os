@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="KENENISA OS C4 Production Context and Cloud Topology">
+  <defs>
+    <linearGradient id="c4Bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <pattern id="c4Dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1E293B" />
+    </pattern>
+    <clipPath id="c4Clip">
+      <rect width="1200" height="310" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#c4Clip)">
+    <rect width="1200" height="310" fill="url(#c4Bg)" />
+    <rect width="1200" height="310" fill="url(#c4Dots)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="308.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="40" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      C4 SYSTEM CONTEXT &amp; CLOUD DEPLOYMENT TOPOLOGY
+    </text>
+    <text x="1160" y="34" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#38BDF8">
+      Edge SPA → Modular Monolith → Serverless Postgres
+    </text>
+
+    <!-- Arrows -->
+    <line x1="230" y1="165" x2="274" y2="165" stroke="#3AB1EC" stroke-width="2" />
+    <path d="M267 159 L275 165 L267 171" fill="none" stroke="#3AB1EC" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="514" y1="165" x2="558" y2="165" stroke="#6366F1" stroke-width="2" />
+    <path d="M551 159 L559 165 L551 171" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="838" y1="115" x2="882" y2="115" stroke="#22C55E" stroke-width="2" />
+    <path d="M875 109 L883 115 L875 121" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="838" y1="226" x2="882" y2="226" stroke="#A855F7" stroke-width="2" />
+    <path d="M875 220 L883 226 L875 232" fill="none" stroke="#A855F7" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Person: Owner / Engineer -->
+    <g transform="translate(40, 88)">
+      <rect width="190" height="154" rx="14" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#7DD3FC">ACTOR • OWNER</text>
+      <text x="16" y="54" font-family="'Inter', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Engineer / Admin</text>
+      <text x="16" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">OWNER / ADMIN / USER</text>
+      <text x="16" y="96" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">ASTU + Dev + Career</text>
+      <rect x="16" y="114" width="158" height="24" rx="6" fill="#0EA5E9" fill-opacity="0.14" />
+      <text x="95" y="130" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#38BDF8">HTTPS / HttpOnly Cookie</text>
+    </g>
+
+    <!-- Vercel Edge SPA -->
+    <g transform="translate(276, 62)">
+      <rect width="238" height="214" rx="14" fill="#0F172A" stroke="#3AB1EC" stroke-width="1.5" />
+      <rect width="238" height="32" rx="14" fill="#3AB1EC" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#7DD3FC">EDGE CLIENT • VERCEL</text>
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">React 19 Web SPA</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">kinenisa-os.vercel.app</text>
+      <rect x="14" y="92" width="210" height="52" rx="8" fill="#111C33" stroke="#1E293B" />
+      <text x="24" y="113" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#F8FAFC">Smart API Client</text>
+      <text x="24" y="131" font-family="'Inter', sans-serif" font-size="10.5" fill="#94A3B8">45s Cache + 60s Cold Wake</text>
+      <rect x="14" y="152" width="210" height="48" rx="8" fill="#111C33" stroke="#1E293B" />
+      <text x="24" y="173" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#F8FAFC">RouteProfiler + UI</text>
+      <text x="24" y="190" font-family="'Inter', sans-serif" font-size="10.5" fill="#94A3B8">Tailwind v3 • Vite 5 • R7</text>
+    </g>
+
+    <!-- Render Modular Monolith -->
+    <g transform="translate(560, 62)">
+      <rect width="278" height="214" rx="14" fill="#0F172A" stroke="#6366F1" stroke-width="1.5" />
+      <rect width="278" height="32" rx="14" fill="#6366F1" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC">API CONTAINER • RENDER</text>
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Express Modular Monolith</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Node 20+ • trust proxy • Zod</text>
+      <rect x="14" y="92" width="250" height="52" rx="8" fill="#111C33" stroke="#1E293B" />
+      <text x="24" y="113" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#F8FAFC">3 Tiered Rate Limiters</text>
+      <text x="24" y="131" font-family="'Inter', sans-serif" font-size="10.5" fill="#94A3B8">Global (100) • Auth (20) • AI (30)</text>
+      <rect x="14" y="152" width="250" height="48" rx="8" fill="#111C33" stroke="#1E293B" />
+      <text x="24" y="173" font-family="'Inter', sans-serif" font-size="12" font-weight="600" fill="#F8FAFC">21 Domains + Event Bus</text>
+      <text x="24" y="190" font-family="'Inter', sans-serif" font-size="10.5" fill="#94A3B8">Cascade Rollups + ExcelJS</text>
+    </g>
+
+    <!-- Neon DB -->
+    <g transform="translate(884, 62)">
+      <rect width="276" height="106" rx="14" fill="#0F172A" stroke="#22C55E" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#4ADE80">PERSISTENCE • NEON POSTGRES</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">PostgreSQL 16 (SSL Pooled)</text>
+      <text x="16" y="73" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">46 Models • 30 Enums • TX Safe</text>
+      <text x="16" y="92" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#86EFAC">3x Exponential Cold-Start Retry</text>
+    </g>
+
+    <!-- External AI & Sync Providers -->
+    <g transform="translate(884, 180)">
+      <rect width="276" height="96" rx="14" fill="#0F172A" stroke="#A855F7" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#D8B4FE">EXTERNAL PROVIDERS &amp; SYNC</text>
+      <text x="16" y="51" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">LLMs + Workspace Adapters</text>
+      <text x="16" y="72" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Gemini • OpenAI • Grounded Engine</text>
+      <text x="16" y="88" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#C084FC">GitHub • GCal • Gmail • Drive • Hooks</text>
+    </g>
+  </g>
+</svg>

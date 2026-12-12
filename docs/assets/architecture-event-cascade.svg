@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="KENENISA OS Internal Cascade and Domain Event Bus Architecture">
+  <defs>
+    <linearGradient id="evBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="evClip">
+      <rect width="1200" height="280" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#evClip)">
+    <rect width="1200" height="280" fill="url(#evBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="35" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      REACTIVE CASCADE &amp; DOMAIN EVENT BUS — ZERO SILENT INCONSISTENCY
+    </text>
+    <rect x="938" y="18" width="218" height="24" rx="12" fill="#FF5A00" fill-opacity="0.14" stroke="#FF5A00" stroke-opacity="0.35" />
+    <text x="1047" y="34" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FDBA74">
+      MAX_CASCADE_DEPTH = 3
+    </text>
+
+    <!-- Connector Lines -->
+    <line x1="258" y1="150" x2="296" y2="150" stroke="#3AB1EC" stroke-width="2" />
+    <path d="M289 144 L297 150 L289 156" fill="none" stroke="#3AB1EC" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="590" y1="150" x2="628" y2="150" stroke="#6366F1" stroke-width="2" />
+    <path d="M621 144 L629 150 L621 156" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="874" y1="150" x2="912" y2="150" stroke="#22C55E" stroke-width="2" />
+    <path d="M905 144 L913 150 L905 156" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Box 1: Trigger Mutation -->
+    <g transform="translate(44, 64)">
+      <rect width="214" height="176" rx="14" fill="#0F172A" stroke="#FF5A00" stroke-width="1.4" />
+      <text x="16" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FB923C">1. DOMAIN TRIGGER</text>
+      <text x="16" y="54" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Task / Learning Event</text>
+      <text x="16" y="80" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Task DONE or Reopen</text>
+      <text x="16" y="100" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Milestone Reached</text>
+      <text x="16" y="120" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Learning Logged</text>
+      <text x="16" y="140" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Evidence Created</text>
+      <text x="16" y="160" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Deadline Approaching</text>
+    </g>
+
+    <!-- Box 2: InternalCascadeService -->
+    <g transform="translate(298, 64)">
+      <rect width="292" height="176" rx="14" fill="#0F172A" stroke="#3AB1EC" stroke-width="1.4" />
+      <text x="16" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#38BDF8">2. INTERNAL CASCADE SERVICE</text>
+      <text x="16" y="54" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">State &amp; Rollup Integrity</text>
+      <rect x="14" y="68" width="264" height="30" rx="7" fill="#111C33" stroke="#1E293B" />
+      <text x="24" y="87" font-family="'Inter', sans-serif" font-size="11" fill="#CBD5E1">Auto-Unblock/Block DAG Dependents</text>
+      <rect x="14" y="104" width="264" height="30" rx="7" fill="#111C33" stroke="#1E293B" />
+      <text x="24" y="123" font-family="'Inter', sans-serif" font-size="11" fill="#CBD5E1">Milestone → REACHED &amp; Project → DONE</text>
+      <rect x="14" y="140" width="264" height="24" rx="7" fill="#0F172A" />
+      <text x="16" y="156" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#7DD3FC">Writes AuditLog Every Transition</text>
+    </g>
+
+    <!-- Box 3: DomainEventBus -->
+    <g transform="translate(630, 64)">
+      <rect width="244" height="176" rx="14" fill="#0F172A" stroke="#6366F1" stroke-width="1.4" />
+      <text x="16" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#A5B4FC">3. DOMAIN EVENT BUS</text>
+      <text x="16" y="54" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Typed Pub/Sub Bus</text>
+      <text x="16" y="82" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#93C5FD">task.status_changed</text>
+      <text x="16" y="102" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#93C5FD">milestone.status_changed</text>
+      <text x="16" y="122" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#93C5FD">learning.recorded</text>
+      <text x="16" y="142" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#93C5FD">evidence.created</text>
+      <text x="16" y="162" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#93C5FD">deadline.approaching</text>
+    </g>
+
+    <!-- Box 4: AutomationEngineService -->
+    <g transform="translate(914, 64)">
+      <rect width="242" height="176" rx="14" fill="#0F172A" stroke="#22C55E" stroke-width="1.4" />
+      <text x="16" y="28" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#4ADE80">4. AUTOMATION ENGINE</text>
+      <text x="16" y="54" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Rule Action Runner</text>
+      <text x="16" y="80" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Evaluates JSON Conditions:</text>
+      <text x="16" y="100" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#86EFAC">CREATE_TASK</text>
+      <text x="16" y="120" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#86EFAC">UPDATE_TASK_STATUS</text>
+      <text x="16" y="140" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#86EFAC">CREATE_NOTIFICATION</text>
+      <text x="16" y="160" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#86EFAC">RECORD_AUDIT_LOG</text>
+    </g>
+  </g>
+</svg>

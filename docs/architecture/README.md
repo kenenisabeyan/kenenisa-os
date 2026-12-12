@@ -9,68 +9,174 @@
 [![Root](https://img.shields.io/badge/←_Root-0F172A?style=for-the-badge&logo=github)](../../README.md)
 [![Docs Portal](https://img.shields.io/badge/Docs_Portal-3AB1EC?style=for-the-badge)](../README.md)
 [![API Reference](https://img.shields.io/badge/API_Reference-3B82F6?style=for-the-badge)](../api/README.md)
-[![ADRs](https://img.shields.io/badge/ADRs-6366F1?style=for-the-badge)](../decisions/README.md)
+[![8 MADR ADRs](https://img.shields.io/badge/8_ADRs-6366F1?style=for-the-badge)](../decisions/README.md)
+[![Style](https://img.shields.io/badge/Pattern-Modular_Monolith-22C55E?style=for-the-badge)](#-architectural-style--package-boundaries)
+
+<p>
+  <a href="#-c4-system-context--cloud-topology">C4 Cloud Topology</a> &nbsp;•&nbsp;
+  <a href="#-architectural-style--package-boundaries">Package Boundaries</a> &nbsp;•&nbsp;
+  <a href="#-request-lifecycle--telemetry">Request Pipeline</a> &nbsp;•&nbsp;
+  <a href="#-reactive-cascades--domain-event-bus">Event Cascades</a> &nbsp;•&nbsp;
+  <a href="#-system-invariants--failure-contracts">Invariants</a> &nbsp;•&nbsp;
+  <a href="#-architecture-specification-library">12 Specs</a>
+</p>
 
 </div>
 
-# 🏛️ Architecture Overview — KENENISA OS
+---
 
-**Architectural Style:** **Modular Monolith Monorepo** enforced by strict REST API (`/api/v1`), Zod contract validation, and PostgreSQL/Prisma persistence.
+# 🏛️ System Architecture Reference — KENENISA OS
 
-All backend domains run inside a single deployable Node.js service (`apps/api`) with crisp internal domain isolation — avoiding distributed-system overhead today while staying cleanly extractable tomorrow.
+**KENENISA OS** is engineered as a **Modular Monolith Monorepo** governed by strict compile-time contracts (`@kenenisa-os/shared`), deterministic domain algorithms, zero-trust multi-tenant `userId` scoping, and microsecond-level observability from browser route transitions down to PostgreSQL queries.
 
 ---
 
-## 🧩 Monorepo Stack & Responsibilities
+## 🌐 C4 System Context & Cloud Topology
 
-| Layer | Workspace | Stack | Core Responsibility |
+<div align="center">
+  <img src="../assets/architecture-c4-context.svg" alt="KENENISA OS C4 Production Context and Cloud Topology" width="100%" />
+</div>
+
+### Deployment & Boundary Matrix
+
+| Plane | Service / Platform | Runtime & Protocol | Key Engineering Controls |
 | :--- | :--- | :--- | :--- |
-| **Client UI** | [`apps/web`](../../apps/web/README.md) | React 19, Vite 5, Tailwind v3, Router v7 | Public marketing portal + 33-page authenticated OS shell |
-| **API Server** | [`apps/api`](../../apps/api/README.md) | Node.js 20+, Express 4, Zod, Pino, ExcelJS | Middleware shield, 21 domain services, AI core & event cascade |
-| **Contracts** | [`packages/shared`](../../packages/shared/README.md) | TypeScript 5.5+, Zod | Single-source DTO interfaces, validation schemas & constants |
-| **Persistence** | `apps/api/prisma` | PostgreSQL 16+ (Neon Cloud), Prisma 6.19.3 | 46 relational models, 30 enums, ACID transactions & cascade rules |
+| **Edge Web SPA** | Vercel (`vercel.json`) | React 19, Vite 5, Tailwind v3, Router v7 | Static CDN caching, 45s GET cache/dedup, 60s Render wake-up timeout |
+| **API Monolith** | Render (`render.yaml`) | Node.js 20+, Express 4, `trust proxy: 1` | 3-tier Rate Limiting (`Global: 100`, `Auth: 20`, `AI: 30`), Helmet, CORS |
+| **Shared Contracts** | Workspace Package | TypeScript 5.5+ Project References, Zod | Compile-time & runtime validation parity between UI and API |
+| **Primary Data Store** | Neon Cloud / Postgres 16 | Prisma ORM v6.19.3 (`46` Models, `30` Enums) | Automatic `3x` backoff retry on serverless wake-up, UUID PKs, TX isolation |
+| **Intelligence & Sync** | Gemini / OpenAI / Grounded | HTTPS REST + Provider Adapter Interface | Context injection, `PROPOSE → CONFIRM` safety, GitHub/GCal/Gmail/Drive hooks |
 
 ---
 
-## ⚙️ Backend Request Execution Pipeline
+## 🧱 Architectural Style & Package Boundaries
 
 ```mermaid
 flowchart LR
-    Req([Client HTTPS]) --> Sec["Helmet + CORS + RateLimit"]
-    Sec --> Obs["X-Request-ID + Pino Logger"]
-    Obs --> Auth["HttpOnly Cookie Session / Anti-IDOR"]
-    Auth --> Zod["Zod Middleware Validator"]
-    Zod --> Domain["Controller → Domain Service → Prisma TX"]
-    Domain --> Timing["sendSuccess / ErrorHandler + Server-Timing"]
+    Web["🖥️ apps/web<br/>(React 19 SPA)"] -->|imports types & schemas| Shared["📦 packages/shared<br/>(Single Source of Truth)"]
+    API["⚙️ apps/api<br/>(Express Modular Monolith)"] -->|imports types & schemas| Shared
+    Web -.->|"HTTPS JSON /api/v1/* + HttpOnly Cookie<br/>NEVER direct code import"| API
+    API -->|Prisma Singleton + Perf Hook| PG[("🐘 PostgreSQL 16")]
 ```
+
+### Strict Unidirectional Dependency Rules
+1. **`apps/web ↔ packages/shared` & `apps/api ↔ packages/shared`**: Both runtime apps consume `@kenenisa-os/shared` for shared DTOs and Zod validation schemas.
+2. **No Cross-App Code Leakage**: `apps/web` communicates with `apps/api` exclusively through typed HTTP contracts in `apps/web/src/lib/api-client.ts` over `/api/v1/*`.
+3. **Internal API Module Discipline**: HTTP routers validate inputs via Zod middleware before invoking controllers → domain services → Prisma/Cascade services. Controllers never execute raw database queries directly ([Domain Layer Spec](../../apps/api/src/domain/README.md)).
 
 ---
 
-## 📚 Complete Architecture Library (`12 Specifications`)
+## ⚡ Request Lifecycle & Telemetry
 
-### System & Layer Architecture
-| Specification | Description | Link |
+<div align="center">
+  <img src="../assets/architecture-request-lifecycle.svg" alt="KENENISA OS Request Lifecycle and Telemetry Architecture" width="100%" />
+</div>
+
+<details>
+<summary><strong>📐 Interactive Mermaid Sequence Diagram — End-to-End API Execution & Server-Timing Flow</strong></summary>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant UI as Browser / apiClient.ts
+    participant Edge as Helmet + CORS + RateLimit
+    participant Ctx as RequestId + AsyncLocalStorage
+    participant Guard as requireAuth + Zod validate()
+    participant Svc as Controller & Domain Service
+    participant DB as Prisma Client ($allOperations)
+
+    UI->>Edge: Request (/api/v1/*) + HttpOnly auth_session
+    Edge->>Ctx: Pass rate tier & origin checks
+    Ctx->>Ctx: Bind X-Request-ID & requestPerfStorage timing store
+    Ctx->>Guard: Forward traced context
+    Guard->>DB: SHA-256 tokenHash lookup (Session + User)
+    DB-->>Guard: Authenticated req.user + role
+    Guard->>Svc: Validated body / query / params (or 400 Fail-Fast)
+    Svc->>DB: User-scoped Prisma query / $transaction (max 3 retries)
+    DB-->>Svc: Record dbQueryCount & durationUs in AsyncLocalStorage
+    Svc-->>UI: JSON Envelope + X-Request-ID + Server-Timing (total;dur, db;dur)
+```
+
+</details>
+
+---
+
+## 🔄 Reactive Cascades & Domain Event Bus
+
+<div align="center">
+  <img src="../assets/architecture-event-cascade.svg" alt="KENENISA OS Internal Cascade and Domain Event Bus Architecture" width="100%" />
+</div>
+
+Single state transitions in **KENENISA OS** propagate deterministically through [`InternalCascadeService`](../../apps/api/src/domain/integration/internal-cascade.service.ts) and [`DomainEventBus`](../../apps/api/src/domain/automation/domain-event-bus.ts) (`MAX_CASCADE_DEPTH = 3`):
+
+<details>
+<summary><strong>🧬 Interactive State Rollup Diagram — Task DAG → Milestone → Project Auto-Synchronization</strong></summary>
+
+```mermaid
+stateDiagram-v2
+    [*] --> BLOCKED: Inserted with BLOCKS prerequisite
+    [*] --> READY: Unblocked on creation
+    BLOCKED --> READY: Prerequisite reaches DONE (Cascade)
+    READY --> IN_PROGRESS: Owner /start action
+    IN_PROGRESS --> DONE: Complete task
+    DONE --> IN_PROGRESS: Reopen task
+
+    state RollupEffects {
+        [*] --> CheckMilestone
+        CheckMilestone --> MilestoneREACHED: 100% sibling tasks DONE
+        CheckMilestone --> MilestoneINPROGRESS: Any task reopened
+        MilestoneREACHED --> ProjectCOMPLETED: 100% project milestones REACHED
+        MilestoneINPROGRESS --> ProjectACTIVE: Any milestone reverted
+    }
+
+    DONE --> RollupEffects
+```
+
+</details>
+
+---
+
+## 🛡️ System Invariants & Failure Contracts
+
+Architectural guarantees enforced structurally across services and database transactions:
+
+| Architectural Concern | Guaranteed Invariant | Failure / Edge Handling | Verification |
+| :--- | :--- | :--- | :--- |
+| **DAG Acyclicity** | `TaskDependency` (`BLOCKS`) forms a strict Directed Acyclic Graph | DFS/BFS cycle check rejects circular inserts (`DEPENDENCY_CYCLE_DETECTED`) | `tasks.test.ts` |
+| **Blocker Gating** | Blocked tasks cannot jump directly into `READY` or `IN_PROGRESS` | `/start` validates all blockers are `DONE`; rejects with `TASK_HAS_UNRESOLVED_DEPENDENCIES` | `tasks.test.ts` |
+| **TimeBlock Integrity** | No overlapping user time allocations ($A.\text{start} < B.\text{end} \land A.\text{end} > B.\text{start}$) | Adjacent endpoints allowed; overlap throws HTTP `400 TIME_BLOCK_CONFLICT` | `planning.test.ts` |
+| **Multi-Tenant Isolation** | Every row belongs strictly to `req.user.id` (Anti-IDOR) | Cross-user resource access yields `404 NotFound` / `403 Forbidden` | `domain.test.ts`, `users.test.ts` |
+| **Cold-Start Resilience** | Serverless Neon wake-up delays never crash transient requests | Prisma proxy retries `P1001/P1002/P1008/P1017/57P01` up to `3x` with backoff | `src/lib/prisma.ts` |
+| **AI State Safety** | LLM chat outputs cannot directly mutate PostgreSQL rows | Two-Phase `ActionProposalDto` requires explicit `POST /confirm` approval | `intelligence.test.ts` |
+| **Deterministic Scoring** | NBA & Utilization scores are pure mathematical functions | Tie-broken strictly via `score → priority → dueDate → projectPrio → updatedAt → id` | `dashboard.test.ts` |
+
+---
+
+## 📚 Architecture Specification Library (`12 Specs`)
+
+### Core Platform & Layer Architecture
+| Specification | Architectural Scope | Document |
 | :--- | :--- | :--- |
-| **System Overview** | End-to-end structural blueprint & monorepo relationships | [`system-overview.md`](./system-overview.md) |
-| **Frontend Architecture** | React 19 workspace layout, providers, API client cache & UI tokens | [`frontend-architecture.md`](./frontend-architecture.md) |
-| **Backend Architecture** | Express 4 lifecycle, middleware chain, controllers & services | [`backend-architecture.md`](./backend-architecture.md) |
-| **Domain Boundaries** | Strict module ownership rules across all 21 backend domains | [`domain-boundaries.md`](./domain-boundaries.md) |
+| **System Overview** | Structural hierarchy (`Workstream → Goal → Project → Milestone`) & stack overview | [`system-overview.md`](./system-overview.md) |
+| **Frontend Architecture** | React 19 SPA modules, routes, context providers, client cache & Tailwind tokens | [`frontend-architecture.md`](./frontend-architecture.md) |
+| **Backend Architecture** | Express middleware chain, rate limiters, tracing & domain slicing | [`backend-architecture.md`](./backend-architecture.md) |
+| **Domain Boundaries** | Strict module responsibilities across all domain pillars | [`domain-boundaries.md`](./domain-boundaries.md) |
 
-### Data & Deterministic Engines
-| Specification | Description | Link |
+### Persistence & Deterministic Engines
+| Specification | Architectural Scope | Document |
 | :--- | :--- | :--- |
-| **Database Architecture** | Connection pooling, Serverless timeouts & Prisma instrumentation | [`database.md`](./database.md) |
-| **Data Model & ERD** | Entity relationships across Workstreams, Planning, Learning & AI | [`data-model.md`](./data-model.md) |
-| **Data Strategy** | Consistency invariants, soft archiving & audit retention | [`data-strategy.md`](./data-strategy.md) |
-| **Next Best Action Engine** | 100-point deterministic scoring & tie-breaking algorithm | [`next-best-action.md`](./next-best-action.md) |
-| **Capacity Engine** | TimeBlock overlap invariants & daily/weekly utilization math | [`capacity-engine.md`](./capacity-engine.md) |
-| **Task Dependencies** | Directed Acyclic Graph (DAG) cycle detection & blocker locking | [`dependencies.md`](./dependencies.md) |
+| **Database Architecture** | PostgreSQL 16 indexing, UUID PKs, soft archival, UTC policy & transaction boundaries | [`database.md`](./database.md) |
+| **Data Model & ERD** | Entity definitions & relations across all 46 Prisma models | [`data-model.md`](./data-model.md) |
+| **Data Strategy** | Consistency rules, single-source derivation & audit trail strategy | [`data-strategy.md`](./data-strategy.md) |
+| **Next Best Action Engine** | 100-point scoring weights & deterministic tie-breaking comparator | [`next-best-action.md`](./next-best-action.md) |
+| **Capacity Engine** | Conflict detection math & daily/weekly utilization formulas | [`capacity-engine.md`](./capacity-engine.md) |
+| **Task Dependencies** | Cycle detection graph traversal & auto-unblocking state machine | [`dependencies.md`](./dependencies.md) |
 
-### Security & Verification
-| Specification | Description | Link |
+### Security & Verification Architecture
+| Specification | Architectural Scope | Document |
 | :--- | :--- | :--- |
-| **Security Baseline** | Argon2id password hashing, SHA-256 session tokens & OWASP controls | [`security.md`](./security.md) |
-| **Testing Strategy** | Vitest integration suites, Supertest HTTP checks & Playwright E2E | [`testing.md`](./testing.md) |
+| **Security Baseline** | Argon2id password policy, SHA-256 session tokens, CORS, Helmet & OWASP guardrails | [`security.md`](./security.md) |
+| **Testing Architecture** | Unit, Supertest integration (`21` API suites), Web (`12` suites) & Playwright E2E (`10` specs) | [`testing.md`](./testing.md) |
 
-> [!NOTE]
-> Major architectural trade-offs and rationales are recorded chronologically in [`docs/decisions/`](../decisions/README.md).
+> [!TIP]
+> All historical design rationale and architectural trade-offs live chronologically inside [`docs/decisions/README.md`](../decisions/README.md) (`ADR 0001`–`0008`).
