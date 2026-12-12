@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="KENENISA OS Zero-Trust Security and AI Safety Pipeline">
+  <defs>
+    <linearGradient id="secBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <clipPath id="secClip">
+      <rect width="1200" height="220" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#secClip)">
+    <rect width="1200" height="220" fill="url(#secBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="218.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      DEFENSE-IN-DEPTH REQUEST &amp; AI SAFETY PIPELINE
+    </text>
+    <text x="1156" y="36" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#4ADE80">
+      OWASP HARDENED • ZERO PLAIN-TEXT TOKENS
+    </text>
+
+    <!-- Connector line -->
+    <line x1="140" y1="120" x2="1060" y2="120" stroke="#334155" stroke-width="2.5" />
+
+    <!-- Stage 1 -->
+    <g transform="translate(44, 58)">
+      <rect width="198" height="130" rx="12" fill="#0F172A" stroke="#3AB1EC" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#3AB1EC">01 PERIMETER</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Edge Shield</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Helmet HTTP Headers</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Strict Origin CORS</text>
+      <text x="16" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#7DD3FC">15m Window Limiter</text>
+    </g>
+
+    <!-- Stage 2 -->
+    <g transform="translate(272, 58)">
+      <rect width="198" height="130" rx="12" fill="#0F172A" stroke="#6366F1" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#818CF8">02 VALIDATION</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Input Firewall</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Zod Body/Query/Params</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">AI Prompt Sanitizer</text>
+      <text x="16" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#A5B4FC">400 Reject on Mismatch</text>
+    </g>
+
+    <!-- Stage 3 -->
+    <g transform="translate(500, 58)">
+      <rect width="198" height="130" rx="12" fill="#0F172A" stroke="#A855F7" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#C084FC">03 CRYPTOGRAPHY</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Auth &amp; Session</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Argon2id Passwords</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">256-bit SHA-256 Token</text>
+      <text x="16" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#D8B4FE">HttpOnly + Secure Cookie</text>
+    </g>
+
+    <!-- Stage 4 -->
+    <g transform="translate(728, 58)">
+      <rect width="198" height="130" rx="12" fill="#0F172A" stroke="#FF5A00" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FB923C">04 ISOLATION</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Anti-IDOR + RBAC</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Strict userId Scoping</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">OWNER / ADMIN / USER</text>
+      <text x="16" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#FDBA74">Sanitized Audit Trail</text>
+    </g>
+
+    <!-- Stage 5 -->
+    <g transform="translate(956, 58)">
+      <rect width="200" height="130" rx="12" fill="#0F172A" stroke="#22C55E" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#4ADE80">05 AI SAFETY</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="15.5" font-weight="700" fill="#F8FAFC">Human-In-Loop</text>
+      <text x="16" y="76" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Context-Bound Replies</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Zero Auto-Destruct</text>
+      <text x="16" y="112" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#86EFAC">PROPOSE → CONFIRM</text>
+    </g>
+  </g>
+</svg>

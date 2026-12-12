@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="KENENISA OS Modular Monolith Architecture Blueprint">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <pattern id="archGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.8" fill="#1E293B" />
+    </pattern>
+    <clipPath id="archClip">
+      <rect width="1200" height="340" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#archClip)">
+    <rect width="1200" height="340" fill="url(#archBg)" />
+    <rect width="1200" height="340" fill="url(#archGrid)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <!-- Top Strip -->
+    <text x="36" y="36" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      SYSTEM ARCHITECTURE BLUEPRINT — MODULAR MONOLITH MONOREPO
+    </text>
+    <text x="1164" y="36" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#64748B">
+      npm workspaces • TypeScript Strict • HTTPS / HttpOnly
+    </text>
+
+    <!-- Connection Lines -->
+    <line x1="274" y1="184" x2="306" y2="184" stroke="#3AB1EC" stroke-width="2" />
+    <path d="M299 178 L307 184 L299 190" fill="none" stroke="#3AB1EC" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="490" y1="184" x2="522" y2="184" stroke="#6366F1" stroke-width="2" />
+    <path d="M515 178 L523 184 L515 190" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="896" y1="130" x2="928" y2="130" stroke="#22C55E" stroke-width="2" />
+    <path d="M921 124 L929 130 L921 136" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="896" y1="248" x2="928" y2="248" stroke="#A855F7" stroke-width="2" />
+    <path d="M921 242 L929 248 L921 254" fill="none" stroke="#A855F7" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Column 1: Frontend -->
+    <g transform="translate(36, 58)">
+      <rect width="238" height="252" rx="14" fill="#0B1324" stroke="#3AB1EC" stroke-opacity="0.55" stroke-width="1.4" />
+      <rect width="238" height="34" rx="14" fill="#3AB1EC" fill-opacity="0.14" />
+      <text x="16" y="22" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#7DD3FC">APPS/WEB • CLIENT SPA</text>
+
+      <rect x="14" y="48" width="210" height="48" rx="9" fill="#111C33" stroke="#1E293B" />
+      <text x="26" y="69" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">React 19 + Vite + R7</text>
+      <text x="26" y="86" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Tailwind v3 • 33 Pages • Roboto</text>
+
+      <rect x="14" y="106" width="210" height="58" rx="9" fill="#111C33" stroke="#1E293B" />
+      <text x="26" y="127" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Smart API Client</text>
+      <text x="26" y="144" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">In-memory TTL Cache + Dedup</text>
+      <text x="26" y="157" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#38BDF8">60s Cold-Start Resilience</text>
+
+      <rect x="14" y="174" width="210" height="62" rx="9" fill="#111C33" stroke="#1E293B" />
+      <text x="26" y="195" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Edge Hosting</text>
+      <text x="26" y="212" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Vercel Global CDN + Rewrites</text>
+      <text x="26" y="227" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#4ADE80">49/49 Web Tests Verified</text>
+    </g>
+
+    <!-- Column 2: Shared Contracts -->
+    <g transform="translate(306, 58)">
+      <rect width="184" height="252" rx="14" fill="#0B1324" stroke="#6366F1" stroke-opacity="0.55" stroke-width="1.4" />
+      <rect width="184" height="34" rx="14" fill="#6366F1" fill-opacity="0.14" />
+      <text x="14" y="22" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#A5B4FC">PACKAGES/SHARED</text>
+
+      <rect x="14" y="48" width="156" height="58" rx="9" fill="#111C33" stroke="#1E293B" />
+      <text x="24" y="69" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">Zod Contracts</text>
+      <text x="24" y="86" font-family="'Inter', sans-serif" font-size="10.5" fill="#94A3B8">auth.ts &amp; domain.ts</text>
+      <text x="24" y="99" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#818CF8">Zero Validation Drift</text>
+
+      <rect x="14" y="116" width="156" height="58" rx="9" fill="#111C33" stroke="#1E293B" />
+      <text x="24" y="137" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">Shared DTO Types</text>
+      <text x="24" y="154" font-family="'Inter', sans-serif" font-size="10.5" fill="#94A3B8">api • auth • domain</text>
+      <text x="24" y="167" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#818CF8">TS Project References</text>
+
+      <rect x="14" y="184" width="156" height="52" rx="9" fill="#111C33" stroke="#1E293B" />
+      <text x="24" y="205" font-family="'Inter', sans-serif" font-size="12.5" font-weight="700" fill="#F8FAFC">System Constants</text>
+      <text x="24" y="222" font-family="'Inter', sans-serif" font-size="10.5" fill="#94A3B8">Priorities &amp; Envelopes</text>
+    </g>
+
+    <!-- Column 3: Express API Modular Monolith -->
+    <g transform="translate(522, 58)">
+      <rect width="374" height="252" rx="14" fill="#0B1324" stroke="#3B82F6" stroke-opacity="0.6" stroke-width="1.4" />
+      <rect width="374" height="34" rx="14" fill="#3B82F6" fill-opacity="0.14" />
+      <text x="16" y="22" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#93C5FD">APPS/API • EXPRESS MODULAR MONOLITH</text>
+
+      <!-- Middleware Strip -->
+      <rect x="14" y="46" width="346" height="36" rx="8" fill="#1E293B" fill-opacity="0.7" stroke="#334155" />
+      <text x="187" y="68" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#E2E8F0">
+        Helmet → CORS → RateLimit → RequestId → Pino → Auth → Zod
+      </text>
+
+      <!-- Domain Grid inside API -->
+      <g transform="translate(14, 92)">
+        <rect x="0" y="0" width="168" height="44" rx="8" fill="#111C33" stroke="#1E293B" />
+        <text x="12" y="19" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Strategy &amp; NBA</text>
+        <text x="12" y="35" font-family="'Inter', sans-serif" font-size="10" fill="#94A3B8">Workstreams • Goals • Tasks</text>
+
+        <rect x="178" y="0" width="168" height="44" rx="8" fill="#111C33" stroke="#1E293B" />
+        <text x="190" y="19" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Multi-Horizon Plan</text>
+        <text x="190" y="35" font-family="'Inter', sans-serif" font-size="10" fill="#94A3B8">Year/Mo/Wk/Day • Blocks</text>
+
+        <rect x="0" y="52" width="168" height="44" rx="8" fill="#111C33" stroke="#1E293B" />
+        <text x="12" y="71" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Mastery &amp; ASTU</text>
+        <text x="12" y="87" font-family="'Inter', sans-serif" font-size="10" fill="#94A3B8">Academics • Grad • Skills</text>
+
+        <rect x="178" y="52" width="168" height="44" rx="8" fill="#111C33" stroke="#1E293B" />
+        <text x="190" y="71" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Telemetry &amp; Export</text>
+        <text x="190" y="87" font-family="'Inter', sans-serif" font-size="10" fill="#94A3B8">Analytics • Reviews • .xlsx</text>
+
+        <rect x="0" y="104" width="346" height="42" rx="8" fill="#172554" fill-opacity="0.45" stroke="#3B82F6" stroke-opacity="0.4" />
+        <text x="173" y="123" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#93C5FD">
+          Identity, Automation, Integrations &amp; Server-Timing Profiler
+        </text>
+        <text x="173" y="139" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#60A5FA">
+          21 Domain Modules • Event Bus Cascade • Microsecond DB Observability
+        </text>
+      </g>
+    </g>
+
+    <!-- Column 4 Top: Database -->
+    <g transform="translate(928, 58)">
+      <rect width="236" height="122" rx="14" fill="#0B1324" stroke="#22C55E" stroke-opacity="0.55" stroke-width="1.4" />
+      <rect width="236" height="32" rx="14" fill="#22C55E" fill-opacity="0.14" />
+      <text x="14" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#86EFAC">POSTGRESQL + PRISMA</text>
+
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Cloud Neon / Postgres 16</text>
+      <text x="16" y="75" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">46 Relational Models • 30 Enums</text>
+      <text x="16" y="94" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">Interactive TX • Cascade Deletes</text>
+      <text x="16" y="111" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#4ADE80">GET /api/v1/ready Verified</text>
+    </g>
+
+    <!-- Column 4 Bottom: Intelligence Core -->
+    <g transform="translate(928, 194)">
+      <rect width="236" height="116" rx="14" fill="#0B1324" stroke="#A855F7" stroke-opacity="0.55" stroke-width="1.4" />
+      <rect width="236" height="32" rx="14" fill="#A855F7" fill-opacity="0.14" />
+      <text x="14" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#D8B4FE">AI INTELLIGENCE CORE</text>
+
+      <text x="16" y="55" font-family="'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Multi-Provider Engine</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Gemini • OpenAI • Grounded DB</text>
+      <text x="16" y="92" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Context Builder + User Memory</text>
+      <text x="16" y="108" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#C084FC">PROPOSE → CONFIRM Safety</text>
+    </g>
+  </g>
+</svg>

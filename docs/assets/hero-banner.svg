@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="KENENISA OS Hero Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="52%" stop-color="#0D1526" />
+      <stop offset="100%" stop-color="#11192E" />
+    </linearGradient>
+
+    <radialGradient id="cyanGlow" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#3AB1EC" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#3AB1EC" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="indigoGlow" cx="76%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.20" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="orangeGlow" cx="90%" cy="92%" r="36%">
+      <stop offset="0%" stop-color="#FF5A00" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FF5A00" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="topAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3AB1EC" />
+      <stop offset="32%" stop-color="#3B82F6" />
+      <stop offset="65%" stop-color="#6366F1" />
+      <stop offset="85%" stop-color="#A855F7" />
+      <stop offset="100%" stop-color="#FF5A00" />
+    </linearGradient>
+
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3AB1EC" />
+      <stop offset="55%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="68%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#7DD3FC" />
+    </linearGradient>
+
+    <pattern id="gridPattern" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.55" />
+    </pattern>
+
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="1200" height="360" rx="22" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Canvas & Atmospheric Gradients -->
+    <rect width="1200" height="360" fill="url(#bgGrad)" />
+    <rect width="1200" height="360" fill="url(#gridPattern)" />
+    <rect width="1200" height="360" fill="url(#cyanGlow)" />
+    <rect width="1200" height="360" fill="url(#indigoGlow)" />
+    <rect width="1200" height="360" fill="url(#orangeGlow)" />
+
+    <!-- Subtle Orbital Telemetry Rings (Top Right) -->
+    <g transform="translate(1065, 95)" opacity="0.24" fill="none">
+      <circle r="135" stroke="#3AB1EC" stroke-width="1" stroke-dasharray="4 6" />
+      <circle r="98" stroke="#6366F1" stroke-width="1" />
+      <circle r="62" stroke="#A855F7" stroke-width="1" stroke-dasharray="2 4" />
+      <circle cx="98" cy="0" r="4" fill="#3AB1EC" />
+      <circle cx="-44" cy="44" r="3.5" fill="#FF5A00" />
+    </g>
+
+    <!-- Outer Border & Top Accent Line -->
+    <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="21.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+    <rect x="0" y="0" width="1200" height="4" fill="url(#topAccent)" />
+
+    <!-- Brand Tile Emblem -->
+    <g transform="translate(64, 58)">
+      <rect x="0" y="0" width="88" height="88" rx="22" fill="url(#logoGrad)" />
+      <rect x="2" y="2" width="84" height="84" rx="20" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.5" />
+      <!-- Crisp Geometric K + Bolt Icon -->
+      <path d="M28 24 V64 M28 44 L54 24 M36 41 L58 64" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <circle cx="63" cy="24" r="5" fill="#FFD700" />
+    </g>
+
+    <!-- Eyebrow Pill -->
+    <g transform="translate(174, 58)">
+      <rect x="0" y="0" width="448" height="26" rx="13" fill="#0EA5E9" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1" />
+      <circle cx="15" cy="13" r="4" fill="#22C55E" />
+      <text x="27" y="17" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, monospace" font-size="11" font-weight="600" fill="#7DD3FC" letter-spacing="0.8">
+        PERSONAL ENGINEERING &amp; CAREER OS • ENTERPRISE MONOLITH
+      </text>
+    </g>
+
+    <!-- Main Brand Wordmark -->
+    <text x="174" y="132" font-family="'Inter', 'Segoe UI', 'Roboto', -apple-system, sans-serif" font-size="50" font-weight="800" fill="url(#titleGrad)" letter-spacing="1.2">
+      KENENISA OS
+    </text>
+
+    <!-- Tagline -->
+    <text x="176" y="166" font-family="'Inter', 'Segoe UI', 'Roboto', -apple-system, sans-serif" font-size="14.5" font-weight="400" fill="#94A3B8">
+      Deterministic execution engine uniting strategic planning, task DAGs, academic telemetry &amp; grounded AI intelligence.
+    </text>
+
+    <!-- Divider Rule -->
+    <line x1="64" y1="196" x2="1136" y2="196" stroke="#1E293B" stroke-width="1.2" />
+
+    <!-- 4 Architectural Telemetry Cards (Width 247px, Gap 28px) -->
+    <!-- Card 1: Schema -->
+    <g transform="translate(64, 218)">
+      <rect width="247" height="102" rx="14" fill="#0F172A" fill-opacity="0.9" stroke="#1E293B" stroke-width="1.2" />
+      <rect width="247" height="3.5" rx="2" fill="#3AB1EC" />
+      <text x="20" y="30" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#3AB1EC" letter-spacing="1">DATA LAYER</text>
+      <text x="20" y="62" font-family="'Inter', 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#F8FAFC">46 Models</text>
+      <text x="20" y="84" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#94A3B8">30 Enums • Prisma + Postgres</text>
+    </g>
+
+    <!-- Card 2: API Domains -->
+    <g transform="translate(339, 218)">
+      <rect width="247" height="102" rx="14" fill="#0F172A" fill-opacity="0.9" stroke="#1E293B" stroke-width="1.2" />
+      <rect width="247" height="3.5" rx="2" fill="#6366F1" />
+      <text x="20" y="30" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#818CF8" letter-spacing="1">MODULAR API</text>
+      <text x="20" y="62" font-family="'Inter', 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#F8FAFC">21 Domains</text>
+      <text x="20" y="84" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#94A3B8">REST /api/v1 • Zod + Pino</text>
+    </g>
+
+    <!-- Card 3: Frontend App -->
+    <g transform="translate(614, 218)">
+      <rect width="247" height="102" rx="14" fill="#0F172A" fill-opacity="0.9" stroke="#1E293B" stroke-width="1.2" />
+      <rect width="247" height="3.5" rx="2" fill="#A855F7" />
+      <text x="20" y="30" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#C084FC" letter-spacing="1">WEB WORKSPACE</text>
+      <text x="20" y="62" font-family="'Inter', 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#F8FAFC">33 Pages</text>
+      <text x="20" y="84" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#94A3B8">React 19 + Vite + Tailwind</text>
+    </g>
+
+    <!-- Card 4: Verification & Security -->
+    <g transform="translate(889, 218)">
+      <rect width="247" height="102" rx="14" fill="#0F172A" fill-opacity="0.9" stroke="#1E293B" stroke-width="1.2" />
+      <rect width="247" height="3.5" rx="2" fill="#22C55E" />
+      <text x="20" y="30" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#4ADE80" letter-spacing="1">TRUST &amp; QA</text>
+      <text x="20" y="62" font-family="'Inter', 'Segoe UI', sans-serif" font-size="25" font-weight="800" fill="#F8FAFC">33 Suites</text>
+      <text x="20" y="84" font-family="'Inter', 'Segoe UI', sans-serif" font-size="11.5" fill="#94A3B8">Argon2id • SHA-256 • IDOR</text>
+    </g>
+  </g>
+</svg>
