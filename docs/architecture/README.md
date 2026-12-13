@@ -173,10 +173,24 @@ Architectural guarantees enforced structurally across services and database tran
   <img src="../assets/architecture-rbac-users.svg" alt="KENENISA OS RBAC Role Architecture" width="100%" />
 </div>
 
+<br />
+
+<div align="center">
+  <img src="../assets/architecture-functional-matrix.svg" alt="Functional Architecture Capability Map" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="../assets/architecture-nfr-iso25010.svg" alt="ISO/IEC 25010 Non-Functional Quality Architecture" width="100%" />
+</div>
+
 | Quality Attribute | Architectural Target | Enforced Mechanism | Module Guide |
 | :--- | :--- | :--- | :--- |
+| **Functional Specs** | Full `FR-01`–`FR-10` coverage | 21 domain slices &amp; 33 UI screens traced end-to-end | [`requirements/README.md`](../requirements/README.md) |
 | **Determinism** | Zero opaque prioritization | 5-axis 100-point NBA scorer + 6-key tie-breaker | [`dashboard/README.md`](../../apps/api/src/domain/dashboard/README.md) |
 | **Graph Safety** | Zero circular task locks | DFS/BFS reachability + 5-level subtask depth guard | [`tasks/README.md`](../../apps/api/src/domain/tasks/README.md) |
+| **Time &amp; Capacity** | Conflict-free multi-horizon plans | Non-overlapping `TimeBlock` checks &amp; Excel `.xlsx` exports | [`planning/README.md`](../../apps/api/src/domain/planning/README.md), [`results/README.md`](../../apps/api/src/domain/results/README.md) |
 | **Observability** | Sub-millisecond span clarity | `AsyncLocalStorage` + `hrtime.bigint()` + `Server-Timing` | [`api/src/lib/README.md`](../../apps/api/src/lib/README.md) |
 | **Resilience** | Cold-start immunity | Web `60s` timeout + Prisma `3x` exponential DB retry | [`web/src/lib/README.md`](../../apps/web/src/lib/README.md) |
 | **Access Governance** | Fail-closed multi-tenancy | `requireRole('OWNER', 'ADMIN')` + `userId` scoping | [`users/README.md`](../../apps/api/src/domain/users/README.md) |

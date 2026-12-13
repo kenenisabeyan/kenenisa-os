@@ -40,9 +40,9 @@ This directory hosts the complete technical knowledge graph for **KENENISA OS** 
       <code>8 ADRs</code> • <a href="./decisions/0001-monorepo.md">Monorepo</a> • <a href="./decisions/0007-authentication-strategy.md">Auth</a> • <a href="./decisions/0008-product-evolution-loop.md">Evolution</a>
     </td>
     <td width="50%" valign="top">
-      <h3>🛠️ <a href="./development/README.md">Developer Guide &amp; Setup</a></h3>
-      <p>Local workspace onboarding, PostgreSQL/Neon seeding, owner provisioning scripts, ESLint/TypeScript gates, and troubleshooting.</p>
-      <code>Onboarding</code> • <a href="./requirements/README.md">Requirements</a> • <a href="./design-system.md">Design System</a>
+      <h3>🛠️ <a href="./development/README.md">Dev Guide &amp; Requirements (FR + NFR)</a></h3>
+      <p>Workspace onboarding, PostgreSQL/Neon scripts, IEEE Functional (<code>FR-01–10</code>) &amp; ISO/IEC 25010 NFRs (<code>NFR-01–07</code>).</p>
+      <code>Onboarding &amp; SLOs</code> • <a href="./requirements/README.md">FR/NFR Spec</a> • <a href="./design-system.md">Design System</a>
     </td>
   </tr>
 </table>

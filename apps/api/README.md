@@ -77,6 +77,9 @@ npm run lint --workspace=@kenenisa-os/api
 | `src/domain/` | 21 domain slices (controllers, services, routes, AI core) | [`src/domain/README.md`](./src/domain/README.md) |
 | `src/domain/dashboard/` | Command Center &amp; 100-Pt Deterministic NBA Engine | [`dashboard/README.md`](./src/domain/dashboard/README.md) |
 | `src/domain/tasks/` | 5-Level Tasks, Cycle-Safe DAGs &amp; Cascade Hooks | [`tasks/README.md`](./src/domain/tasks/README.md) |
+| `src/domain/planning/` | 4-Horizon Plans, TimeBlocks &amp; Capacity Math | [`planning/README.md`](./src/domain/planning/README.md) |
+| `src/domain/results/` | Multi-Horizon Analytics &amp; 3-Sheet ExcelJS `.xlsx` | [`results/README.md`](./src/domain/results/README.md) |
+| `src/domain/graduation/` | ASTU 5th-Year Academics &amp; Capstone Readiness | [`graduation/README.md`](./src/domain/graduation/README.md) |
 | `src/domain/users/` | `OWNER`/`ADMIN`/`USER` RBAC Governance &amp; Provisioning | [`users/README.md`](./src/domain/users/README.md) |
 | `src/domain/intelligence/` | AI Context Builder, Gemini/OpenAI/Grounded &amp; Two-Phase safety | [`intelligence/README.md`](./src/domain/intelligence/README.md) |
 | `src/domain/integration/` | Bidirectional state cascades &amp; external sync adapters | [`integration/README.md`](./src/domain/integration/README.md) |

@@ -42,9 +42,9 @@ The unified frontend experience for **KENENISA OS** — combining a public archi
 | :--- | :--- | :--- |
 | `src/app/` | `config/`, `providers/`, and `router/` (`PublicLayout` + `ProtectedRoute /app/*`) | [`src/app/router/index.tsx`](./src/app/router/index.tsx) |
 | `src/components/` | UI primitives, layouts, `PageAiCopilot` & `PerformanceInspectorModal` | [`src/components/README.md`](./src/components/README.md) |
-| `src/features/` | 19 feature API clients & domain hooks (`tasks`, `planning`, `intelligence`...) | — |
+| `src/features/` | 19 feature API clients &amp; domain hooks (`tasks`, `planning`, `intelligence`...) | [`src/features/README.md`](./src/features/README.md) |
 | `src/hooks/` &amp; `src/lib/` | `api-client` (60s resilience), `webPerformanceProfiler`, motion &amp; scroll reveal | [`src/lib/README.md`](./src/lib/README.md) |
-| `src/pages/` | 33 page views (Command Center, Kanban, Planning, Graduation, Analytics...) | — |
+| `src/pages/` | 33 page views (Command Center, Kanban, Planning, Graduation, Analytics...) | [`src/pages/README.md`](./src/pages/README.md) |
 | `e2e/` | 10 Playwright full-stack browser specs | [`e2e/README.md`](./e2e/README.md) |
 
 ---

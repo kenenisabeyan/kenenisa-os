@@ -124,6 +124,18 @@ Task Execution (Task DAG + NBA)
 
 <br />
 
+<div align="center">
+  <img src="./docs/assets/architecture-functional-matrix.svg" alt="Functional Architecture Capability Map" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/architecture-nfr-iso25010.svg" alt="ISO/IEC 25010 Non-Functional Quality Architecture" width="100%" />
+</div>
+
+<br />
+
 ```mermaid
 flowchart LR
     User([👤 Owner / Engineer]) -->|HttpOnly Cookie / CORS| WebUI["🖥️ React 19 SPA<br/>Vite + Tailwind + Router v7"]
@@ -145,7 +157,7 @@ flowchart LR
     Ops --> AI["🤖 AI Provider Factory<br/>Gemini • OpenAI • Grounded Engine"]
 ```
 
-- Full system architecture, state machines, sequence diagrams &amp; invariant contracts live in **[`docs/architecture/README.md`](./docs/architecture/README.md)**.
+- Full system architecture, state machines, sequence diagrams &amp; invariant contracts live in **[`docs/architecture/README.md`](./docs/architecture/README.md)**; formal Functional (`FR-01`–`FR-10`) &amp; ISO/IEC 25010 Non-Functional (`NFR-01`–`NFR-07`) specs live in **[`docs/requirements/README.md`](./docs/requirements/README.md)**.
 
 </details>
 
@@ -378,6 +390,9 @@ npm run format:check               # Verifies Prettier formatting consistency
 | &nbsp;&nbsp;↳ `src/middleware/` | Helmet, CORS, 3-Tier Rate Limits, `AsyncLocalStorage`, Auth &amp; Zod | [Middleware README](./apps/api/src/middleware/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/dashboard/` | Command Center Aggregator &amp; 100-Pt Deterministic NBA Engine | [Dashboard README](./apps/api/src/domain/dashboard/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/tasks/` | 5-Level Subtasks • Cycle-Safe DAG Validation &amp; Cascade Rollups | [Tasks DAG README](./apps/api/src/domain/tasks/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/planning/` | 4-Horizon Plans (`Year → Day`) • Conflict-Free TimeBlocks &amp; Capacity | [Planning README](./apps/api/src/domain/planning/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/results/` | Multi-Horizon Insights &amp; 3-Sheet `ExcelJS` `.xlsx` Export | [Results README](./apps/api/src/domain/results/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/graduation/` | ASTU 5th-Year Academic &amp; Individual/Group Capstone Engine | [Graduation README](./apps/api/src/domain/graduation/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/users/` | `OWNER` / `ADMIN` / `USER` RBAC • Atomic Provisioning &amp; Audit | [Users RBAC README](./apps/api/src/domain/users/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/intelligence/` | AI Context Builder • Gemini/OpenAI/Grounded • `PROPOSE → CONFIRM` | [AI Core README](./apps/api/src/domain/intelligence/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/integration/` | Bidirectional DAG/Rollup Cascades &amp; GitHub/Google Sync Adapters | [Integration README](./apps/api/src/domain/integration/README.md) |
@@ -385,7 +400,9 @@ npm run format:check               # Verifies Prettier formatting consistency
 | &nbsp;&nbsp;↳ `src/__tests__/` | 21 Vitest + Supertest Integration &amp; Domain Test Suites | [Test Suite README](./apps/api/src/__tests__/README.md) |
 | **`apps/web`** | React 19 + Vite 5 + Router v7 + Tailwind v3 (33 Pages • 19 Features) | [Frontend README](./apps/web/README.md) |
 | &nbsp;&nbsp;↳ `src/components/` | UI Primitives • `PageAiCopilot` • `PerformanceInspectorModal` | [Components README](./apps/web/src/components/README.md) |
+| &nbsp;&nbsp;↳ `src/features/` | 19 Feature API Clients, Auth Context &amp; Contract Vitest Suites | [Features README](./apps/web/src/features/README.md) |
 | &nbsp;&nbsp;↳ `src/lib/` | 45s GET Cache • 60s Resilience • `RouteProfiler` • Scroll Reveal | [Web Lib README](./apps/web/src/lib/README.md) |
+| &nbsp;&nbsp;↳ `src/pages/` | 33 Screens (4 Public • 3 Recovery • 26 Lazy `/app/*` Workspaces) | [Pages README](./apps/web/src/pages/README.md) |
 | &nbsp;&nbsp;↳ `e2e/` | 10 Playwright Full-Stack User Flow Specs | [E2E README](./apps/web/e2e/README.md) |
 | **`packages/shared`** | Single-Source DTO Types, Zod Validation Schemas &amp; Constants | [Shared README](./packages/shared/README.md) |
 | **`docker/`** | Multi-Stage `postgres:16`, API &amp; Nginx SPA Container Stack | [Docker README](./docker/README.md) |

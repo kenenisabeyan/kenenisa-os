@@ -39,11 +39,11 @@ flowchart LR
 
 ## 🗂️ Registered Domain Modules (`21 Modules`)
 
-| Strategic & Execution | Planning & Time | Mastery & Growth | Intelligence & Platform |
+| Strategic &amp; Execution | Planning &amp; Time | Mastery &amp; Growth | Intelligence &amp; Platform |
 | :--- | :--- | :--- | :--- |
-| `workstreams/` | `planning/` | `academics/` | [`intelligence/`](./intelligence/README.md) (`context`, `memory`, `tools`, `safety`, `provider`) |
-| `goals/` | `results/` (`.xlsx` Export) | `graduation/` | [`automation/`](./automation/README.md) (`DomainEventBus` + Rule Engine) |
+| `workstreams/` | [`planning/`](./planning/README.md) (4-Horizon + TimeBlocks) | `academics/` | [`intelligence/`](./intelligence/README.md) (`context`, `memory`, `tools`, `safety`) |
+| `goals/` | [`results/`](./results/README.md) (3-Sheet `.xlsx` Export) | [`graduation/`](./graduation/README.md) (ASTU Capstones) | [`automation/`](./automation/README.md) (`DomainEventBus` + Rule Engine) |
 | `projects/` | `reviews/` (Weekly Retro) | `learning/` | [`integration/`](./integration/README.md) (`InternalCascadeService` + Adapters) |
 | `milestones/` | `analytics/` | `skills/` | `auth/` (Argon2id + Sessions + Recovery) |
-| `tasks/` | Cycle-Safe DAG &amp; 5-Level Hierarchy ([`README`](./tasks/README.md)) | — | `evidence/` | [`users/`](./users/README.md) (`OWNER` / `ADMIN` / `USER` RBAC) |
-| `dashboard/` | NBA 100-Pt Scoring Engine ([`README`](./dashboard/README.md)) | — | `opportunities/` | — |
+| [`tasks/`](./tasks/README.md) (DAG + 5-Level) | — | `evidence/` | [`users/`](./users/README.md) (`OWNER` / `ADMIN` / `USER` RBAC) |
+| [`dashboard/`](./dashboard/README.md) (100-Pt NBA) | — | `opportunities/` | — |
