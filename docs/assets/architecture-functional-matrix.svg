@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="KENENISA OS Functional Architecture Capability Map">
+  <defs>
+    <linearGradient id="fnBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="fnClip">
+      <rect width="1200" height="310" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#fnClip)">
+    <rect width="1200" height="310" fill="url(#fnBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="308.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      FUNCTIONAL ARCHITECTURE — 21 API DOMAINS • 33 UI SCREENS • CLOSED-LOOP WORKFLOWS
+    </text>
+    <text x="1156" y="34" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#38BDF8">
+      IEEE 830 Functional Traceability
+    </text>
+
+    <!-- Row 1: 3 Cards (width 350, gap 31 => 44, 425, 806) -->
+    <!-- Card 1: FR-01..02 Command Center & Strategy -->
+    <g transform="translate(44, 56)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#FF5A00" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FDBA74">FR-01 / FR-02 • EXECUTION &amp; DAG ENGINE</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Strategy, Tasks &amp; Next Best Action</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 7 Workstreams → Goals → Projects → Milestones</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 5-Level Tasks, Cycle-Safe DAG &amp; 100-Pt NBA</text>
+    </g>
+
+    <!-- Card 2: FR-03..04 Planning & Results -->
+    <g transform="translate(425, 56)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#3AB1EC" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#7DD3FC">FR-03 / FR-04 • PLANNING &amp; .XLSX EXPORT</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">4-Horizon Plans &amp; Capacity Budgets</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Year / Month / Week / Day + Overlap Guard</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 3-Sheet ExcelJS .xlsx Export &amp; Analytics</text>
+    </g>
+
+    <!-- Card 3: FR-05 ASTU & Graduation -->
+    <g transform="translate(806, 56)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#22C55E" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#86EFAC">FR-05 • ACADEMIC &amp; GRADUATION</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">ASTU 5th-Year &amp; Capstone Command</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Individual + Group Graduation Workspaces</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 7 ASTU Courses, Exams &amp; Comprehension Depth</text>
+    </g>
+
+    <!-- Row 2 -->
+    <!-- Card 4: FR-06..07 Learning, Skills & Evidence -->
+    <g transform="translate(44, 180)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#6366F1" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#A5B4FC">FR-06 / FR-07 • MASTERY &amp; EVIDENCE</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Skill Matrix &amp; Proof-of-Work Engine</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Learning Tracks + Activity Minute Rollups</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• GitHub/Deployment Evidence + Weekly Reviews</text>
+    </g>
+
+    <!-- Card 5: FR-08 Career Pipeline -->
+    <g transform="translate(425, 180)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#FFD700" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FDE047">FR-08 • CAREER &amp; FREELANCING</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Opportunities &amp; Portfolio Linker</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Freelance, Internship, Full-Time &amp; Client Flow</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Cross-linked Skills, Projects &amp; Evidence</text>
+    </g>
+
+    <!-- Card 6: FR-09..10 AI Core & Automation -->
+    <g transform="translate(806, 180)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#A855F7" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#D8B4FE">FR-09 / FR-10 • AI CORE &amp; INTEGRATIONS</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Copilot, Event Bus &amp; RBAC Identity</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Gemini/OpenAI/Grounded + 2-Phase Confirm</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• GCal/Gmail/GitHub/Drive Sync + Self-Recovery</text>
+    </g>
+  </g>
+</svg>

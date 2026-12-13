@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="KENENISA OS ISO/IEC 25010 Non-Functional Quality Architecture">
+  <defs>
+    <linearGradient id="nfrBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="nfrClip">
+      <rect width="1200" height="310" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#nfrClip)">
+    <rect width="1200" height="310" fill="url(#nfrBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="308.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      ISO/IEC 25010 NON-FUNCTIONAL ARCHITECTURE — QUALITY ATTRIBUTES &amp; SLO TARGETS
+    </text>
+    <text x="1156" y="34" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#4ADE80">
+      Verified Across CI, Telemetry &amp; Production Guardrails
+    </text>
+
+    <!-- NFR 1: Performance -->
+    <g transform="translate(44, 56)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#3AB1EC" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#7DD3FC">NFR-01 • PERFORMANCE EFFICIENCY</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">µs Timing, Caching &amp; 60fps Scroll</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 45s GET cache + request dedup + lazy splits</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Server-Timing headers + 150ms slow-DB warn</text>
+    </g>
+
+    <!-- NFR 2: Security -->
+    <g transform="translate(425, 56)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#8B5CF6" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#C4B5FD">NFR-02 • SECURITY &amp; ZERO TRUST</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">OWASP + Anti-IDOR + AI Safety</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Argon2id + SHA-256 HttpOnly cookies</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 3-tier rate limits + userId scoping + 2FA AI</text>
+    </g>
+
+    <!-- NFR 3: Reliability -->
+    <g transform="translate(806, 56)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#22C55E" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#86EFAC">NFR-03 • RELIABILITY &amp; RESILIENCE</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Fault-Tolerant Serverless Wake</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Prisma 3x backoff retry on Neon cold wake</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 60s client timeout + 10s SIGTERM shutdown</text>
+    </g>
+
+    <!-- NFR 4: Observability -->
+    <g transform="translate(44, 180)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#6366F1" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#A5B4FC">NFR-04 • OBSERVABILITY &amp; OPS</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Distributed Tracing &amp; Probes</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• X-Request-ID + Pino JSON + AuditLog</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• /health, /live, /ready + Live RouteProfiler</text>
+    </g>
+
+    <!-- NFR 5: Maintainability -->
+    <g transform="translate(425, 180)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#FF5A00" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FDBA74">NFR-05 • MAINTAINABILITY</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Modular Monolith &amp; CI Gates</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Shared Zod contracts + strict TS refs</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 0-warn ESLint + 21 API + 12 Web + 10 E2E</text>
+    </g>
+
+    <!-- NFR 6: Portability & UX -->
+    <g transform="translate(806, 180)">
+      <rect width="350" height="108" rx="14" fill="#0B1324" stroke="#A855F7" stroke-width="1.4" />
+      <text x="16" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#D8B4FE">NFR-06 • PORTABILITY &amp; USABILITY</text>
+      <text x="16" y="52" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Container Neutral &amp; Touch Ready</text>
+      <text x="16" y="74" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 2-stage Docker + Vercel + Render + Neon</text>
+      <text x="16" y="93" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 240px RAF pre-reveal + pan-y touch fluidity</text>
+    </g>
+  </g>
+</svg>
