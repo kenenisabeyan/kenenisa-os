@@ -45,5 +45,5 @@ flowchart LR
 | `goals/` | `results/` (`.xlsx` Export) | `graduation/` | [`automation/`](./automation/README.md) (`DomainEventBus` + Rule Engine) |
 | `projects/` | `reviews/` (Weekly Retro) | `learning/` | [`integration/`](./integration/README.md) (`InternalCascadeService` + Adapters) |
 | `milestones/` | `analytics/` | `skills/` | `auth/` (Argon2id + Sessions + Recovery) |
-| `tasks/` (DAG Blocker Safe) | — | `evidence/` | `users/` (`OWNER` / `ADMIN` / `USER` RBAC) |
-| `dashboard/` (NBA Engine) | — | `opportunities/` | — |
+| `tasks/` | Cycle-Safe DAG &amp; 5-Level Hierarchy ([`README`](./tasks/README.md)) | — | `evidence/` | [`users/`](./users/README.md) (`OWNER` / `ADMIN` / `USER` RBAC) |
+| `dashboard/` | NBA 100-Pt Scoring Engine ([`README`](./dashboard/README.md)) | — | `opportunities/` | — |

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" width="1200" height="290" role="img" aria-label="KENENISA OS Observability Telemetry and Serverless Cold-Start Resilience">
+  <defs>
+    <linearGradient id="obsBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="obsClip">
+      <rect width="1200" height="290" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#obsClip)">
+    <rect width="1200" height="290" fill="url(#obsBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="288.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      COLD-START FAULT TOLERANCE &amp; MICROSECOND OBSERVABILITY ARCHITECTURE
+    </text>
+    <text x="1156" y="34" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#4ADE80">
+      End-to-End Browser-to-PostgreSQL Latency Correlation
+    </text>
+
+    <!-- Connector between Client & Backend -->
+    <line x1="394" y1="142" x2="434" y2="142" stroke="#3AB1EC" stroke-width="2" />
+    <circle cx="394" cy="142" r="3" fill="#3AB1EC">
+      <animate attributeName="cx" values="394;434;394" dur="2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Connector between Backend & Neon -->
+    <line x1="784" y1="142" x2="824" y2="142" stroke="#22C55E" stroke-width="2" />
+    <circle cx="784" cy="142" r="3" fill="#22C55E">
+      <animate attributeName="cx" values="784;824;784" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Tier 1: Frontend Client Resilience -->
+    <g transform="translate(44, 54)">
+      <rect width="350" height="184" rx="14" fill="#0B1324" stroke="#3AB1EC" stroke-width="1.4" />
+      <rect width="350" height="32" rx="14" fill="#3AB1EC" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#7DD3FC">FRONTEND RESILIENCE (APPS/WEB)</text>
+
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">Smart apiClient &amp; RouteProfiler</text>
+      <text x="16" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• 45s in-memory GET TTL cache</text>
+      <text x="16" y="98" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• In-flight request deduplication map</text>
+      <text x="16" y="118" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• 60s timeout accommodates Render cold wake</text>
+      <text x="16" y="138" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• React Profiler FMC + Warm/Cold nav tracking</text>
+      <rect x="16" y="150" width="318" height="22" rx="6" fill="#0EA5E9" fill-opacity="0.14" />
+      <text x="175" y="165" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#38BDF8">Parses Server-Timing into PerformanceInspectorModal</text>
+    </g>
+
+    <!-- Tier 2: Backend Profiler & ALS -->
+    <g transform="translate(436, 54)">
+      <rect width="348" height="184" rx="14" fill="#0B1324" stroke="#6366F1" stroke-width="1.4" />
+      <rect width="348" height="32" rx="14" fill="#6366F1" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC">API PROFILER &amp; TELEMETRY (APPS/API)</text>
+
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">AsyncLocalStorage + hrtime.bigint()</text>
+      <text x="16" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Per-request DB query counter &amp; ns accumulator</text>
+      <text x="16" y="98" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Ring buffers (200 routes • 500 DB samples)</text>
+      <text x="16" y="118" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Intercepts writeHead before headers flush</text>
+      <text x="16" y="138" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Slow DB warning logs threshold (&gt; 150ms)</text>
+      <rect x="16" y="150" width="316" height="22" rx="6" fill="#6366F1" fill-opacity="0.16" />
+      <text x="174" y="165" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#A5B4FC">GET /api/v1/performance/metrics + p95 stats</text>
+    </g>
+
+    <!-- Tier 3: Prisma Cold-Start Retry -->
+    <g transform="translate(826, 54)">
+      <rect width="330" height="184" rx="14" fill="#0B1324" stroke="#22C55E" stroke-width="1.4" />
+      <rect width="330" height="32" rx="14" fill="#22C55E" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#86EFAC">SERVERLESS DB RETRY (PRISMA)</text>
+
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">$allOperations Transient Recovery</text>
+      <text x="16" y="78" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Catches P1001, P1002, P1008, P1017</text>
+      <text x="16" y="98" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Handles 57P01, ETIMEDOUT &amp; ECONNRESET</text>
+      <text x="16" y="118" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Retries up to 3x (1.2s / 2.4s / 3.6s)</text>
+      <text x="16" y="138" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Interactive TX extended timeout (15s/45s)</text>
+      <rect x="16" y="150" width="298" height="22" rx="6" fill="#22C55E" fill-opacity="0.16" />
+      <text x="165" y="165" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#86EFAC">Zero Cold-Start Failure on Neon Cloud Wake</text>
+    </g>
+
+    <!-- Bottom Telemetry Banner -->
+    <rect x="44" y="248" width="1112" height="28" rx="14" fill="#111C33" stroke="#1E293B" />
+    <text x="600" y="266" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#94A3B8">
+      Response Headers: Server-Timing: db;dur=..., compute;dur=..., total;dur=...  |  X-Response-Time-Us  |  X-Request-ID
+    </text>
+  </g>
+</svg>

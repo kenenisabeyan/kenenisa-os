@@ -112,6 +112,18 @@ Task Execution (Task DAG + NBA)
 
 <br />
 
+<div align="center">
+  <img src="./docs/assets/architecture-nba-dag.svg" alt="Deterministic Next Best Action and Task DAG Engine" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/architecture-observability-resilience.svg" alt="Observability Telemetry and Serverless Cold-Start Resilience" width="100%" />
+</div>
+
+<br />
+
 ```mermaid
 flowchart LR
     User([👤 Owner / Engineer]) -->|HttpOnly Cookie / CORS| WebUI["🖥️ React 19 SPA<br/>Vite + Tailwind + Router v7"]
@@ -362,12 +374,18 @@ npm run format:check               # Verifies Prettier formatting consistency
 | :--- | :--- | :--- |
 | **`apps/api`** | Express Modular Monolith • 21 Domain Modules • Neon Retry &amp; `Server-Timing` | [Backend README](./apps/api/README.md) |
 | &nbsp;&nbsp;↳ `prisma/` | 46 Prisma Models • 30 Enums • Migrations &amp; Seeding | [Schema README](./apps/api/prisma/README.md) |
+| &nbsp;&nbsp;↳ `src/lib/` | Prisma `3x` Cold-Start Retry • `hrtime.bigint()` Profiler &amp; Pino | [Infra Lib README](./apps/api/src/lib/README.md) |
 | &nbsp;&nbsp;↳ `src/middleware/` | Helmet, CORS, 3-Tier Rate Limits, `AsyncLocalStorage`, Auth &amp; Zod | [Middleware README](./apps/api/src/middleware/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/dashboard/` | Command Center Aggregator &amp; 100-Pt Deterministic NBA Engine | [Dashboard README](./apps/api/src/domain/dashboard/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/tasks/` | 5-Level Subtasks • Cycle-Safe DAG Validation &amp; Cascade Rollups | [Tasks DAG README](./apps/api/src/domain/tasks/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/users/` | `OWNER` / `ADMIN` / `USER` RBAC • Atomic Provisioning &amp; Audit | [Users RBAC README](./apps/api/src/domain/users/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/intelligence/` | AI Context Builder • Gemini/OpenAI/Grounded • `PROPOSE → CONFIRM` | [AI Core README](./apps/api/src/domain/intelligence/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/integration/` | Bidirectional DAG/Rollup Cascades &amp; GitHub/Google Sync Adapters | [Integration README](./apps/api/src/domain/integration/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/automation/` | Typed `DomainEventBus` (`MAX_CASCADE_DEPTH = 3`) &amp; Rule Engine | [Automation README](./apps/api/src/domain/automation/README.md) |
+| &nbsp;&nbsp;↳ `src/__tests__/` | 21 Vitest + Supertest Integration &amp; Domain Test Suites | [Test Suite README](./apps/api/src/__tests__/README.md) |
 | **`apps/web`** | React 19 + Vite 5 + Router v7 + Tailwind v3 (33 Pages • 19 Features) | [Frontend README](./apps/web/README.md) |
 | &nbsp;&nbsp;↳ `src/components/` | UI Primitives • `PageAiCopilot` • `PerformanceInspectorModal` | [Components README](./apps/web/src/components/README.md) |
+| &nbsp;&nbsp;↳ `src/lib/` | 45s GET Cache • 60s Resilience • `RouteProfiler` • Scroll Reveal | [Web Lib README](./apps/web/src/lib/README.md) |
 | &nbsp;&nbsp;↳ `e2e/` | 10 Playwright Full-Stack User Flow Specs | [E2E README](./apps/web/e2e/README.md) |
 | **`packages/shared`** | Single-Source DTO Types, Zod Validation Schemas &amp; Constants | [Shared README](./packages/shared/README.md) |
 | **`docker/`** | Multi-Stage `postgres:16`, API &amp; Nginx SPA Container Stack | [Docker README](./docker/README.md) |

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-label="KENENISA OS Deterministic Next Best Action and Task DAG Engine">
+  <defs>
+    <linearGradient id="nbaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="scoreBar1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF5A00" />
+      <stop offset="100%" stop-color="#FB923C" />
+    </linearGradient>
+    <linearGradient id="scoreBar2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3AB1EC" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <clipPath id="nbaClip">
+      <rect width="1200" height="310" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#nbaClip)">
+    <rect width="1200" height="310" fill="url(#nbaBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="308.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="35" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      DETERMINISTIC DECISION &amp; TASK DAG ARCHITECTURE — ZERO BLACK-BOX HEURISTICS
+    </text>
+    <rect x="944" y="18" width="212" height="24" rx="12" fill="#3AB1EC" fill-opacity="0.14" stroke="#3AB1EC" stroke-opacity="0.35" />
+    <text x="1050" y="34" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#7DD3FC">
+      100-PT AUDITABLE ENGINE
+    </text>
+
+    <!-- Left Panel: DAG Validation & Candidate Pool -->
+    <g transform="translate(44, 56)">
+      <rect width="340" height="222" rx="14" fill="#0B1324" stroke="#3B82F6" stroke-width="1.4" />
+      <rect width="340" height="32" rx="14" fill="#3B82F6" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#93C5FD">1. TASK DAG &amp; ELIGIBILITY GATE</text>
+
+      <!-- DAG Mini Graph -->
+      <rect x="20" y="50" width="90" height="32" rx="8" fill="#1E293B" stroke="#22C55E" />
+      <text x="65" y="70" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#4ADE80">A (DONE)</text>
+
+      <line x1="110" y1="66" x2="146" y2="66" stroke="#22C55E" stroke-width="2" />
+      <rect x="148" y="50" width="90" height="32" rx="8" fill="#111C33" stroke="#3AB1EC" />
+      <text x="193" y="70" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#7DD3FC">B (READY)</text>
+
+      <!-- Animated Telemetry Dot -->
+      <circle cx="110" cy="66" r="3" fill="#4ADE80">
+        <animate attributeName="cx" values="110;146;110" dur="2.4s" repeatCount="indefinite" />
+      </circle>
+
+      <rect x="254" y="50" width="66" height="32" rx="8" fill="#1F1215" stroke="#EF4444" stroke-dasharray="3 2" />
+      <text x="287" y="70" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="9.5" fill="#FCA5A5">NO LOOP</text>
+
+      <rect x="20" y="98" width="300" height="106" rx="10" fill="#111C33" stroke="#1E293B" />
+      <text x="32" y="120" font-family="'Inter', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">Enforced Structural Rules</text>
+      <text x="32" y="140" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Max 5-level subtask nesting guard</text>
+      <text x="32" y="158" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• DFS/BFS rejects cyclic BLOCKS edges</text>
+      <text x="32" y="176" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Filters status ∈ {READY, IN_PROGRESS}</text>
+      <text x="32" y="194" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#60A5FA">0 Unresolved Blockers Required</text>
+    </g>
+
+    <!-- Arrow 1->2 -->
+    <line x1="386" y1="167" x2="416" y2="167" stroke="#3AB1EC" stroke-width="2" />
+    <path d="M409 161 L417 167 L409 173" fill="none" stroke="#3AB1EC" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Center Panel: 5-Axis 100-Point Scorer -->
+    <g transform="translate(420, 56)">
+      <rect width="420" height="222" rx="14" fill="#0B1324" stroke="#FF5A00" stroke-width="1.4" />
+      <rect width="420" height="32" rx="14" fill="#FF5A00" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FDBA74">2. 5-AXIS DETERMINISTIC SCORE BREAKDOWN</text>
+
+      <!-- Priority: 35 -->
+      <text x="18" y="60" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">Priority (P0→P3)</text>
+      <rect x="160" y="49" width="190" height="14" rx="7" fill="#1E293B" />
+      <rect x="160" y="49" width="190" height="14" rx="7" fill="url(#scoreBar1)" />
+      <text x="362" y="60" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#FDBA74">35pt</text>
+
+      <!-- Urgency: 30 -->
+      <text x="18" y="94" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">Due Date Urgency</text>
+      <rect x="160" y="83" width="190" height="14" rx="7" fill="#1E293B" />
+      <rect x="160" y="83" width="163" height="14" rx="7" fill="#F59E0B" />
+      <text x="362" y="94" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#FDE047">30pt</text>
+
+      <!-- Strategic: 20 -->
+      <text x="18" y="128" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">Workstream + Proj</text>
+      <rect x="160" y="117" width="190" height="14" rx="7" fill="#1E293B" />
+      <rect x="160" y="117" width="108" height="14" rx="7" fill="url(#scoreBar2)" />
+      <text x="362" y="128" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#7DD3FC">20pt</text>
+
+      <!-- Readiness: 10 -->
+      <text x="18" y="162" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">READY Unblocked</text>
+      <rect x="160" y="151" width="190" height="14" rx="7" fill="#1E293B" />
+      <rect x="160" y="151" width="54" height="14" rx="7" fill="#22C55E" />
+      <text x="362" y="162" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#86EFAC">10pt</text>
+
+      <!-- Continuity: 5 -->
+      <text x="18" y="196" font-family="'Inter', sans-serif" font-size="11.5" font-weight="600" fill="#E2E8F0">Active Continuity</text>
+      <rect x="160" y="185" width="190" height="14" rx="7" fill="#1E293B" />
+      <rect x="160" y="185" width="28" height="14" rx="7" fill="#A855F7" />
+      <text x="362" y="196" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#D8B4FE">05pt</text>
+    </g>
+
+    <!-- Arrow 2->3 -->
+    <line x1="842" y1="167" x2="872" y2="167" stroke="#22C55E" stroke-width="2" />
+    <path d="M865 161 L873 167 L865 173" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Right Panel: Tie-Breaker & Output -->
+    <g transform="translate(876, 56)">
+      <rect width="280" height="222" rx="14" fill="#0B1324" stroke="#22C55E" stroke-width="1.4" />
+      <rect width="280" height="32" rx="14" fill="#22C55E" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#86EFAC">3. TIE-BREAKER &amp; EXPLAINER</text>
+
+      <text x="18" y="60" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Deterministic Sort Chain</text>
+      <text x="18" y="84" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#7DD3FC">1. Total Score (DESC)</text>
+      <text x="18" y="104" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#7DD3FC">2. Task Priority (P0 → P3)</text>
+      <text x="18" y="124" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#7DD3FC">3. Due Date (ASC, nulls last)</text>
+      <text x="18" y="144" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#7DD3FC">4. Project Priority (DESC)</text>
+      <text x="18" y="164" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#7DD3FC">5. updatedAt → id</text>
+
+      <rect x="18" y="180" width="244" height="28" rx="8" fill="#22C55E" fill-opacity="0.14" stroke="#22C55E" stroke-opacity="0.35" />
+      <text x="140" y="198" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#86EFAC">Emits NextBestActionDto + Reasons</text>
+    </g>
+  </g>
+</svg>

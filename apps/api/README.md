@@ -75,11 +75,15 @@ npm run lint --workspace=@kenenisa-os/api
 | Path | Role | Documentation |
 | :--- | :--- | :--- |
 | `src/domain/` | 21 domain slices (controllers, services, routes, AI core) | [`src/domain/README.md`](./src/domain/README.md) |
+| `src/domain/dashboard/` | Command Center &amp; 100-Pt Deterministic NBA Engine | [`dashboard/README.md`](./src/domain/dashboard/README.md) |
+| `src/domain/tasks/` | 5-Level Tasks, Cycle-Safe DAGs &amp; Cascade Hooks | [`tasks/README.md`](./src/domain/tasks/README.md) |
+| `src/domain/users/` | `OWNER`/`ADMIN`/`USER` RBAC Governance &amp; Provisioning | [`users/README.md`](./src/domain/users/README.md) |
 | `src/domain/intelligence/` | AI Context Builder, Gemini/OpenAI/Grounded &amp; Two-Phase safety | [`intelligence/README.md`](./src/domain/intelligence/README.md) |
 | `src/domain/integration/` | Bidirectional state cascades &amp; external sync adapters | [`integration/README.md`](./src/domain/integration/README.md) |
 | `src/domain/automation/` | `DomainEventBus` &amp; loop-guarded automation rule engine | [`automation/README.md`](./src/domain/automation/README.md) |
+| `src/lib/` | Prisma Cold-Start Retry, `AsyncLocalStorage` Profiler &amp; Pino | [`src/lib/README.md`](./src/lib/README.md) |
 | `src/repositories/` | Encapsulated Prisma data-access rules &amp; patterns | [`src/repositories/README.md`](./src/repositories/README.md) |
 | `src/schemas/` | Endpoint-specific Zod validators | [`src/schemas/README.md`](./src/schemas/README.md) |
 | `src/middleware/` | Security headers, 3 rate-limiters, `Server-Timing`, Auth &amp; Zod guard | [`middleware/README.md`](./src/middleware/README.md) |
 | `prisma/` | 46-model relational schema (`schema.prisma`), migrations & seeds | [`prisma/README.md`](./prisma/README.md) |
-| `src/__tests__/` | 21 API Vitest suites covering IDOR, cycles, AI & `.xlsx` export | [`testing.md`](../../docs/architecture/testing.md) |
+| `src/__tests__/` | 21 API Vitest suites covering IDOR, cycles, AI & `.xlsx` export | [`__tests__/README.md`](./src/__tests__/README.md) |

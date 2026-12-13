@@ -152,6 +152,40 @@ Architectural guarantees enforced structurally across services and database tran
 
 ---
 
+## 🎯 Deterministic Engines, Telemetry & RBAC Blueprints
+
+<div align="center">
+  <img src="../assets/architecture-nba-dag.svg" alt="KENENISA OS Deterministic Next Best Action and Task DAG Engine" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="../assets/architecture-observability-resilience.svg" alt="KENENISA OS Cold-Start Fault Tolerance and Microsecond Telemetry" width="100%" />
+</div>
+
+<details>
+<summary><strong>📐 Architecture Quality Scorecard &amp; C4 Component Matrix</strong></summary>
+
+<br />
+
+<div align="center">
+  <img src="../assets/architecture-rbac-users.svg" alt="KENENISA OS RBAC Role Architecture" width="100%" />
+</div>
+
+| Quality Attribute | Architectural Target | Enforced Mechanism | Module Guide |
+| :--- | :--- | :--- | :--- |
+| **Determinism** | Zero opaque prioritization | 5-axis 100-point NBA scorer + 6-key tie-breaker | [`dashboard/README.md`](../../apps/api/src/domain/dashboard/README.md) |
+| **Graph Safety** | Zero circular task locks | DFS/BFS reachability + 5-level subtask depth guard | [`tasks/README.md`](../../apps/api/src/domain/tasks/README.md) |
+| **Observability** | Sub-millisecond span clarity | `AsyncLocalStorage` + `hrtime.bigint()` + `Server-Timing` | [`api/src/lib/README.md`](../../apps/api/src/lib/README.md) |
+| **Resilience** | Cold-start immunity | Web `60s` timeout + Prisma `3x` exponential DB retry | [`web/src/lib/README.md`](../../apps/web/src/lib/README.md) |
+| **Access Governance** | Fail-closed multi-tenancy | `requireRole('OWNER', 'ADMIN')` + `userId` scoping | [`users/README.md`](../../apps/api/src/domain/users/README.md) |
+| **Test Coverage** | Full-stack verification | `21` API Suites + `12` Web Suites + `10` E2E Specs | [`__tests__/README.md`](../../apps/api/src/__tests__/README.md) |
+
+</details>
+
+---
+
 ## 📚 Architecture Specification Library (`12 Specs`)
 
 ### Core Platform & Layer Architecture
