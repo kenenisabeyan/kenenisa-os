@@ -136,6 +136,18 @@ Task Execution (Task DAG + NBA)
 
 <br />
 
+<div align="center">
+  <img src="./docs/assets/architecture-cicd-pipeline.svg" alt="GitHub Actions CI/CD Pipeline" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/architecture-growth-career.svg" alt="Compounding Mastery, Evidence and Career Pipeline" width="100%" />
+</div>
+
+<br />
+
 ```mermaid
 flowchart LR
     User([👤 Owner / Engineer]) -->|HttpOnly Cookie / CORS| WebUI["🖥️ React 19 SPA<br/>Vite + Tailwind + Router v7"]
@@ -387,11 +399,16 @@ npm run format:check               # Verifies Prettier formatting consistency
 | **`apps/api`** | Express Modular Monolith • 21 Domain Modules • Neon Retry &amp; `Server-Timing` | [Backend README](./apps/api/README.md) |
 | &nbsp;&nbsp;↳ `prisma/` | 46 Prisma Models • 30 Enums • Migrations &amp; Seeding | [Schema README](./apps/api/prisma/README.md) |
 | &nbsp;&nbsp;↳ `src/lib/` | Prisma `3x` Cold-Start Retry • `hrtime.bigint()` Profiler &amp; Pino | [Infra Lib README](./apps/api/src/lib/README.md) |
+| &nbsp;&nbsp;↳ `src/services/` | Secret-Redacting `AuditLog`, `/ready` DB Timeout Probe &amp; DTOs | [Services README](./apps/api/src/services/README.md) |
 | &nbsp;&nbsp;↳ `src/middleware/` | Helmet, CORS, 3-Tier Rate Limits, `AsyncLocalStorage`, Auth &amp; Zod | [Middleware README](./apps/api/src/middleware/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/auth/` | Argon2id • 256-Bit SHA-256 Sessions • Recovery &amp; Audit Logs | [Auth README](./apps/api/src/domain/auth/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/dashboard/` | Command Center Aggregator &amp; 100-Pt Deterministic NBA Engine | [Dashboard README](./apps/api/src/domain/dashboard/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/tasks/` | 5-Level Subtasks • Cycle-Safe DAG Validation &amp; Cascade Rollups | [Tasks DAG README](./apps/api/src/domain/tasks/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/planning/` | 4-Horizon Plans (`Year → Day`) • Conflict-Free TimeBlocks &amp; Capacity | [Planning README](./apps/api/src/domain/planning/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/results/` | Multi-Horizon Insights &amp; 3-Sheet `ExcelJS` `.xlsx` Export | [Results README](./apps/api/src/domain/results/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/analytics/` | 17 Live Aggregation Endpoints Across Velocity, Risk &amp; Career | [Analytics README](./apps/api/src/domain/analytics/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/learning/` | Learning Tracks &amp; 5-Tier Capability Matrix (`BEGINNER → EXPERT`) | [Learning README](./apps/api/src/domain/learning/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/opportunities/` | 13-Stage Career/Freelance CRM Linked to Portfolio Evidence | [Opportunities README](./apps/api/src/domain/opportunities/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/graduation/` | ASTU 5th-Year Academic &amp; Individual/Group Capstone Engine | [Graduation README](./apps/api/src/domain/graduation/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/users/` | `OWNER` / `ADMIN` / `USER` RBAC • Atomic Provisioning &amp; Audit | [Users RBAC README](./apps/api/src/domain/users/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/intelligence/` | AI Context Builder • Gemini/OpenAI/Grounded • `PROPOSE → CONFIRM` | [AI Core README](./apps/api/src/domain/intelligence/README.md) |
@@ -405,6 +422,7 @@ npm run format:check               # Verifies Prettier formatting consistency
 | &nbsp;&nbsp;↳ `src/pages/` | 33 Screens (4 Public • 3 Recovery • 26 Lazy `/app/*` Workspaces) | [Pages README](./apps/web/src/pages/README.md) |
 | &nbsp;&nbsp;↳ `e2e/` | 10 Playwright Full-Stack User Flow Specs | [E2E README](./apps/web/e2e/README.md) |
 | **`packages/shared`** | Single-Source DTO Types, Zod Validation Schemas &amp; Constants | [Shared README](./packages/shared/README.md) |
+| **`.github/workflows/`** | GitHub Actions 3-Stage CI/CD (`lint` → `postgres test` → `docker`) | [CI/CD README](./.github/workflows/README.md) |
 | **`docker/`** | Multi-Stage `postgres:16`, API &amp; Nginx SPA Container Stack | [Docker README](./docker/README.md) |
 | **`docs/`** | Architecture Blueprints, API v1 Reference, 8 ADRs &amp; Ops Runbooks | [Docs Portal](./docs/README.md) |
 

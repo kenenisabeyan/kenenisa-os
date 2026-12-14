@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" width="1200" height="270" role="img" aria-label="KENENISA OS Compounding Mastery, Evidence and Career Pipeline Architecture">
+  <defs>
+    <linearGradient id="gcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="gcClip">
+      <rect width="1200" height="270" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#gcClip)">
+    <rect width="1200" height="270" fill="url(#gcBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="268.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      CAPABILITY FLYWHEEL — LEARNING → SKILLS → PROOF-OF-WORK → CAREER → ANALYTICS
+    </text>
+
+    <line x1="140" y1="136" x2="1060" y2="136" stroke="#334155" stroke-width="2.2" />
+
+    <!-- Stage 1 -->
+    <g transform="translate(44, 58)">
+      <rect width="204" height="164" rx="13" fill="#0B1324" stroke="#3AB1EC" stroke-width="1.4" />
+      <text x="14" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#7DD3FC">01 STUDY INPUT</text>
+      <text x="14" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Learning Tracks</text>
+      <text x="14" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Courses, Books, Tutorials</text>
+      <text x="14" y="96" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">start / pause / complete</text>
+      <text x="14" y="116" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Logs LearningActivity</text>
+      <text x="14" y="144" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#38BDF8">Fires learning.recorded</text>
+    </g>
+
+    <!-- Stage 2 -->
+    <g transform="translate(270, 58)">
+      <rect width="204" height="164" rx="13" fill="#0B1324" stroke="#6366F1" stroke-width="1.4" />
+      <text x="14" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#A5B4FC">02 CAPABILITY</text>
+      <text x="14" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Skill Matrix</text>
+      <text x="14" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">BEGINNER → EXPERT</text>
+      <text x="14" y="96" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">PRIMARY vs SECONDARY</text>
+      <text x="14" y="116" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Linked Learning &amp; Usage</text>
+      <text x="14" y="144" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#818CF8">/api/v1/skills</text>
+    </g>
+
+    <!-- Stage 3 -->
+    <g transform="translate(496, 58)">
+      <rect width="204" height="164" rx="13" fill="#0B1324" stroke="#22C55E" stroke-width="1.4" />
+      <text x="14" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#86EFAC">03 VERIFICATION</text>
+      <text x="14" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Evidence Engine</text>
+      <text x="14" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">GitHub Repos &amp; Commits</text>
+      <text x="14" y="96" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Deployments &amp; Certificates</text>
+      <text x="14" y="116" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Tasks/Projects/Skills Link</text>
+      <text x="14" y="144" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#4ADE80">Fires evidence.created</text>
+    </g>
+
+    <!-- Stage 4 -->
+    <g transform="translate(722, 58)">
+      <rect width="204" height="164" rx="13" fill="#0B1324" stroke="#FFD700" stroke-width="1.4" />
+      <text x="14" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FDE047">04 CAREER ROI</text>
+      <text x="14" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Opportunities</text>
+      <text x="14" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">EVALUATING → OFFERED</text>
+      <text x="14" y="96" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Freelance / Internship / FT</text>
+      <text x="14" y="116" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Follow-ups &amp; Deadlines</text>
+      <text x="14" y="144" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#FACC15">/api/v1/opportunities</text>
+    </g>
+
+    <!-- Stage 5 -->
+    <g transform="translate(948, 58)">
+      <rect width="208" height="164" rx="13" fill="#0B1324" stroke="#FF5A00" stroke-width="1.4" />
+      <text x="14" y="26" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="700" fill="#FDBA74">05 TELEMETRY</text>
+      <text x="14" y="52" font-family="'Inter', sans-serif" font-size="15" font-weight="700" fill="#F8FAFC">Analytics &amp; Retros</text>
+      <text x="14" y="76" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">17 Telemetry Endpoints</text>
+      <text x="14" y="96" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">Execution/Learning Trends</text>
+      <text x="14" y="116" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">WeeklyReview Retro Loop</text>
+      <text x="14" y="144" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#FB923C">/api/v1/analytics</text>
+    </g>
+
+    <text x="600" y="248" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" fill="#64748B">
+      Every verified artifact links upward into Portfolio Opportunities and feeds Weekly Review velocity graphs
+    </text>
+  </g>
+</svg>

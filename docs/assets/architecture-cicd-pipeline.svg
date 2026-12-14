@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-label="KENENISA OS GitHub Actions CI/CD Quality Gate Pipeline">
+  <defs>
+    <linearGradient id="ciBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="ciClip">
+      <rect width="1200" height="260" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#ciClip)">
+    <rect width="1200" height="260" fill="url(#ciBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="258.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      CI / CD PIPELINE ARCHITECTURE — ZERO-WARNING GATES &amp; CONTAINER DELIVERY
+    </text>
+    <text x="1156" y="34" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#4ADE80">
+      .github/workflows/ci.yml • Node 20 • GHA Cache
+    </text>
+
+    <!-- Arrows -->
+    <line x1="382" y1="148" x2="424" y2="148" stroke="#3AB1EC" stroke-width="2" />
+    <path d="M417 142 L425 148 L417 154" fill="none" stroke="#3AB1EC" stroke-width="2" stroke-linecap="round" />
+
+    <line x1="766" y1="148" x2="808" y2="148" stroke="#22C55E" stroke-width="2" />
+    <path d="M801 142 L809 148 L801 154" fill="none" stroke="#22C55E" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Animated pulse -->
+    <circle cx="382" cy="148" r="3" fill="#3AB1EC">
+      <animate attributeName="cx" values="382;424;382" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+    <circle cx="766" cy="148" r="3" fill="#22C55E">
+      <animate attributeName="cx" values="766;808;766" dur="2.2s" repeatCount="indefinite" />
+    </circle>
+
+    <!-- Stage 1 -->
+    <g transform="translate(44, 56)">
+      <rect width="338" height="178" rx="14" fill="#0B1324" stroke="#3AB1EC" stroke-width="1.4" />
+      <rect width="338" height="32" rx="14" fill="#3AB1EC" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#7DD3FC">JOB 01 • STATIC QUALITY GATES</text>
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">Typecheck, Lint &amp; Build</text>
+      <text x="16" y="80" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• npm ci + db:generate Prisma Client</text>
+      <text x="16" y="100" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• npm run typecheck (strict refs)</text>
+      <text x="16" y="120" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• eslint . --max-warnings 0</text>
+      <text x="16" y="140" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• npm run build (shared → api → web)</text>
+      <text x="16" y="164" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#38BDF8">Fail-Fast on Any Warning</text>
+    </g>
+
+    <!-- Stage 2 -->
+    <g transform="translate(428, 56)">
+      <rect width="338" height="178" rx="14" fill="#0B1324" stroke="#6366F1" stroke-width="1.4" />
+      <rect width="338" height="32" rx="14" fill="#6366F1" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC">JOB 02 • EPHEMERAL POSTGRES TESTS</text>
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">PostgreSQL 16 + API Integration</text>
+      <text x="16" y="80" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• postgres:16-alpine pg_isready check</text>
+      <text x="16" y="100" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• npx prisma migrate deploy clean DB</text>
+      <text x="16" y="120" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• 21 API Vitest + Supertest suites</text>
+      <text x="16" y="140" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• IDOR, DAG Cycles, AI &amp; Excel checks</text>
+      <text x="16" y="164" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#818CF8">Needs: lint</text>
+    </g>
+
+    <!-- Stage 3 -->
+    <g transform="translate(812, 56)">
+      <rect width="344" height="178" rx="14" fill="#0B1324" stroke="#22C55E" stroke-width="1.4" />
+      <rect width="344" height="32" rx="14" fill="#22C55E" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#86EFAC">JOB 03 • CONTAINER DELIVERY</text>
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="14.5" font-weight="700" fill="#F8FAFC">Docker Buildx &amp; Registry Push</text>
+      <text x="16" y="80" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Guarded: push to main / master only</text>
+      <text x="16" y="100" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Builds kenenisa-os-api:latest / :sha</text>
+      <text x="16" y="120" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Builds kenenisa-os-web + VITE_API_URL</text>
+      <text x="16" y="140" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• Paired with Vercel &amp; Render deploys</text>
+      <text x="16" y="164" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#4ADE80">Needs: [lint, test-api]</text>
+    </g>
+  </g>
+</svg>

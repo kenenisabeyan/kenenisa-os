@@ -43,7 +43,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | `workstreams/` | [`planning/`](./planning/README.md) (4-Horizon + TimeBlocks) | `academics/` | [`intelligence/`](./intelligence/README.md) (`context`, `memory`, `tools`, `safety`) |
 | `goals/` | [`results/`](./results/README.md) (3-Sheet `.xlsx` Export) | [`graduation/`](./graduation/README.md) (ASTU Capstones) | [`automation/`](./automation/README.md) (`DomainEventBus` + Rule Engine) |
-| `projects/` | `reviews/` (Weekly Retro) | `learning/` | [`integration/`](./integration/README.md) (`InternalCascadeService` + Adapters) |
-| `milestones/` | `analytics/` | `skills/` | `auth/` (Argon2id + Sessions + Recovery) |
+| `projects/` | `reviews/` (Weekly Retro) | [`learning/`](./learning/README.md) (`items` + Activity Logs) | [`integration/`](./integration/README.md) (`InternalCascadeService` + Adapters) |
+| `milestones/` | [`analytics/`](./analytics/README.md) (17 Telemetry APIs) | [`learning/`](./learning/README.md) (`skills/` `BEGINNER → EXPERT`) | [`auth/`](./auth/README.md) (Argon2id + SHA-256 Sessions) |
 | [`tasks/`](./tasks/README.md) (DAG + 5-Level) | — | `evidence/` | [`users/`](./users/README.md) (`OWNER` / `ADMIN` / `USER` RBAC) |
-| [`dashboard/`](./dashboard/README.md) (100-Pt NBA) | — | `opportunities/` | — |
+| [`dashboard/`](./dashboard/README.md) (100-Pt NBA) | — | [`opportunities/`](./opportunities/README.md) (13-Stage CRM) | — |
