@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { useScrollReveal } from '../../lib/useScrollReveal.js';
 import { useInteractiveMotion } from '../../lib/useInteractiveMotion.js';
+import { useScrollSpy, type ScrollSpySection } from '../../lib/useScrollSpy.js';
 import {
   computeScrollMetrics,
   smoothScrollToElement,
@@ -10,6 +11,36 @@ import {
   smoothScrollToTop,
   cancelActiveSmoothScroll,
 } from '../../lib/smoothScroll.js';
+
+const ROUTE_SECTIONS: Record<string, readonly ScrollSpySection[]> = {
+  '/': [
+    { id: 'hero', label: 'Overview' },
+    { id: 'metrics', label: 'Metrics' },
+    { id: 'workstreams', label: 'Workstreams' },
+    { id: 'roadmap', label: 'Roadmap' },
+  ],
+  '/about': [
+    { id: 'hero', label: 'Mission' },
+    { id: 'principles', label: 'Principles' },
+    { id: 'roadmap', label: 'R&D Roadmap' },
+    { id: 'stack', label: 'Tech Stack' },
+  ],
+  '/capabilities': [
+    { id: 'hero', label: 'Matrix' },
+    { id: 'execution', label: 'Execution' },
+    { id: 'capacity', label: 'Capacity' },
+    { id: 'evidence', label: 'Evidence' },
+    { id: 'ai', label: 'AI Core' },
+  ],
+  '/how-it-works': [
+    { id: 'hero', label: 'Overview' },
+    { id: 'deterministic', label: 'Deterministic' },
+    { id: 'proof', label: 'Proof Vault' },
+    { id: 'growth', label: 'Growth Loop' },
+  ],
+};
+
+const EMPTY_SECTIONS: readonly ScrollSpySection[] = [];
 
 interface PublicLayoutProps {
   children?: React.ReactNode;
@@ -27,6 +58,9 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const { user } = useAuth();
+  const routeSections = ROUTE_SECTIONS[location.pathname] ?? EMPTY_SECTIONS;
+  const activeSectionId = useScrollSpy(routeSections);
+  const activeSectionLabel = routeSections.find((s) => s.id === activeSectionId)?.label;
   useScrollReveal();
   useInteractiveMotion();
   
@@ -168,19 +202,40 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
     navigate(targetPathWithHash);
   };
 
-  // Close drawer or modals seamlessly on Escape key
+  // Close drawer/modals on Escape and support Alt+ArrowUp/Down section-to-section smooth stepping
   useEffect(() => {
-    if (!drawerOpen && !contactModalOpen && !cvModalOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && (drawerOpen || contactModalOpen || cvModalOpen)) {
         setDrawerOpen(false);
         setContactModalOpen(false);
         setCvModalOpen(false);
+        return;
+      }
+
+      const target = e.target as HTMLElement | null;
+      const isEditable =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target instanceof HTMLSelectElement ||
+        Boolean(target?.isContentEditable);
+
+      if (e.altKey && !isEditable && routeSections.length > 0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        e.preventDefault();
+        const currentIndex = Math.max(
+          0,
+          routeSections.findIndex((s) => s.id === activeSectionId),
+        );
+        const delta = e.key === 'ArrowDown' ? 1 : -1;
+        const nextIndex = Math.min(routeSections.length - 1, Math.max(0, currentIndex + delta));
+        const nextSection = routeSections[nextIndex];
+        if (nextSection) {
+          smoothScrollToId(nextSection.id);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [drawerOpen, contactModalOpen, cvModalOpen]);
+  }, [drawerOpen, contactModalOpen, cvModalOpen, routeSections, activeSectionId]);
 
   // Lock body scroll when drawer or modal is open
   useEffect(() => {
@@ -398,8 +453,14 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
           })}
         </nav>
 
-        {/* Header Right Action Buttons (Drawer Hamburger & Direct Action) */}
+        {/* Header Right Action Buttons (Section Pill, Drawer Hamburger & Direct Action) */}
         <div className="flex items-center gap-2.5">
+          {activeSectionLabel && (
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-50/90 border border-cyan-200/80 text-[10px] font-black uppercase tracking-wider text-cyan-800 opacity-0 -translate-y-1 pointer-events-none group-data-[scrolled=true]/scroll:opacity-100 group-data-[scrolled=true]/scroll:translate-y-0 scroll-surface-transition">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#20B5D6]" />
+              <span>{activeSectionLabel}</span>
+            </span>
+          )}
           {/* Menu Hamburger Button (Rounded Square with subtle border) */}
           <button
             onClick={() => setDrawerOpen(true)}
@@ -511,16 +572,32 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     {/* Submenu Expansion List */}
                     {item.hasSubmenu && isExpanded && (
                       <div className="pb-3 pl-3 space-y-1.5 animate-in fade-in slide-in-from-top-1 duration-200">
-                        {item.subLinks?.map((sub) => (
-                          <a
-                            key={sub.path}
-                            href={sub.path}
-                            onClick={(e) => scrollToTarget(sub.path, e)}
-                            className="block text-xs font-semibold text-slate-500 hover:text-[#FE721D] py-1 transition-colors cursor-pointer"
-                          >
-                            {sub.label}
-                          </a>
-                        ))}
+                        {item.subLinks?.map((sub) => {
+                          const subHash = sub.path.split('#')[1];
+                          const isSubActive =
+                            isActive &&
+                            ((subHash && subHash === activeSectionId) ||
+                              (!subHash && activeSectionId === 'hero'));
+                          return (
+                            <a
+                              key={sub.path}
+                              href={sub.path}
+                              onClick={(e) => scrollToTarget(sub.path, e)}
+                              className={`flex items-center gap-2 text-xs py-1 transition-colors cursor-pointer ${
+                                isSubActive
+                                  ? 'font-bold text-[#20B5D6]'
+                                  : 'font-semibold text-slate-500 hover:text-[#FE721D]'
+                              }`}
+                            >
+                              <span
+                                className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                  isSubActive ? 'bg-[#20B5D6]' : 'bg-slate-300'
+                                }`}
+                              />
+                              <span>{sub.label}</span>
+                            </a>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
@@ -569,6 +646,47 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
             </div>
           </aside>
         </>
+      )}
+
+      {/* ══════════════════════════════════════════════════════════════════════
+           DESKTOP FLOATING SECTION RAIL: Live scroll-spy indicator + 1-click smooth jump
+      ══════════════════════════════════════════════════════════════════════ */}
+      {routeSections.length > 1 && (
+        <nav
+          aria-label="Section Quick Jump"
+          className="hidden xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-2 opacity-0 translate-x-3 pointer-events-none group-data-[scrolled=true]/scroll:opacity-100 group-data-[scrolled=true]/scroll:translate-x-0 group-data-[scrolled=true]/scroll:pointer-events-auto scroll-surface-transition"
+        >
+          {routeSections.map((sec) => {
+            const isSectionActive = sec.id === activeSectionId;
+            return (
+              <button
+                key={sec.id}
+                type="button"
+                onClick={() => smoothScrollToId(sec.id)}
+                aria-label={`Jump to ${sec.label}`}
+                aria-current={isSectionActive ? 'true' : undefined}
+                className="group/rail flex items-center gap-2 py-1 px-1 cursor-pointer focus:outline-none"
+              >
+                <span
+                  className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border shadow-xs transition-[opacity,transform] duration-200 ${
+                    isSectionActive
+                      ? 'opacity-100 translate-x-0 bg-white text-[#20B5D6] border-cyan-200'
+                      : 'opacity-0 translate-x-1 group-hover/rail:opacity-100 group-hover/rail:translate-x-0 bg-white/95 text-slate-600 border-slate-200'
+                  }`}
+                >
+                  {sec.label}
+                </span>
+                <span
+                  className={`h-2 rounded-full scroll-rail-dot ${
+                    isSectionActive
+                      ? 'w-6 bg-gradient-to-r from-[#20B5D6] to-[#FE721D] shadow-sm shadow-cyan-500/30'
+                      : 'w-2 bg-slate-300 group-hover/rail:w-3.5 group-hover/rail:bg-[#20B5D6]'
+                  }`}
+                />
+              </button>
+            );
+          })}
+        </nav>
       )}
 
       {/* ══════════════════════════════════════════════════════════════════════

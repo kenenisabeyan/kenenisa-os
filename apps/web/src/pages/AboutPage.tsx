@@ -322,7 +322,7 @@ export const AboutPage: React.FC = () => {
             ].map((card, i) => (
               <div
                 key={i}
-                className={`relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b ${card.gradient} shadow-lg hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden scroll-reveal delay-${(i + 1) * 150}`}
+                className={`relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b ${card.gradient} shadow-lg hover:shadow-2xl hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-${(i + 1) * 150}`}
               >
                 {/* Top Volumetric Glow Orb */}
                 <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-gradient-to-r ${card.gradient} opacity-25 blur-xl pointer-events-none group-hover:opacity-45 transition-all duration-500`} />
@@ -559,7 +559,7 @@ export const AboutPage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {/* Public Experience */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden scroll-reveal-left delay-100">
+            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal-left delay-100">
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-all duration-500" />
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent opacity-80 group-hover:w-48 group-hover:opacity-100 transition-all duration-500 z-20 pointer-events-none" />
 
@@ -582,7 +582,7 @@ export const AboutPage: React.FC = () => {
             </div>
 
             {/* Private Operating System */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden scroll-reveal-right delay-200">
+            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal-right delay-200">
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:bg-[#FE721D]/40 transition-all duration-500" />
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent opacity-80 group-hover:w-48 group-hover:opacity-100 transition-all duration-500 z-20 pointer-events-none" />
 
@@ -642,7 +642,7 @@ export const AboutPage: React.FC = () => {
               to="/login"
               className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] to-[#FE721D] shadow-md sm:shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 shrink-0"
             >
-              <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-white/95 backdrop-blur-xl text-slate-900 group-hover/btn:text-[#20B5D6] font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 transition-colors overflow-hidden whitespace-nowrap border border-slate-200">
+              <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-white text-slate-900 group-hover/btn:text-[#20B5D6] font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 transition-colors overflow-clip whitespace-nowrap border border-slate-200">
                 <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-[#20B5D6]/20 to-transparent pointer-events-none" />
                 <span>Sign In</span>
                 <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-cyan-50 text-[#20B5D6] flex items-center justify-center group-hover/btn:bg-[#FE721D] group-hover/btn:text-white transition-all duration-300 shadow-sm shrink-0">

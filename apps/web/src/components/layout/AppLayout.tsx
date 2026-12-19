@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar.js';
 import { MobileNav, MobileBottomBar } from './MobileNav.js';
 import { ErrorBoundary } from '../common/ErrorBoundary.js';
@@ -8,18 +9,75 @@ import { PerformanceInspectorModal } from '../performance/PerformanceInspectorMo
 import { ZapIcon } from '../common/ZapIcon.js';
 import { useScrollReveal } from '../../lib/useScrollReveal.js';
 import { useInteractiveMotion } from '../../lib/useInteractiveMotion.js';
+import {
+  computeScrollMetrics,
+  smoothScrollToTop,
+  cancelActiveSmoothScroll,
+} from '../../lib/smoothScroll.js';
 
 interface AppLayoutProps {
   children: React.ReactNode;
 }
 
 export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
+  const location = useLocation();
   useScrollReveal();
   useInteractiveMotion();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [quickActionOpen, setQuickActionOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [perfModalOpen, setPerfModalOpen] = useState(false);
+  const appRootRef = useRef<HTMLDivElement>(null);
+  const isScrolledRef = useRef(false);
+  const previousScrollYRef = useRef(0);
+  const headerProgressRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    setMobileOpen(false);
+    cancelActiveSmoothScroll();
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [location.pathname]);
+
+  useEffect(() => {
+    let ticking = false;
+
+    const updateAppScroll = () => {
+      const metrics = computeScrollMetrics(
+        window.scrollY,
+        previousScrollYRef.current,
+        document.documentElement.scrollHeight,
+        window.innerHeight,
+      );
+      previousScrollYRef.current = metrics.scrollY;
+
+      if (appRootRef.current) {
+        if (isScrolledRef.current !== metrics.isScrolled) {
+          isScrolledRef.current = metrics.isScrolled;
+          appRootRef.current.dataset.scrolled = metrics.isScrolled ? 'true' : 'false';
+        }
+        if (metrics.direction !== 'idle') {
+          appRootRef.current.dataset.scrollDir = metrics.direction;
+        }
+      }
+
+      if (headerProgressRef.current) {
+        headerProgressRef.current.style.transform = `scaleX(${metrics.ratio})`;
+      }
+
+      ticking = false;
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateAppScroll);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    updateAppScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -37,7 +95,11 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   }, []);
 
   return (
-    <div className="min-h-dvh bg-[#F8FAFC] text-slate-900 flex font-sans antialiased">
+    <div
+      ref={appRootRef}
+      data-scrolled="false"
+      className="group/app min-h-dvh bg-[#F8FAFC] text-slate-900 flex font-sans antialiased"
+    >
       {/* Fixed Desktop Sidebar */}
       <div className="hidden lg:block fixed top-0 left-0 bottom-0 w-64 z-40 bg-white">
         <Sidebar />
@@ -53,6 +115,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       <div className="flex-1 flex flex-col min-w-0 bg-[#F8FAFC]">
         {/* Global Desktop & Mobile Top Header Bar: Fixed Position */}
         <header className="fixed top-0 left-0 lg:left-64 right-0 h-16 bg-white/95 border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between z-30 backdrop-blur-md shadow-xs transition-[background-color,border-color,box-shadow] duration-200 transform-gpu">
+          {/* GPU Scroll Progress Indicator Bar */}
+          <div
+            ref={headerProgressRef}
+            className="absolute top-0 left-0 w-full h-[2.5px] origin-left transform-gpu bg-gradient-to-r from-[#20B5D6] via-[#3B82F6] to-[#FE721D] opacity-0 group-data-[scrolled=true]/app:opacity-100 transition-opacity duration-200 pointer-events-none"
+            style={{ transform: 'scaleX(0)' }}
+            aria-hidden="true"
+          />
           {/* Mobile Left: Menu Toggle + Brand */}
           <div className="flex items-center gap-3 lg:hidden">
             <button
@@ -160,6 +229,17 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         <main className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto pb-32 sm:pb-28 lg:pb-8 min-w-0 overflow-x-clip">
           <ErrorBoundary>{children}</ErrorBoundary>
         </main>
+
+        {/* Smooth Back-to-Top Control (Cleared above MobileBottomBar) */}
+        <button
+          type="button"
+          onClick={() => smoothScrollToTop()}
+          aria-label="Scroll to top"
+          title="Back to top"
+          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] lg:bottom-6 right-4 sm:right-6 z-30 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-[#20B5D6] text-white shadow-lg flex items-center justify-center scroll-surface-transition transform-gpu hover:scale-110 active:scale-95 cursor-pointer opacity-0 pointer-events-none translate-y-3 group-data-[scrolled=true]/app:opacity-100 group-data-[scrolled=true]/app:pointer-events-auto group-data-[scrolled=true]/app:translate-y-0"
+        >
+          <span className="text-sm font-bold leading-none">↑</span>
+        </button>
 
         {/* Mobile Bottom Bar */}
         <MobileBottomBar onOpenMenu={() => setMobileOpen(true)} />

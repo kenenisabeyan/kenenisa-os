@@ -573,6 +573,12 @@ dialog {
   transition-timing-function: var(--ease-out-expo);
 }
 
+.scroll-rail-dot {
+  transition-property: width, background-color, transform, opacity;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-spring-soft);
+}
+
 .scroll-snap-track {
   scroll-snap-type: x proximity;
   scroll-padding-inline: 1rem;

@@ -258,50 +258,50 @@ export const HowItWorksPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 xs:gap-3 sm:gap-4 text-center text-xs">
             {/* 1. Problem */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-slate-400 via-slate-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-slate-400/20 hover:-translate-y-1.5 transition-all duration-300 group/step scroll-reveal delay-75">
+            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-slate-400 via-slate-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-slate-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-75">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-slate-400/15 blur-lg pointer-events-none group-hover/step:bg-slate-400/25 transition-all duration-300" />
               <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-transparent via-slate-500 to-transparent rounded-full shadow-[0_0_8px_rgba(100,116,139,0.6)] pointer-events-none group-hover/step:left-2 group-hover/step:right-2 transition-all duration-300" />
-              <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
+              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
                 <span className="text-[9px] xs:text-[10px] font-black text-slate-600 uppercase tracking-widest block truncate">{'// 01 · Problem'}</span>
                 <p className="font-black text-xs xs:text-sm sm:text-base text-indigo-950 group-hover/step:text-slate-700 transition-colors tracking-tight break-words">Identify Gap</p>
               </div>
             </div>
 
             {/* 2. Question */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-cyan-400/20 hover:-translate-y-1.5 transition-all duration-300 group/step scroll-reveal delay-150">
+            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-cyan-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-150">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover/step:bg-[#20B5D6]/35 transition-all duration-300" />
               <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full shadow-[0_0_8px_rgba(32,181,214,0.7)] pointer-events-none group-hover/step:left-2 group-hover/step:right-2 transition-all duration-300" />
-              <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
+              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
                 <span className="text-[9px] xs:text-[10px] font-black text-[#20B5D6] uppercase tracking-widest block truncate">{'// 02 · Question'}</span>
                 <p className="font-black text-xs xs:text-sm sm:text-base text-cyan-950 group-hover/step:text-[#20B5D6] transition-colors tracking-tight break-words">Hypothesize</p>
               </div>
             </div>
 
             {/* 3. Design */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-teal-400 via-teal-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-teal-400/20 hover:-translate-y-1.5 transition-all duration-300 group/step scroll-reveal delay-225">
+            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-teal-400 via-teal-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-teal-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-225">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-teal-400/20 blur-lg pointer-events-none group-hover/step:bg-teal-400/35 transition-all duration-300" />
               <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-transparent via-teal-500 to-transparent rounded-full shadow-[0_0_8px_rgba(20,184,166,0.7)] pointer-events-none group-hover/step:left-2 group-hover/step:right-2 transition-all duration-300" />
-              <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
+              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
                 <span className="text-[9px] xs:text-[10px] font-black text-teal-600 uppercase tracking-widest block truncate">{'// 03 · Design'}</span>
                 <p className="font-black text-xs xs:text-sm sm:text-base text-indigo-950 group-hover/step:text-teal-600 transition-colors tracking-tight break-words">Architecture</p>
               </div>
             </div>
 
             {/* 4. Build */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-[#FE721D] via-orange-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-orange-400/20 hover:-translate-y-1.5 transition-all duration-300 group/step scroll-reveal delay-300">
+            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-[#FE721D] via-orange-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-orange-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-300">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/20 blur-lg pointer-events-none group-hover/step:bg-[#FE721D]/35 transition-all duration-300" />
               <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full shadow-[0_0_8px_rgba(254,114,29,0.7)] pointer-events-none group-hover/step:left-2 group-hover/step:right-2 transition-all duration-300" />
-              <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
+              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
                 <span className="text-[9px] xs:text-[10px] font-black text-[#FE721D] uppercase tracking-widest block truncate">{'// 04 · Build'}</span>
                 <p className="font-black text-xs xs:text-sm sm:text-base text-orange-950 group-hover/step:text-[#FE721D] transition-colors tracking-tight break-words">Implementation</p>
               </div>
             </div>
 
             {/* 5. Verification */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-emerald-400 via-emerald-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-emerald-400/20 hover:-translate-y-1.5 transition-all duration-300 group/step col-span-2 sm:col-span-1 scroll-reveal delay-375">
+            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-emerald-400 via-emerald-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-emerald-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step col-span-2 sm:col-span-1 scroll-reveal delay-375">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-emerald-400/20 blur-lg pointer-events-none group-hover/step:bg-emerald-400/35 transition-all duration-300" />
               <div className="absolute top-0 left-4 right-4 h-[2px] bg-gradient-to-r from-transparent via-emerald-500 to-transparent rounded-full shadow-[0_0_8px_rgba(16,185,129,0.7)] pointer-events-none group-hover/step:left-2 group-hover/step:right-2 transition-all duration-300" />
-              <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
+              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
                 <span className="text-[9px] xs:text-[10px] font-black text-emerald-600 uppercase tracking-widest block truncate">{'// 05 · Verification'}</span>
                 <p className="font-black text-xs xs:text-sm sm:text-base text-emerald-950 group-hover/step:text-emerald-600 transition-colors tracking-tight break-words">Evidence</p>
               </div>
@@ -335,7 +335,7 @@ export const HowItWorksPage: React.FC = () => {
               to="/login"
               className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] to-[#FE721D] shadow-md sm:shadow-lg shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:scale-105 active:scale-95 transition-all duration-300 shrink-0"
             >
-              <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-white/95 backdrop-blur-xl text-slate-900 group-hover/btn:text-[#20B5D6] font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 transition-colors duration-200 overflow-hidden whitespace-nowrap border border-slate-200">
+              <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-white text-slate-900 group-hover/btn:text-[#20B5D6] font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 transition-colors duration-200 overflow-clip whitespace-nowrap border border-slate-200">
                 <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-[#20B5D6]/20 to-transparent pointer-events-none" />
                 <span>Sign In</span>
                 <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-cyan-50 text-[#20B5D6] flex items-center justify-center group-hover/btn:bg-[#FE721D] group-hover/btn:text-white transition-all duration-300 shadow-sm shrink-0">
