@@ -36,13 +36,13 @@ body,
   -moz-osx-font-smoothing: grayscale;
   background-color: #F8FAFC;
   color: #0F172A;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   -webkit-tap-highlight-color: transparent;
   touch-action: pan-y;
 }
 
-/* Ensure uninterrupted touch scrolling across full layout */
+/* Ensure uninterrupted touch scrolling across full layout without nested scroll traps */
 section,
 main {
   touch-action: pan-y;
@@ -63,28 +63,21 @@ main {
   will-change: auto !important;
 }
 
-/* High-performance hardware acceleration across scrolling views */
+/* Native root scrolling without synthetic lag */
 html {
   scroll-behavior: auto;
-}
-
-/* Off-screen image decode optimization during high-speed scroll */
-img {
-  content-visibility: auto;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
 }
 
 body {
   margin: 0;
-  min-height: -webkit-fill-available;
-  min-height: 100vh;
-  min-height: 100dvh;
-  -webkit-overflow-scrolling: touch;
+  overflow-y: visible;
 }
 
 #root {
-  min-height: -webkit-fill-available;
   min-height: 100vh;
-  min-height: 100dvh;
+  overflow-y: visible;
   display: flex;
   flex-direction: column;
 }
@@ -636,16 +629,14 @@ button:not(:disabled):active,
 @keyframes pageSettleIn {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .page-settle-entrance {
-  animation: pageSettleIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: pageSettleIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ── Interactive Focus Aura ───────────────────────────────────────────────── */

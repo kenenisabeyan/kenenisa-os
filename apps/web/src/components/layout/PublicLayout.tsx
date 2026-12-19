@@ -27,13 +27,13 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [cvModalOpen, setCvModalOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const layoutRootRef = useRef<HTMLDivElement>(null);
   const isScrolledRef = useRef(false);
   const horizontalProgressRef = useRef<HTMLDivElement>(null);
   const verticalProgressRef = useRef<HTMLDivElement>(null);
   const circleProgressRef = useRef<SVGCircleElement>(null);
 
-  // High-performance RAF scroll monitor: updates progress bars directly with 0 React re-renders
+  // High-performance RAF scroll monitor: updates progress bars & header chrome directly with 0 React re-renders
   useEffect(() => {
     let ticking = false;
 
@@ -41,25 +41,25 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       const currentScrollY = window.scrollY;
       const shouldBeScrolled = currentScrollY > 30;
 
-      // Only re-render PublicLayout when crossing the 30px boundary
       if (isScrolledRef.current !== shouldBeScrolled) {
         isScrolledRef.current = shouldBeScrolled;
-        setIsScrolled(shouldBeScrolled);
+        if (layoutRootRef.current) {
+          layoutRootRef.current.dataset.scrolled = shouldBeScrolled ? 'true' : 'false';
+        }
       }
 
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = totalHeight > 0 ? Math.min(100, Math.max(0, (currentScrollY / totalHeight) * 100)) : 0;
-      const progressPct = `${progress}%`;
+      const ratio = totalHeight > 0 ? Math.min(1, Math.max(0, currentScrollY / totalHeight)) : 0;
 
       if (horizontalProgressRef.current) {
-        horizontalProgressRef.current.style.width = progressPct;
+        horizontalProgressRef.current.style.transform = `scaleX(${ratio})`;
       }
       if (verticalProgressRef.current) {
-        verticalProgressRef.current.style.height = progressPct;
+        verticalProgressRef.current.style.transform = `scaleY(${ratio})`;
       }
       if (circleProgressRef.current) {
         const circumference = 138.23;
-        circleProgressRef.current.style.strokeDashoffset = `${circumference - (progress / 100) * circumference}`;
+        circleProgressRef.current.style.strokeDashoffset = `${circumference - ratio * circumference}`;
       }
 
       ticking = false;
@@ -265,7 +265,11 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-slate-900 flex flex-col font-sans transition-colors duration-300 selection:bg-[#20B5D6]/20 selection:text-[#0b7994]">
+    <div
+      ref={layoutRootRef}
+      data-scrolled="false"
+      className="group/scroll min-h-screen bg-[#FAFAFA] text-slate-900 flex flex-col font-sans selection:bg-[#20B5D6]/20 selection:text-[#0b7994]"
+    >
       
       {/* ══════════════════════════════════════════════════════════════════════
            STICKY NAVBAR: Dynamic scroll-triggered background and navigation
@@ -273,28 +277,20 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       {/* Vertical Scroll Progress Bar Indicator: Tracks body scroll progress along viewport right edge */}
       <div
         ref={verticalProgressRef}
-        className={`fixed top-0 right-0 w-[3px] bg-gradient-to-b from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] rounded-b-full transition-opacity duration-200 z-50 pointer-events-none ${
-          isScrolled ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ height: '0%' }}
+        className="fixed top-0 right-0 w-[3px] h-full origin-top transform-gpu bg-gradient-to-b from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] rounded-b-full transition-opacity duration-200 z-50 pointer-events-none opacity-0 group-data-[scrolled=true]/scroll:opacity-100"
+        style={{ transform: 'scaleY(0)' }}
         role="progressbar"
         aria-label="Vertical body scroll progress"
       />
 
       <header
-        className={`fixed top-0 inset-x-0 z-40 h-20 flex items-center px-4 sm:px-8 lg:px-14 justify-between transition-all duration-300 ${
-          isScrolled
-            ? 'bg-white/95 border-slate-100 backdrop-blur-xl border-b shadow-xs'
-            : 'bg-transparent border-b border-transparent shadow-none'
-        }`}
+        className="fixed top-0 inset-x-0 z-40 h-20 flex items-center px-4 sm:px-8 lg:px-14 justify-between transition-[background-color,border-color,box-shadow] duration-200 transform-gpu bg-transparent border-b border-transparent shadow-none group-data-[scrolled=true]/scroll:bg-white/95 group-data-[scrolled=true]/scroll:border-slate-100 group-data-[scrolled=true]/scroll:backdrop-blur-md group-data-[scrolled=true]/scroll:shadow-xs"
       >
         {/* Horizontal Scroll Progress Bar Indicator: Tracks body scroll progress along header top */}
         <div
           ref={horizontalProgressRef}
-          className={`absolute top-0 left-0 h-[3px] bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] rounded-r-full transition-opacity duration-200 z-50 pointer-events-none ${
-            isScrolled ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{ width: '0%' }}
+          className="absolute top-0 left-0 w-full h-[3px] origin-left transform-gpu bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] rounded-r-full transition-opacity duration-200 z-50 pointer-events-none opacity-0 group-data-[scrolled=true]/scroll:opacity-100"
+          style={{ transform: 'scaleX(0)' }}
           role="progressbar"
           aria-label="Body scroll progress"
         />
@@ -329,11 +325,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
         {/* Center Desktop Navigation (Clean uppercase typography: appears smoothly only on scroll) */}
         <nav
           aria-label="Public Center Navigation"
-          className={`hidden lg:flex items-center gap-5 sm:gap-7 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden py-1 transition-all duration-300 ease-in-out ${
-            isScrolled
-              ? 'opacity-100 translate-y-0 pointer-events-auto'
-              : 'opacity-0 -translate-y-2 pointer-events-none'
-          }`}
+          className="hidden lg:flex items-center gap-5 sm:gap-7 py-1 transition-[opacity,transform] duration-200 ease-out transform-gpu opacity-0 -translate-y-2 pointer-events-none group-data-[scrolled=true]/scroll:opacity-100 group-data-[scrolled=true]/scroll:translate-y-0 group-data-[scrolled=true]/scroll:pointer-events-auto"
         >
           {headerNavLinks.map((link) => {
             if (link.isContact) {
@@ -380,11 +372,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
           {/* Menu Hamburger Button (Rounded Square with subtle border) */}
           <button
             onClick={() => setDrawerOpen(true)}
-            className={`w-10 h-10 rounded-sm border ${
-              isScrolled
-                ? 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'
-                : 'border-slate-200/90 bg-white/90 text-slate-800 hover:bg-white backdrop-blur-xs'
-            } flex items-center justify-center shadow-xs transition-all hover:scale-105 active:scale-95 cursor-pointer`}
+            className="w-10 h-10 rounded-sm border border-slate-200/90 bg-white/95 text-slate-800 hover:bg-slate-50 group-data-[scrolled=true]/scroll:border-slate-200 group-data-[scrolled=true]/scroll:bg-white flex items-center justify-center shadow-xs transition-transform duration-150 hover:scale-105 active:scale-95 cursor-pointer"
             title="Open Menu"
             aria-label="Open Navigation Menu"
           >
@@ -553,11 +541,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       ══════════════════════════════════════════════════════════════════════ */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className={`fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#FE721D] hover:bg-[#e56315] text-white shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 cursor-pointer group ${
-          isScrolled
-            ? 'opacity-100 pointer-events-auto translate-y-0 scale-100'
-            : 'opacity-0 pointer-events-none translate-y-4 scale-75'
-        }`}
+        className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#FE721D] hover:bg-[#e56315] text-white shadow-2xl flex items-center justify-center transition-[opacity,transform] duration-200 transform-gpu hover:scale-110 active:scale-95 cursor-pointer group opacity-0 pointer-events-none translate-y-4 scale-75 group-data-[scrolled=true]/scroll:opacity-100 group-data-[scrolled=true]/scroll:pointer-events-auto group-data-[scrolled=true]/scroll:translate-y-0 group-data-[scrolled=true]/scroll:scale-100"
         title="Back to top"
         aria-label="Scroll to Top"
       >
@@ -582,7 +566,6 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
             strokeDasharray={138.23}
             strokeDashoffset={138.23}
             strokeLinecap="round"
-            className="transition-[stroke-dashoffset] duration-75"
           />
         </svg>
 
@@ -592,14 +575,14 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       {/* ══════════════════════════════════════════════════════════════════════
            MAIN PUBLIC PAGE CONTENT
       ══════════════════════════════════════════════════════════════════════ */}
-      <main className="flex-1 w-full pt-16 sm:pt-20 pb-0 overflow-x-hidden">
+      <main className="flex-1 w-full pt-16 sm:pt-20 pb-0 overflow-x-clip">
         {children || <Outlet />}
       </main>
 
       {/* ══════════════════════════════════════════════════════════════════════
            PUBLIC FOOTER
       ══════════════════════════════════════════════════════════════════════ */}
-      <footer className="relative bg-slate-50/90 border-slate-200/80 border-t py-14 px-6 sm:px-12 lg:px-16 mt-auto overflow-hidden">
+      <footer className="relative bg-slate-50/90 border-slate-200/80 border-t py-14 px-6 sm:px-12 lg:px-16 mt-auto overflow-x-clip">
         <div className="max-w-[1720px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-10 relative z-10">
           <div className="space-y-3 max-w-lg">
             <div className="flex items-center gap-3">

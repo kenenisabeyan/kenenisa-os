@@ -14,16 +14,26 @@ import { useLocation } from 'react-router-dom';
 export function useInteractiveMotion() {
   const location = useLocation();
 
-  // 1. Page settle entrance on route change
+  // 1. Page settle entrance on route change without forced synchronous layout reflow
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const mainContent = document.querySelector('main');
-    if (mainContent) {
-      mainContent.classList.remove('page-settle-entrance');
-      // Trigger reflow to restart animation
-      void mainContent.offsetWidth;
+    if (!mainContent) return;
+
+    mainContent.classList.remove('page-settle-entrance');
+    const rafId = window.requestAnimationFrame(() => {
       mainContent.classList.add('page-settle-entrance');
-    }
+    });
+
+    const handleAnimationEnd = () => {
+      mainContent.classList.remove('page-settle-entrance');
+    };
+    mainContent.addEventListener('animationend', handleAnimationEnd, { once: true });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      mainContent.removeEventListener('animationend', handleAnimationEnd);
+    };
   }, [location.pathname]);
 
   // 2. Interactive Tactile Click Shockwave & Cursor Spotlight
@@ -57,14 +67,13 @@ export function useInteractiveMotion() {
       ripple.style.left = `${e.clientX - rect.left - radius}px`;
       ripple.style.top = `${e.clientY - rect.top - radius}px`;
 
-      // Ensure target can contain absolute ripple
-      const computedPos = window.getComputedStyle(target).position;
-      if (computedPos === 'static') {
+      // Ensure target can contain absolute ripple without creating a scroll container
+      const computedStyle = window.getComputedStyle(target);
+      if (computedStyle.position === 'static') {
         target.style.position = 'relative';
       }
-      const computedOverflow = window.getComputedStyle(target).overflow;
-      if (computedOverflow === 'visible') {
-        target.style.overflow = 'hidden';
+      if (computedStyle.overflow === 'visible') {
+        target.style.overflow = 'clip';
       }
 
       target.appendChild(ripple);

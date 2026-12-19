@@ -182,7 +182,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
   pathD += `L 50 ${totalSvgHeight} `;
 
   return (
-    <div className="w-full relative overflow-hidden py-16 sm:py-20 px-4 sm:px-8 lg:px-12 font-sans bg-slate-50/40">
+    <div className="w-full relative overflow-x-clip py-16 sm:py-20 px-4 sm:px-8 lg:px-12 font-sans bg-slate-50/40">
       {/* ── WATER FLOW & AMBIENT PULSE ANIMATION KEYFRAMES ───────────────────── */}
       <style>{`
         @keyframes waterFlow {

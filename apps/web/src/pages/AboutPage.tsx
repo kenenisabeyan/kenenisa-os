@@ -168,7 +168,7 @@ export const AboutPage: React.FC = () => {
            HERO: High-Contrast Split Hero with Layered Portrait Card
            (Meticulously styled to match Alazar visual aesthetic)
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full pt-4 pb-10 sm:pb-14 bg-white relative overflow-hidden" id="hero">
+      <section className="w-full pt-4 pb-10 sm:pb-14 bg-white relative overflow-x-clip" id="hero">
         {/* Ambient Lighting & Micro-texture */}
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#20B5D6]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-1/2 right-0 w-96 h-96 bg-[#FE721D]/10 rounded-full blur-3xl pointer-events-none" />
@@ -284,7 +284,7 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            THE FRAGMENTATION PROBLEM: 3-column with visual dividers
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full relative bg-gradient-to-br from-cyan-50/50 via-sky-50/30 to-slate-50/60 py-16 sm:py-24 overflow-hidden">
+      <section className="w-full relative bg-gradient-to-br from-cyan-50/50 via-sky-50/30 to-slate-50/60 py-16 sm:py-24 overflow-x-clip">
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -top-16 -left-16 w-64 h-64 bg-indigo-400/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -428,7 +428,7 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            TECH STACK SHOWCASE
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full relative bg-gradient-to-br from-slate-50/80 via-cyan-50/30 to-slate-50/80 py-16 sm:py-24 overflow-hidden" id="stack">
+      <section className="w-full relative bg-gradient-to-br from-slate-50/80 via-cyan-50/30 to-slate-50/80 py-16 sm:py-24 overflow-x-clip" id="stack">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 relative z-10">
           <div className="text-center space-y-3 scroll-reveal">
             <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">Engineering Stack 🔧</h2>
@@ -455,7 +455,7 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            AI ADVISORY PIPELINE: Advanced Visual Diagram
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full relative bg-gradient-to-br from-purple-50/70 via-indigo-50/50 to-blue-50/60 py-16 sm:py-24 overflow-hidden">
+      <section className="w-full relative bg-gradient-to-br from-purple-50/70 via-indigo-50/50 to-blue-50/60 py-16 sm:py-24 overflow-x-clip">
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 relative z-10">
@@ -546,7 +546,7 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            PUBLIC vs PRIVATE ARCHITECTURE BOUNDARY
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full relative bg-gradient-to-br from-indigo-50/60 via-purple-50/40 to-cyan-50/60 py-16 sm:py-24 overflow-hidden">
+      <section className="w-full relative bg-gradient-to-br from-indigo-50/60 via-purple-50/40 to-cyan-50/60 py-16 sm:py-24 overflow-x-clip">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-8 relative z-10">
           <div className="text-center space-y-3 scroll-reveal">
             <h2 className="text-3xl sm:text-4xl font-black text-indigo-950 tracking-tight">
@@ -607,7 +607,7 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            FINAL CTA BANNER: Premium Glass
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-hidden group scroll-reveal-scale">
+      <section className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-x-clip group scroll-reveal-scale">
         <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -top-20 -right-20 w-64 h-64 bg-orange-400/10 rounded-full blur-3xl pointer-events-none" />
 

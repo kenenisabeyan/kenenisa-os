@@ -142,7 +142,7 @@ export const CapabilitiesPage: React.FC = () => {
   return (
     <div className="w-full flex flex-col space-y-0" id="capabilities-page">
       {/* ── HERO SECTION ────────────────────────────────────────────────────────── */}
-      <section id="hero" className="w-full pt-2 sm:pt-4 pb-10 sm:pb-14 bg-white relative overflow-hidden">
+      <section id="hero" className="w-full pt-2 sm:pt-4 pb-10 sm:pb-14 bg-white relative overflow-x-clip">
         {/* Ambient Lighting & Micro-texture */}
         <div className="absolute -top-24 left-1/4 w-96 h-96 bg-[#20B5D6]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-12 right-1/4 w-96 h-96 bg-[#FE721D]/10 rounded-full blur-3xl pointer-events-none" />
@@ -176,7 +176,7 @@ export const CapabilitiesPage: React.FC = () => {
             ].map((item, idx) => (
               <div
                 key={idx}
-                className={`relative rounded-2xl p-2.5 xs:p-3 sm:p-4 border-2 ${item.bg} backdrop-blur-md shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer overflow-hidden flex flex-col items-center justify-between text-center min-h-[140px] xs:min-h-[155px] sm:min-h-[165px] scroll-reveal delay-${(idx + 1) * 75}`}
+                className={`relative rounded-2xl p-2.5 xs:p-3 sm:p-4 border-2 ${item.bg} shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer overflow-clip flex flex-col items-center justify-between text-center min-h-[140px] xs:min-h-[155px] sm:min-h-[165px] scroll-reveal delay-${(idx + 1) * 75}`}
               >
                 <div className="w-full min-w-0 flex flex-col items-center">
                   <div className={`w-9 h-9 xs:w-10 xs:h-10 rounded-xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center font-bold text-sm xs:text-base shadow-md mb-1.5 group-hover:scale-110 transition-transform shrink-0`}>
@@ -212,7 +212,7 @@ export const CapabilitiesPage: React.FC = () => {
       </section>
 
       {/* ── SECURITY & CONTROL ARCHITECTURE ─────────────────────────────────────── */}
-      <section className="w-full relative bg-gradient-to-br from-indigo-50/70 via-sky-50/50 to-purple-50/70 py-16 sm:py-24 overflow-hidden group">
+      <section className="w-full relative bg-gradient-to-br from-indigo-50/70 via-sky-50/50 to-purple-50/70 py-16 sm:py-24 overflow-x-clip group">
         <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-blue-400/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 text-center relative z-10">
@@ -299,7 +299,7 @@ export const CapabilitiesPage: React.FC = () => {
       </section>
 
       {/* ── CTA BANNER ────────────────────────────────────────────────────────── */}
-      <section className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-hidden group scroll-reveal-scale">
+      <section className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-x-clip group scroll-reveal-scale">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-6 relative z-10">
           <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Ready to start using these capabilities?

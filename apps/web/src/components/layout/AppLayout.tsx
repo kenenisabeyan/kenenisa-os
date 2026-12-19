@@ -154,7 +154,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         <div className="h-16 shrink-0" aria-hidden="true" />
 
         {/* Dynamic Route Content */}
-        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto pb-32 sm:pb-28 lg:pb-8 min-w-0 overflow-x-hidden">
+        <main className="flex-1 p-3.5 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto pb-32 sm:pb-28 lg:pb-8 min-w-0 overflow-x-clip">
           <ErrorBoundary>{children}</ErrorBoundary>
         </main>
 

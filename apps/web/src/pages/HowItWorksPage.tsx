@@ -119,7 +119,7 @@ export const HowItWorksPage: React.FC = () => {
   return (
     <div className="w-full flex flex-col space-y-0" id="how-it-works-page">
       {/* ── HERO SECTION ────────────────────────────────────────────────────────── */}
-      <section id="hero" className="w-full pt-2 sm:pt-4 pb-10 sm:pb-14 bg-white relative overflow-hidden">
+      <section id="hero" className="w-full pt-2 sm:pt-4 pb-10 sm:pb-14 bg-white relative overflow-x-clip">
         {/* Ambient Lighting & Micro-texture */}
         <div className="absolute -top-24 left-1/4 w-96 h-96 bg-[#20B5D6]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-12 right-1/4 w-96 h-96 bg-[#FE721D]/10 rounded-full blur-3xl pointer-events-none" />
@@ -243,7 +243,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* ── ENGINEERING R&D PHILOSOPHY ─────────────────────────────────────────── */}
-      <section className="w-full relative bg-gradient-to-br from-cyan-50/70 via-emerald-50/50 to-slate-50/70 py-16 sm:py-24 overflow-hidden">
+      <section className="w-full relative bg-gradient-to-br from-cyan-50/70 via-emerald-50/50 to-slate-50/70 py-16 sm:py-24 overflow-x-clip">
         <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 text-center relative z-10">
@@ -311,7 +311,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* ── CALL TO ACTION ────────────────────────────────────────────────────── */}
-      <section className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-hidden">
+      <section className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-x-clip">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 text-center space-y-6 relative z-10 scroll-reveal-scale">
           <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Ready to examine the full system capabilities?
