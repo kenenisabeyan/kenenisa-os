@@ -225,7 +225,7 @@ export const EvidencePage: React.FC = () => {
         <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
           <button
             onClick={() => handleSetViewMode('gallery')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
               viewMode === 'gallery'
                 ? 'bg-white text-blue-700 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -235,7 +235,7 @@ export const EvidencePage: React.FC = () => {
           </button>
           <button
             onClick={() => handleSetViewMode('board')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
               viewMode === 'board'
                 ? 'bg-white text-blue-700 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -245,7 +245,7 @@ export const EvidencePage: React.FC = () => {
           </button>
           <button
             onClick={() => handleSetViewMode('list')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
               viewMode === 'list'
                 ? 'bg-white text-blue-700 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -272,12 +272,12 @@ export const EvidencePage: React.FC = () => {
         <>
           {/* MODE 1: NOTION-STYLE ARTIFACT CARDS GALLERY */}
           {viewMode === 'gallery' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 stagger-children">
               {items.map((item) => (
                 <div
                   key={item.id}
                   onClick={() => setActiveItem(item)}
-                  className={`bg-white border rounded-2xl p-5 transition-all cursor-pointer shadow-xs hover:shadow-sm hover:border-slate-300 space-y-3.5 flex flex-col justify-between ${
+                  className={`bg-white border rounded-2xl p-5 scroll-box-lift hover:-translate-y-0.5 cursor-pointer shadow-xs hover:shadow-sm hover:border-slate-300 space-y-3.5 flex flex-col justify-between conic-beam-ring ${
                     activeItem?.id === item.id ? 'ring-2 ring-emerald-400 border-emerald-300' : 'border-slate-200/90'
                   }`}
                 >
@@ -428,7 +428,7 @@ export const EvidencePage: React.FC = () => {
                           <div
                             key={item.id}
                             onClick={() => setActiveItem(item)}
-                            className="bg-white border border-slate-200/90 rounded-xl p-3.5 space-y-2.5 shadow-2xs hover:shadow-xs transition-all cursor-pointer"
+                            className="bg-white border border-slate-200/90 rounded-xl p-3.5 space-y-2.5 shadow-2xs hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift cursor-pointer"
                           >
                             <div className="flex justify-between items-start gap-1">
                               <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${getTypeBadgeStyle(item.type)}`}>
@@ -479,7 +479,7 @@ export const EvidencePage: React.FC = () => {
                   <div
                     key={item.id}
                     onClick={() => setActiveItem(item)}
-                    className={`bg-white border rounded-2xl p-5 transition-all cursor-pointer shadow-xs ${
+                    className={`bg-white border rounded-2xl p-5 scroll-box-lift cursor-pointer shadow-xs ${
                       activeItem?.id === item.id
                         ? 'border-emerald-500 ring-2 ring-emerald-500/20 bg-emerald-50/20'
                         : 'border-slate-200/90 hover:border-slate-300'
@@ -645,8 +645,8 @@ export const EvidencePage: React.FC = () => {
 
       {/* Modal: Create Evidence */}
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-6 max-w-md w-full shadow-lg space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-xl p-6 max-w-md w-full shadow-lg space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-slate-900">Add Evidence Record</h2>
               <button onClick={() => setIsCreateOpen(false)} className="text-slate-400 hover:text-slate-600 text-sm">

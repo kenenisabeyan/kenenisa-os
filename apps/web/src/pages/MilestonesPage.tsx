@@ -289,7 +289,7 @@ export const MilestonesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSetViewMode('timeline')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                 viewMode === 'timeline'
                   ? 'bg-white text-purple-700 shadow-2xs border border-purple-200/80 font-black'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -304,7 +304,7 @@ export const MilestonesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSetViewMode('board')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                 viewMode === 'board'
                   ? 'bg-white text-purple-700 shadow-2xs border border-purple-200/80 font-black'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -324,7 +324,7 @@ export const MilestonesPage: React.FC = () => {
               setCreateInitialStatus('UPCOMING');
               setIsCreateOpen(true);
             }}
-            className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-xs transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-xs scroll-box-lift flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -457,7 +457,7 @@ export const MilestonesPage: React.FC = () => {
                     colMilestones.map((m) => (
                       <div
                         key={m.id}
-                        className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md hover:border-purple-300 transition-all space-y-3 group"
+                        className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-purple-300 scroll-box-lift space-y-3 group"
                       >
                         <div className="flex items-start justify-between gap-1.5">
                           <span className="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 truncate max-w-[150px]">
@@ -549,7 +549,7 @@ export const MilestonesPage: React.FC = () => {
           {milestones.map((m, idx) => (
             <div
               key={m.id}
-              className="bg-white border border-slate-200/90 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xs hover:border-purple-200 transition-all"
+              className="bg-white border border-slate-200/90 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xs hover:border-purple-200 scroll-box-lift"
             >
               <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
                 <div className="flex flex-col gap-1 shrink-0 pt-0.5 sm:pt-0">
@@ -619,7 +619,7 @@ export const MilestonesPage: React.FC = () => {
                   </button>
                   <button
                     onClick={() => void handleToggleComplete(m)}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold scroll-surface-transition cursor-pointer ${
                       m.status === 'REACHED'
                         ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
                         : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold'
@@ -636,8 +636,8 @@ export const MilestonesPage: React.FC = () => {
 
       {/* Create Modal */}
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900">Create Milestone</h3>
@@ -725,8 +725,8 @@ export const MilestonesPage: React.FC = () => {
 
       {/* Edit Milestone Modal */}
       {editingMilestone && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-slate-900">Edit Milestone</h3>
               <button

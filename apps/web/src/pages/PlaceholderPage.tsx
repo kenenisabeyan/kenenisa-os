@@ -190,11 +190,11 @@ export const PlaceholderPage: React.FC = () => {
             <span className="text-xs font-mono text-blue-600 font-bold">10 Core Modules Planned</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 stagger-children">
             {MODULES.map((mod, idx) => (
               <div
                 key={idx}
-                className="group relative bg-white hover:bg-slate-50 border border-slate-200/90 hover:border-blue-300 rounded-2xl p-5 transition-all duration-200 flex flex-col justify-between shadow-xs"
+                className="group relative bg-white hover:bg-slate-50 border border-slate-200/90 hover:border-blue-300 rounded-2xl p-5 scroll-box-lift hover:-translate-y-0.5 hover:shadow-md flex flex-col justify-between shadow-xs conic-beam-ring"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">

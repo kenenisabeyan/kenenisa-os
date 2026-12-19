@@ -112,13 +112,13 @@ export const ExecutivePage: React.FC = () => {
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               onClick={() => navigate('/app/dashboard')}
-              className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-[11px] sm:text-xs shadow-xs transition-all cursor-pointer"
+              className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-[11px] sm:text-xs shadow-xs scroll-box-lift cursor-pointer"
             >
               Command Center
             </button>
             <button
               onClick={() => navigate('/app/planning')}
-              className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-[11px] sm:text-xs shadow-lg shadow-blue-500/20 transition-all flex items-center gap-1.5"
+              className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-[11px] sm:text-xs shadow-lg shadow-blue-500/20 scroll-box-lift flex items-center gap-1.5"
             >
               <ZapIcon className="w-3.5 h-3.5 text-white" />
               <span>Strategic Planning</span>
@@ -215,7 +215,7 @@ export const ExecutivePage: React.FC = () => {
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 stagger-children">
               {workstreams.map((ws) => {
                 const wsGoals = goals.filter((g) => g.workstreamId === ws.id);
                 const wsProjects = projects.filter((p) => p.workstreamId === ws.id);
@@ -225,11 +225,11 @@ export const ExecutivePage: React.FC = () => {
                   <div
                     key={ws.id}
                     onClick={() => navigate('/app/workstreams')}
-                    className="relative group p-[2px] rounded-3xl bg-gradient-to-b from-blue-500 via-indigo-400/40 to-slate-200/60 shadow-xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden"
+                    className="relative group p-[2px] rounded-3xl bg-gradient-to-b from-blue-500 via-indigo-400/40 to-slate-200/60 shadow-xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring cursor-pointer overflow-clip"
                   >
-                    <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:bg-blue-500/25 transition-all duration-300" />
+                    <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
                     <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-                    <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[22px] p-4 sm:p-5 space-y-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+                    <div className="relative w-full h-full bg-white rounded-[22px] p-4 sm:p-5 space-y-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                       <div className="space-y-2.5">
                         <div className="flex items-start justify-between gap-2">
                           <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-black uppercase tracking-wider shadow-2xs">
@@ -252,7 +252,7 @@ export const ExecutivePage: React.FC = () => {
                         </div>
                         <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                           <div
-                            className="bg-gradient-to-r from-blue-500 to-indigo-600 h-full rounded-full transition-all duration-500"
+                            className="bg-gradient-to-r from-blue-500 to-indigo-600 h-full rounded-full transition-gpu-bar"
                             style={{ width: `${weightPercentage}%` }}
                           />
                         </div>
@@ -304,7 +304,7 @@ export const ExecutivePage: React.FC = () => {
               ].map((step, idx) => (
                 <div
                   key={step.label}
-                  className={`relative ${step.bg} border border-slate-200/90 rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center hover:border-blue-300 hover:shadow-xs transition-all duration-150 flex flex-col justify-between shadow-2xs group min-w-0`}
+                  className={`relative ${step.bg} border border-slate-200/90 rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center hover:border-blue-300 hover:shadow-xs scroll-box-lift flex flex-col justify-between shadow-2xs group min-w-0`}
                 >
                   <div className="flex items-center justify-between text-[9px] xs:text-[10px] font-black uppercase tracking-widest text-slate-400">
                     <span>Node 0{idx + 1}</span>
@@ -352,7 +352,7 @@ export const ExecutivePage: React.FC = () => {
                     {p0P1Tasks.map((t) => (
                       <div
                         key={t.id}
-                        className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-slate-300 hover:bg-white transition-all shadow-2xs"
+                        className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-slate-300 hover:bg-white scroll-box-lift shadow-2xs"
                       >
                         <div className="space-y-1.5 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
@@ -405,7 +405,7 @@ export const ExecutivePage: React.FC = () => {
                     {evidence.slice(0, 4).map((ev) => (
                       <div
                         key={ev.id}
-                        className="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 space-y-2 hover:border-slate-300 transition-all"
+                        className="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 space-y-2 hover:border-slate-300 scroll-box-lift"
                       >
                         <div className="flex items-center justify-between">
                           <span className="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300">
@@ -458,40 +458,40 @@ export const ExecutivePage: React.FC = () => {
                 <div className="space-y-2.5">
                   <button
                     onClick={() => navigate('/app/work-intelligence')}
-                    className="w-full p-3.5 rounded-2xl bg-slate-50/80 hover:bg-blue-50/60 border border-slate-200/90 hover:border-blue-300 text-left text-xs font-bold text-slate-800 flex items-center justify-between transition-all group cursor-pointer"
+                    className="w-full p-3.5 rounded-2xl bg-slate-50/80 hover:bg-blue-50/60 border border-slate-200/90 hover:border-blue-300 text-left text-xs font-bold text-slate-800 flex items-center justify-between scroll-box-lift group cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-blue-500 group-hover:scale-125 transition-transform" />
                       Work Intelligence Map
                     </span>
-                    <span className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all">→</span>
+                    <span className="text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-gpu-text">→</span>
                   </button>
 
                   <button
                     onClick={() => navigate('/app/reviews')}
-                    className="w-full p-3.5 rounded-2xl bg-slate-50/80 hover:bg-purple-50/60 border border-slate-200/90 hover:border-purple-300 text-left text-xs font-bold text-slate-800 flex items-center justify-between transition-all group cursor-pointer"
+                    className="w-full p-3.5 rounded-2xl bg-slate-50/80 hover:bg-purple-50/60 border border-slate-200/90 hover:border-purple-300 text-left text-xs font-bold text-slate-800 flex items-center justify-between scroll-box-lift group cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-purple-500 group-hover:scale-125 transition-transform" />
                       Weekly Review Loop
                     </span>
-                    <span className="text-slate-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all">→</span>
+                    <span className="text-slate-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-gpu-text">→</span>
                   </button>
 
                   <button
                     onClick={() => navigate('/app/career')}
-                    className="w-full p-3.5 rounded-2xl bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/90 hover:border-emerald-300 text-left text-xs font-bold text-slate-800 flex items-center justify-between transition-all group cursor-pointer"
+                    className="w-full p-3.5 rounded-2xl bg-slate-50/80 hover:bg-emerald-50/60 border border-slate-200/90 hover:border-emerald-300 text-left text-xs font-bold text-slate-800 flex items-center justify-between scroll-box-lift group cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform" />
                       Career & Opportunity Hub
                     </span>
-                    <span className="text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all">→</span>
+                    <span className="text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-gpu-text">→</span>
                   </button>
 
                   <button
                     onClick={() => navigate('/app/intelligence')}
-                    className="w-full p-3.5 rounded-2xl bg-gradient-to-r from-purple-50 via-indigo-50/50 to-blue-50 hover:from-purple-100 hover:to-indigo-100 border border-purple-200 text-left text-xs font-bold text-purple-900 flex items-center justify-between transition-all group shadow-2xs cursor-pointer"
+                    className="w-full p-3.5 rounded-2xl bg-gradient-to-r from-purple-50 via-indigo-50/50 to-blue-50 hover:from-purple-100 hover:to-indigo-100 border border-purple-200 text-left text-xs font-bold text-purple-900 flex items-center justify-between scroll-box-lift group shadow-2xs cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-pulse" />

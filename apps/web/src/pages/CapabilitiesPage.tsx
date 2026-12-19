@@ -151,16 +151,16 @@ export const CapabilitiesPage: React.FC = () => {
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 text-center space-y-3 sm:space-y-4 relative z-10 scroll-reveal">
           {/* Headline */}
           <h1 className="font-black tracking-tight flex flex-col items-center justify-center max-w-5xl mx-auto">
-            <span className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl text-slate-900 tracking-tight leading-[1.05]">
+            <span className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl text-slate-900 tracking-tight leading-[1.05] text-enter-fade">
               Built for Engineering Precision &amp;
             </span>
-            <span className="text-xl xs:text-2xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] bg-clip-text text-transparent tracking-tight leading-[1.1] mt-1 sm:mt-1.5">
+            <span className="text-xl xs:text-2xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] bg-clip-text text-transparent tracking-tight leading-[1.1] mt-1 sm:mt-1.5 text-enter-fade">
               Modular System Architecture.
             </span>
           </h1>
 
           {/* Supporting Copy */}
-          <p className="text-xs xs:text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium pt-1">
+          <p className="text-xs xs:text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium pt-1 text-enter-fade">
             Explore the core modular capabilities of KENENISA OS. Each service works independently while sharing live PostgreSQL state across the entire operating system.
           </p>
 
@@ -217,8 +217,8 @@ export const CapabilitiesPage: React.FC = () => {
         <div className="absolute -bottom-24 -right-24 w-80 h-80 bg-blue-400/15 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 text-center relative z-10">
-          <div className="space-y-3 max-w-3xl mx-auto scroll-reveal">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight">
+          <div className="space-y-3 max-w-3xl mx-auto scroll-reveal-blur scroll-view-depth">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight transition-gpu-text">
               Security &amp; Privacy Architecture
             </h2>
             <p className="text-base sm:text-lg text-slate-700 font-semibold">
@@ -229,7 +229,7 @@ export const CapabilitiesPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 text-xs text-center">
             {/* Card 1: Secure Enclave */}
             <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal-left delay-100">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-all duration-500" />
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
               <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -252,7 +252,7 @@ export const CapabilitiesPage: React.FC = () => {
 
             {/* Card 2: Human Control */}
             <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-200">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:bg-[#FE721D]/40 transition-all duration-500" />
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
               <div className="relative h-full w-full bg-gradient-to-b from-orange-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -274,8 +274,8 @@ export const CapabilitiesPage: React.FC = () => {
             </div>
 
             {/* Card 3: Database Truth */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-sky-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden sm:col-span-2 lg:col-span-1 scroll-reveal-right delay-300">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-all duration-500" />
+            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-sky-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip sm:col-span-2 lg:col-span-1 scroll-reveal-right delay-300">
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
               <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -309,12 +309,12 @@ export const CapabilitiesPage: React.FC = () => {
           <div className="flex flex-nowrap items-center justify-center gap-1 xs:gap-2 sm:gap-5 pt-2 max-w-[calc(100%-0.75rem)] sm:max-w-full w-fit mx-auto">
             <Link
               to="/login"
-              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] shadow-lg sm:shadow-2xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105 active:scale-95 transition-all duration-300 shrink-0"
+              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] shadow-lg sm:shadow-2xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105 active:scale-95 scroll-box-lift shrink-0"
             >
               <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] text-white font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 overflow-hidden whitespace-nowrap">
                 <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
                 <span>Get Started Free</span>
-                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-[#FE721D] group-hover/btn:translate-x-1 transition-all duration-300 shadow-sm shrink-0 font-bold text-[9px] xs:text-xs sm:text-sm">
+                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-[#FE721D] group-hover/btn:translate-x-1 scroll-box-lift shadow-sm shrink-0 font-bold text-[9px] xs:text-xs sm:text-sm">
                   →
                 </span>
               </span>
@@ -322,12 +322,12 @@ export const CapabilitiesPage: React.FC = () => {
 
             <Link
               to="/about"
-              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] to-[#FE721D] shadow-md sm:shadow-lg shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:scale-105 active:scale-95 transition-all duration-300 shrink-0"
+              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] to-[#FE721D] shadow-md sm:shadow-lg shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:scale-105 active:scale-95 scroll-box-lift shrink-0"
             >
               <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-white text-slate-900 group-hover/btn:text-[#20B5D6] font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 transition-colors duration-200 overflow-clip whitespace-nowrap border border-slate-200">
                 <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-[#20B5D6]/20 to-transparent pointer-events-none" />
                 <span>About KENENISA OS</span>
-                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-cyan-50 text-[#20B5D6] flex items-center justify-center group-hover/btn:bg-[#FE721D] group-hover/btn:text-white transition-all duration-300 shadow-sm shrink-0">
+                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-cyan-50 text-[#20B5D6] flex items-center justify-center group-hover/btn:bg-[#FE721D] group-hover/btn:text-white scroll-box-lift shadow-sm shrink-0">
                   <svg className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
                     <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z" />
                   </svg>

@@ -484,7 +484,7 @@ export const PlanningPage: React.FC = () => {
                             {/* 1-Click Quick Outcome Status Buttons */}
                             <button
                               onClick={() => void handleQuickOutcomeState(o.id, 'COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
                                 o.outcomeState === 'COMPLETED'
                                   ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
                                   : 'bg-white hover:bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -495,7 +495,7 @@ export const PlanningPage: React.FC = () => {
                             </button>
                             <button
                               onClick={() => void handleQuickOutcomeState(o.id, 'PARTIALLY_COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
                                 o.outcomeState === 'PARTIALLY_COMPLETED'
                                   ? 'bg-amber-600 text-white border-amber-600 shadow-2xs'
                                   : 'bg-white hover:bg-amber-50 text-amber-700 border-amber-200'
@@ -506,7 +506,7 @@ export const PlanningPage: React.FC = () => {
                             </button>
                             <button
                               onClick={() => void handleQuickOutcomeState(o.id, 'MISSED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
                                 o.outcomeState === 'MISSED'
                                   ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
                                   : 'bg-white hover:bg-rose-50 text-rose-700 border-rose-200'
@@ -571,7 +571,7 @@ export const PlanningPage: React.FC = () => {
                           <div className="flex items-center gap-1.5 flex-wrap shrink-0">
                             <button
                               onClick={() => void handleQuickOutcomeState(o.id, 'COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
                                 o.outcomeState === 'COMPLETED'
                                   ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
                                   : 'bg-white hover:bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -582,7 +582,7 @@ export const PlanningPage: React.FC = () => {
                             </button>
                             <button
                               onClick={() => void handleQuickOutcomeState(o.id, 'PARTIALLY_COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
                                 o.outcomeState === 'PARTIALLY_COMPLETED'
                                   ? 'bg-amber-600 text-white border-amber-600 shadow-2xs'
                                   : 'bg-white hover:bg-amber-50 text-amber-700 border-amber-200'
@@ -593,7 +593,7 @@ export const PlanningPage: React.FC = () => {
                             </button>
                             <button
                               onClick={() => void handleQuickOutcomeState(o.id, 'MISSED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
                                 o.outcomeState === 'MISSED'
                                   ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
                                   : 'bg-white hover:bg-rose-50 text-rose-700 border-rose-200'
@@ -666,7 +666,7 @@ export const PlanningPage: React.FC = () => {
                           <div className="flex items-center gap-1.5 flex-wrap shrink-0">
                             <button
                               onClick={() => void handleQuickOutcomeState(o.id, 'COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
                                 o.outcomeState === 'COMPLETED'
                                   ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
                                   : 'bg-white hover:bg-emerald-50 text-emerald-700 border-emerald-200'
@@ -677,7 +677,7 @@ export const PlanningPage: React.FC = () => {
                             </button>
                             <button
                               onClick={() => void handleQuickOutcomeState(o.id, 'PARTIALLY_COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
                                 o.outcomeState === 'PARTIALLY_COMPLETED'
                                   ? 'bg-amber-600 text-white border-amber-600 shadow-2xs'
                                   : 'bg-white hover:bg-amber-50 text-amber-700 border-amber-200'
@@ -688,7 +688,7 @@ export const PlanningPage: React.FC = () => {
                             </button>
                             <button
                               onClick={() => void handleQuickOutcomeState(o.id, 'MISSED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border transition-all cursor-pointer ${
+                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
                                 o.outcomeState === 'MISSED'
                                   ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
                                   : 'bg-white hover:bg-rose-50 text-rose-700 border-rose-200'
@@ -753,7 +753,7 @@ export const PlanningPage: React.FC = () => {
                       <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
                         <button
                           onClick={() => handleSetDailyScheduleView('grid')}
-                          className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          className={`px-3 py-1 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                             dailyScheduleView === 'grid'
                               ? 'bg-white text-blue-700 shadow-2xs'
                               : 'text-slate-600 hover:text-slate-900'
@@ -763,7 +763,7 @@ export const PlanningPage: React.FC = () => {
                         </button>
                         <button
                           onClick={() => handleSetDailyScheduleView('list')}
-                          className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          className={`px-3 py-1 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                             dailyScheduleView === 'list'
                               ? 'bg-white text-blue-700 shadow-2xs'
                               : 'text-slate-600 hover:text-slate-900'
@@ -802,7 +802,7 @@ export const PlanningPage: React.FC = () => {
                         return (
                           <div
                             key={hr}
-                            className="flex items-start gap-3 py-2 px-3 rounded-xl hover:bg-white transition-all border border-transparent hover:border-slate-200/80 group"
+                            className="flex items-start gap-3 py-2 px-3 rounded-xl hover:bg-white scroll-box-lift border border-transparent hover:border-slate-200/80 group"
                           >
                             <span className="font-mono text-xs font-bold text-slate-500 w-14 shrink-0 pt-1">
                               {hr}:00
@@ -864,7 +864,7 @@ export const PlanningPage: React.FC = () => {
                                     setBlockNotes('');
                                     setIsTimeBlockModalOpen(true);
                                   }}
-                                  className="w-full text-left py-1 px-3 text-xs text-slate-400 group-hover:text-blue-600 group-hover:bg-blue-50/50 rounded-lg border border-dashed border-slate-200 group-hover:border-blue-300 transition-all font-medium cursor-pointer"
+                                  className="w-full text-left py-1 px-3 text-xs text-slate-400 group-hover:text-blue-600 group-hover:bg-blue-50/50 rounded-lg border border-dashed border-slate-200 group-hover:border-blue-300 scroll-surface-transition font-medium cursor-pointer"
                                 >
                                   + Schedule focus block at {hr}:00
                                 </button>
@@ -1023,8 +1023,8 @@ export const PlanningPage: React.FC = () => {
 
       {/* CREATE OUTCOME MODAL */}
       {isOutcomeModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
             <h3 className="text-lg font-extrabold text-slate-900">Add Planned Outcome ({horizon.toUpperCase()})</h3>
             <form onSubmit={handleCreateOutcomeSubmit} className="space-y-4">
               <div>
@@ -1034,7 +1034,7 @@ export const PlanningPage: React.FC = () => {
                   required
                   value={outcomeTitle}
                   onChange={(e) => setOutcomeTitle(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                   placeholder="e.g. Implement Multi-Horizon Planning Engine"
                 />
               </div>
@@ -1045,7 +1045,7 @@ export const PlanningPage: React.FC = () => {
                   rows={2}
                   value={outcomeExpectedResult}
                   onChange={(e) => setOutcomeExpectedResult(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                   placeholder="e.g. Complete React components and backend services with 100% test coverage"
                 />
               </div>
@@ -1056,7 +1056,7 @@ export const PlanningPage: React.FC = () => {
                   <select
                     value={outcomePriority}
                     onChange={(e) => setOutcomePriority(e.target.value as any)}
-                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                   >
                     <option value="P0">P0 (Critical)</option>
                     <option value="P1">P1 (High)</option>
@@ -1070,7 +1070,7 @@ export const PlanningPage: React.FC = () => {
                     type="number"
                     value={outcomePlannedMinutes}
                     onChange={(e) => setOutcomePlannedMinutes(Number(e.target.value))}
-                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                   />
                 </div>
               </div>
@@ -1098,8 +1098,8 @@ export const PlanningPage: React.FC = () => {
 
       {/* CONFIRM OUTCOME MODAL */}
       {confirmingOutcome && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
             <div>
               <h3 className="text-lg font-extrabold text-slate-900">Record Actual Outcome Result</h3>
               <p className="text-xs font-medium text-slate-500 mt-0.5">{confirmingOutcome.title}</p>
@@ -1110,7 +1110,7 @@ export const PlanningPage: React.FC = () => {
                 <select
                   value={confirmState}
                   onChange={(e) => setConfirmState(e.target.value as any)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                 >
                   <option value="COMPLETED">🟢 Completed</option>
                   <option value="PARTIALLY_COMPLETED">🟡 Partially Completed</option>
@@ -1128,7 +1128,7 @@ export const PlanningPage: React.FC = () => {
                   rows={2}
                   value={confirmActualResult}
                   onChange={(e) => setConfirmActualResult(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                   placeholder="e.g. 18/18 tests passed, PR merged"
                 />
               </div>
@@ -1139,7 +1139,7 @@ export const PlanningPage: React.FC = () => {
                   rows={2}
                   value={confirmExplanation}
                   onChange={(e) => setConfirmExplanation(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                   placeholder="e.g. Blocked by upstream database migration approval"
                 />
               </div>
@@ -1167,8 +1167,8 @@ export const PlanningPage: React.FC = () => {
 
       {/* TIME BLOCK MODAL */}
       {isTimeBlockModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
             <h3 className="text-lg font-extrabold text-slate-900">{editingBlock ? 'Edit Time Block' : 'Add Time Block'}</h3>
             <form onSubmit={handleSaveTimeBlock} className="space-y-4">
               <div>
@@ -1178,7 +1178,7 @@ export const PlanningPage: React.FC = () => {
                   required
                   value={blockTitle}
                   onChange={(e) => setBlockTitle(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                 />
               </div>
 
@@ -1189,7 +1189,7 @@ export const PlanningPage: React.FC = () => {
                     type="time"
                     value={blockStartTime}
                     onChange={(e) => setBlockStartTime(e.target.value)}
-                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                   />
                 </div>
                 <div>
@@ -1198,7 +1198,7 @@ export const PlanningPage: React.FC = () => {
                     type="time"
                     value={blockEndTime}
                     onChange={(e) => setBlockEndTime(e.target.value)}
-                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                    className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                   />
                 </div>
               </div>
@@ -1209,7 +1209,7 @@ export const PlanningPage: React.FC = () => {
                   rows={2}
                   value={blockNotes}
                   onChange={(e) => setBlockNotes(e.target.value)}
-                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+                  className="w-full bg-slate-50/80 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-[border-color,box-shadow,background-color] duration-150"
                 />
               </div>
 

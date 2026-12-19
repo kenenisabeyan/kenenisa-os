@@ -470,7 +470,7 @@ export const TasksPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleSetViewMode('board')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                   viewMode === 'board'
                     ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -485,7 +485,7 @@ export const TasksPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleSetViewMode('list')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                   viewMode === 'list'
                     ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -505,7 +505,7 @@ export const TasksPage: React.FC = () => {
                 setCreateInitialStatus('BACKLOG');
                 setIsCreateOpen(true);
               }}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs scroll-box-lift flex items-center justify-center gap-2 cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -674,7 +674,7 @@ export const TasksPage: React.FC = () => {
                       return (
                         <div
                           key={task.id}
-                          className="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all space-y-2.5 group"
+                          className="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-300 scroll-box-lift space-y-2.5 group"
                         >
                           {/* Tags & Action Icons */}
                           <div className="flex items-start justify-between gap-1.5">
@@ -777,7 +777,7 @@ export const TasksPage: React.FC = () => {
                               {/* Progress bar */}
                               <div className="w-full h-1 bg-slate-200 rounded-full overflow-hidden">
                                 <div
-                                  className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                                  className="h-full bg-emerald-500 rounded-full transition-gpu-bar"
                                   style={{ width: `${subtaskPercent}%` }}
                                 />
                               </div>
@@ -936,7 +936,7 @@ export const TasksPage: React.FC = () => {
             return (
               <div
                 key={task.id}
-                className="bg-white border border-slate-200/90 rounded-2xl p-4 hover:border-slate-300 transition-all space-y-3 shadow-xs"
+                className="bg-white border border-slate-200/90 rounded-2xl p-4 hover:border-slate-300 scroll-box-lift space-y-3 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1 flex-1 min-w-0">
@@ -1045,7 +1045,7 @@ export const TasksPage: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <div className="w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                            className="h-full bg-emerald-500 rounded-full transition-gpu-bar"
                             style={{ width: `${subtaskPercent}%` }}
                           />
                         </div>
@@ -1175,8 +1175,8 @@ export const TasksPage: React.FC = () => {
          CREATE TASK MODAL
          ══════════════════════════════════════════════════════════════════════════ */}
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full max-h-[90dvh] overflow-y-auto custom-scrollbar shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900">Create Executable Task</h3>
@@ -1327,8 +1327,8 @@ export const TasksPage: React.FC = () => {
          CREATE SUBTASK MODAL
          ══════════════════════════════════════════════════════════════════════════ */}
       {activeParentTask && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
             <h3 className="text-base font-bold text-slate-900">
               Add Subtask to: <span className="text-blue-600">{activeParentTask.title}</span>
             </h3>
@@ -1384,8 +1384,8 @@ export const TasksPage: React.FC = () => {
          ADD DEPENDENCY / BLOCKER MODAL
          ══════════════════════════════════════════════════════════════════════════ */}
       {activeDepTask && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
             <h3 className="text-base font-bold text-slate-900">
               Add Blocker for: <span className="text-rose-600">{activeDepTask.title}</span>
             </h3>
@@ -1441,8 +1441,8 @@ export const TasksPage: React.FC = () => {
          EDIT TASK MODAL
          ══════════════════════════════════════════════════════════════════════════ */}
       {editingTask && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90dvh] overflow-y-auto custom-scrollbar shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-slate-900">Edit Task</h3>
               <button
@@ -1600,8 +1600,8 @@ export const TasksPage: React.FC = () => {
          LOG TIME MODAL
          ══════════════════════════════════════════════════════════════════════════ */}
       {loggingTimeTask && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900">Log Execution Time</h3>

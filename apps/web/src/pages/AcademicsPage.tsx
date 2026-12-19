@@ -234,7 +234,7 @@ export const AcademicsPage: React.FC = () => {
   const currentSemester = semesters.find((s) => s.id === selectedSemesterId);
 
   return (
-    <div className="space-y-6 sm:space-y-8 animate-fadeIn w-full">
+    <div className="space-y-6 sm:space-y-8 route-content-enter w-full">
       {/* Header */}
       <div className="bg-white border border-slate-200/90 rounded-2xl p-6 lg:p-8 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
@@ -439,8 +439,8 @@ export const AcademicsPage: React.FC = () => {
 
       {/* Modal for Add / Edit Course */}
       {modalOpen ? (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-6 animate-fadeIn">
+        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full p-6 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-4">
               <h3 className="text-base font-bold text-slate-900">
                 {isNewCourse ? 'Add Academic Course' : 'Edit Academic Course'}

@@ -602,12 +602,12 @@ export const PageAiCopilot: React.FC<PageAiCopilotProps> = ({
                       <p className="text-[11px] text-slate-400 max-w-sm mx-auto leading-relaxed">
                         Reasoning over live verified PostgreSQL state. Ask any question, triage bottlenecks, or launch one of the actions below:
                       </p>
-                      <div className="pt-2 flex flex-col gap-1.5 text-left max-w-md mx-auto">
+                      <div className="pt-2 flex flex-col gap-1.5 text-left max-w-md mx-auto stagger-children">
                         {actions.map((act, i) => (
                           <button
                             key={i}
                             onClick={() => handleSendPrompt(act.prompt)}
-                            className="px-3 py-2 bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200/90 rounded-xl text-left transition-all font-medium flex items-center gap-2 group hover:border-blue-200 shadow-2xs"
+                            className="px-3 py-2 bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200/90 rounded-xl text-left scroll-box-lift font-medium flex items-center gap-2 group hover:border-blue-200 shadow-2xs"
                           >
                             <span className="text-blue-500 group-hover:scale-125 transition-transform">✦</span>
                             <span className="truncate">{act.label}</span>
@@ -619,7 +619,7 @@ export const PageAiCopilot: React.FC<PageAiCopilotProps> = ({
                     messages.map((m) => (
                       <div
                         key={m.id}
-                        className={`group relative p-3 rounded-2xl border leading-relaxed transition-all ${
+                        className={`group relative p-3 rounded-2xl border leading-relaxed scroll-box-lift animate-in fade-in slide-in-from-bottom-3 ${
                           m.role === 'user'
                             ? 'bg-blue-50 text-blue-900 border-blue-200 ml-6 shadow-2xs'
                             : 'bg-white text-slate-800 border-slate-200 mr-2 shadow-sm'
@@ -716,7 +716,7 @@ export const PageAiCopilot: React.FC<PageAiCopilotProps> = ({
                     <button
                       type="submit"
                       disabled={!inputText.trim() || loading}
-                      className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl disabled:opacity-50 transition-all shadow-sm active:scale-95"
+                      className="px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl disabled:opacity-50 scroll-box-lift shadow-sm active:scale-95"
                     >
                       Send
                     </button>

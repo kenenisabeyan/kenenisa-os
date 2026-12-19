@@ -238,7 +238,7 @@ export const OpportunitiesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSetViewMode('board')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                 viewMode === 'board'
                   ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -253,7 +253,7 @@ export const OpportunitiesPage: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSetViewMode('grid')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                 viewMode === 'grid'
                   ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -272,7 +272,7 @@ export const OpportunitiesPage: React.FC = () => {
               setFormInput((prev) => ({ ...prev, status: 'DISCOVERED' }));
               setShowModal(true);
             }}
-            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs scroll-box-lift flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -284,7 +284,7 @@ export const OpportunitiesPage: React.FC = () => {
 
       {/* Analytics KPI Ribbon */}
       {analytics && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 stagger-children">
           <div className="bg-white border border-slate-200/90 p-3 sm:p-3.5 rounded-2xl space-y-1 shadow-xs">
             <span className="text-[10px] sm:text-[11px] text-slate-500 font-medium">Total Pipeline</span>
             <div className="text-lg sm:text-xl font-bold text-slate-900">{analytics.totalOpportunities}</div>
@@ -407,7 +407,7 @@ export const OpportunitiesPage: React.FC = () => {
               setFormInput((prev) => ({ ...prev, status: 'DISCOVERED' }));
               setShowModal(true);
             }}
-            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-xs scroll-box-lift cursor-pointer"
           >
             + Create First Opportunity
           </button>
@@ -473,7 +473,7 @@ export const OpportunitiesPage: React.FC = () => {
                       <div
                         key={op.id}
                         onClick={() => void navigate(`/app/opportunities/${op.id}`)}
-                        className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all space-y-3 group cursor-pointer"
+                        className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-300 scroll-box-lift space-y-3 group cursor-pointer"
                       >
                         <div className="flex items-start justify-between gap-1.5">
                           <span className="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200 truncate">
@@ -580,14 +580,14 @@ export const OpportunitiesPage: React.FC = () => {
         /* ══════════════════════════════════════════════════════════════════════════
            GRID GALLERY VIEW
            ══════════════════════════════════════════════════════════════════════════ */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 stagger-children">
           {opportunities.map((op) => (
             <div
               key={op.id}
               onClick={() => {
                 void navigate(`/app/opportunities/${op.id}`);
               }}
-              className="bg-white hover:border-blue-300 border border-slate-200/90 p-4 sm:p-5 rounded-2xl cursor-pointer transition-all duration-150 space-y-4 group shadow-xs hover:shadow-md"
+              className="bg-white hover:border-blue-300 border border-slate-200/90 p-4 sm:p-5 rounded-2xl cursor-pointer scroll-box-lift hover:-translate-y-0.5 space-y-4 group shadow-xs hover:shadow-md conic-beam-ring"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1 min-w-0">
@@ -634,8 +634,8 @@ export const OpportunitiesPage: React.FC = () => {
 
       {/* Create Modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-5 shadow-2xl">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl max-w-lg w-full max-h-[90dvh] overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-5 shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">Create Career Opportunity</h2>

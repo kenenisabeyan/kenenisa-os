@@ -257,7 +257,7 @@ export const ReviewsPage: React.FC = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 stagger-children">
                 <div className="bg-slate-50 border border-slate-200/90 rounded-xl p-3 space-y-1">
                   <p className="text-[10px] font-bold text-[#22C55E] uppercase tracking-wider">Completed Tasks</p>
                   <p className="text-xl font-bold text-[#22C55E]">{context.completedTasks}</p>
@@ -310,7 +310,7 @@ export const ReviewsPage: React.FC = () => {
                   <div
                     key={rev.id}
                     onClick={() => handleSelectReview(rev)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer shadow-xs ${
+                    className={`p-4 rounded-2xl border scroll-box-lift cursor-pointer shadow-xs ${
                       activeReview?.id === rev.id
                         ? 'bg-blue-50/60 border-[#3B82F6] ring-2 ring-blue-500/20'
                         : 'bg-white border-slate-200/90 hover:border-slate-300'
@@ -393,7 +393,7 @@ export const ReviewsPage: React.FC = () => {
                     {/* Progress Bar */}
                     <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                       <div
-                        className={`h-full transition-all duration-300 ${
+                        className={`h-full transition-gpu-bar ${
                           checklistProgress.percent === 100 ? 'bg-emerald-500' : 'bg-blue-600'
                         }`}
                         style={{ width: `${checklistProgress.percent}%` }}
@@ -407,7 +407,7 @@ export const ReviewsPage: React.FC = () => {
                           <div
                             key={item.id}
                             onClick={() => toggleChecklistItem(item.id)}
-                            className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 select-none ${
+                            className={`p-2.5 rounded-xl border scroll-box-lift cursor-pointer flex items-start gap-2.5 select-none ${
                               isDone
                                 ? 'bg-emerald-50/50 border-emerald-200 text-slate-700'
                                 : 'bg-white border-slate-200/80 text-slate-800 hover:border-slate-300'
@@ -440,7 +440,7 @@ export const ReviewsPage: React.FC = () => {
                           key={d}
                           type="button"
                           onClick={() => setDecision(d)}
-                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold border scroll-surface-transition cursor-pointer ${
                             decision === d
                               ? 'bg-[#3B82F6] text-white border-blue-600 font-bold shadow-2xs'
                               : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'

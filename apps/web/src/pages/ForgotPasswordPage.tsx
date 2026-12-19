@@ -109,12 +109,12 @@ export const ForgotPasswordPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex items-center justify-center p-4 relative overflow-hidden font-sans">
+    <div className="min-h-dvh bg-[#F8FAFC] text-slate-900 flex items-center justify-center p-4 py-8 relative overflow-x-clip font-sans">
       {/* Background Subtle Accent Glows */}
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#3AB1EC]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#3B82F6]/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-3xl p-8 shadow-xl relative z-10">
+      <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-3xl p-8 shadow-xl relative z-10 animate-in zoom-in-95 duration-200 conic-beam-ring">
         {/* Top Header Navigation */}
         <div className="flex justify-between items-center mb-6">
           <Link
@@ -150,12 +150,12 @@ export const ForgotPasswordPage: React.FC = () => {
         {step !== 3 && (
           <div className="flex items-center justify-center gap-2 mb-6">
             <div
-              className={`h-1.5 rounded-full transition-all duration-300 ${
+              className={`h-1.5 rounded-full transition-[width,background-color,transform] duration-300 ease-out ${
                 step === 1 ? 'w-10 bg-[#3B82F6]' : 'w-6 bg-slate-200'
               }`}
             />
             <div
-              className={`h-1.5 rounded-full transition-all duration-300 ${
+              className={`h-1.5 rounded-full transition-[width,background-color,transform] duration-300 ease-out ${
                 step === 2 ? 'w-10 bg-[#3B82F6]' : 'w-6 bg-slate-200'
               }`}
             />
@@ -209,7 +209,7 @@ export const ForgotPasswordPage: React.FC = () => {
                 disabled={isSubmitting}
                 className={`w-full px-4 py-3 bg-slate-50 border ${
                   fieldErrors.email ? 'border-rose-400' : 'border-slate-300'
-                } rounded-xl text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-all`}
+                } rounded-xl text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-[border-color,box-shadow,background-color] duration-200`}
               />
               {fieldErrors.email && (
                 <p className="text-rose-600 text-xs font-medium mt-1.5">{fieldErrors.email}</p>
@@ -219,7 +219,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
+              className="w-full mt-2 py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 scroll-box-lift hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -282,7 +282,7 @@ export const ForgotPasswordPage: React.FC = () => {
                 disabled={isSubmitting}
                 className={`w-full px-4 py-3 bg-slate-50 border ${
                   fieldErrors.code ? 'border-rose-400' : 'border-slate-300'
-                } rounded-xl text-slate-900 text-base font-mono tracking-widest text-center placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-all`}
+                } rounded-xl text-slate-900 text-base font-mono tracking-widest text-center placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-[border-color,box-shadow,background-color] duration-200`}
               />
               {fieldErrors.code && (
                 <p className="text-rose-600 text-xs font-medium mt-1.5">{fieldErrors.code}</p>
@@ -306,7 +306,7 @@ export const ForgotPasswordPage: React.FC = () => {
                   disabled={isSubmitting}
                   className={`w-full px-4 py-3 bg-slate-50 border ${
                     fieldErrors.newPassword ? 'border-rose-400' : 'border-slate-300'
-                  } rounded-xl text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-all pr-14`}
+                  } rounded-xl text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-[border-color,box-shadow,background-color] duration-200 pr-14`}
                 />
                 <button
                   type="button"
@@ -342,7 +342,7 @@ export const ForgotPasswordPage: React.FC = () => {
                 disabled={isSubmitting}
                 className={`w-full px-4 py-3 bg-slate-50 border ${
                   fieldErrors.confirmPassword ? 'border-rose-400' : 'border-slate-300'
-                } rounded-xl text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-all`}
+                } rounded-xl text-slate-900 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#3B82F6] transition-[border-color,box-shadow,background-color] duration-200`}
               />
               {fieldErrors.confirmPassword && (
                 <p className="text-rose-600 text-xs font-medium mt-1.5">
@@ -354,7 +354,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
+              className="w-full mt-2 py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 scroll-box-lift hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -392,7 +392,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate('/login', { replace: true })}
-              className="w-full py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 scroll-box-lift hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Sign In With New Password</span>
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

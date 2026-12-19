@@ -240,7 +240,7 @@ export const ResultsPage: React.FC = () => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-3 sm:px-4 py-2 text-xs font-extrabold capitalize whitespace-nowrap transition-all border-b-2 -mb-[9px] ${
+              className={`px-3 sm:px-4 py-2 text-xs font-extrabold capitalize whitespace-nowrap scroll-surface-transition border-b-2 -mb-[9px] ${
                 activeTab === tab
                   ? 'border-[#3AB1EC] text-[#0284c7]'
                   : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -257,7 +257,7 @@ export const ResultsPage: React.FC = () => {
             <button
               key={p}
               onClick={() => setPeriod(p)}
-              className={`px-2.5 sm:px-3 py-1 text-xs font-bold rounded-lg capitalize whitespace-nowrap transition-all ${
+              className={`px-2.5 sm:px-3 py-1 text-xs font-bold rounded-lg capitalize whitespace-nowrap scroll-surface-transition ${
                 period === p
                   ? 'bg-white text-slate-900 shadow-sm border border-slate-200'
                   : 'text-slate-600 hover:text-slate-900'
@@ -314,7 +314,7 @@ export const ResultsPage: React.FC = () => {
       </div>
 
       {/* Overview Stat Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 stagger-children">
         <div className="bg-white p-3 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col">
           <span className="text-[10px] font-bold uppercase text-slate-500">Planned</span>
           <span className="text-xl font-black text-slate-900 mt-1">{analysis?.overview.totalPlanned || 0}</span>
@@ -631,8 +631,8 @@ export const ResultsPage: React.FC = () => {
 
       {/* Result Detail Drawer */}
       {selectedOutcome && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex justify-end">
-          <div className="bg-white max-w-md w-full h-full p-6 space-y-5 shadow-2xl overflow-y-auto custom-scrollbar">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex justify-end animate-fade-in">
+          <div className="bg-white max-w-md w-full h-full p-6 space-y-5 shadow-2xl overflow-y-auto custom-scrollbar animate-in slide-in-from-right duration-200">
             <div className="flex items-center justify-between border-b pb-3">
               <div>
                 <span className="text-[10px] font-extrabold uppercase text-slate-400">Result Drawer</span>
@@ -672,8 +672,8 @@ export const ResultsPage: React.FC = () => {
 
       {/* Export Options Modal */}
       {exportModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border animate-in zoom-in-95 duration-200">
             <h3 className="text-base font-black text-slate-900">Export Excel Workbook (.xlsx)</h3>
             <div className="space-y-2 text-xs font-semibold">
               {[

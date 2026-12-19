@@ -113,7 +113,7 @@ export const PerformanceInspectorModal: React.FC<{ isOpen: boolean; onClose: () 
       role="dialog"
       aria-modal="true"
     >
-      <div className="bg-white border border-slate-200 rounded-3xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden text-slate-800">
+      <div className="bg-white border border-slate-200 rounded-3xl shadow-2xl w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-clip text-slate-800 animate-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="p-6 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
           <div className="flex items-center gap-3">

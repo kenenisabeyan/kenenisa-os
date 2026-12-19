@@ -264,7 +264,7 @@ export function LearningPage() {
             <button
               type="button"
               onClick={() => handleSetViewMode('board')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                 viewMode === 'board'
                   ? 'bg-white text-cyan-700 shadow-2xs border border-cyan-200/80 font-black'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -279,7 +279,7 @@ export function LearningPage() {
             <button
               type="button"
               onClick={() => handleSetViewMode('grid')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                 viewMode === 'grid'
                   ? 'bg-white text-cyan-700 shadow-2xs border border-cyan-200/80 font-black'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -298,7 +298,7 @@ export function LearningPage() {
               setCreateInitialStatus('NOT_STARTED');
               setIsCreateOpen(true);
             }}
-            className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs shadow-xs transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs shadow-xs scroll-box-lift flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -310,7 +310,7 @@ export function LearningPage() {
 
       {/* Metrics Banner */}
       {metrics && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 stagger-children">
           <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-3.5 shadow-xs">
             <p className="text-[10px] sm:text-xs font-medium text-slate-500">Learning Items</p>
             <p className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">{metrics.totalItems}</p>
@@ -412,7 +412,7 @@ export function LearningPage() {
               setCreateInitialStatus('NOT_STARTED');
               setIsCreateOpen(true);
             }}
-            className="px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer"
+            className="px-4 py-2 bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs rounded-xl shadow-xs scroll-box-lift cursor-pointer"
           >
             + Create First Item
           </button>
@@ -478,7 +478,7 @@ export function LearningPage() {
                     colItems.map((item) => (
                       <div
                         key={item.id}
-                        className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md hover:border-cyan-300 transition-all space-y-3 group"
+                        className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-cyan-300 scroll-box-lift space-y-3 group"
                       >
                         <div className="flex items-start justify-between gap-1.5">
                           <span className="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase tracking-wider bg-cyan-50 text-cyan-700 border border-cyan-200 truncate">
@@ -502,7 +502,7 @@ export function LearningPage() {
                         {/* Mini progress bar */}
                         <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                           <div
-                            className={`h-full transition-all duration-300 ${
+                            className={`h-full transition-gpu-bar ${
                               item.status === 'COMPLETED' ? 'bg-emerald-500' : 'bg-cyan-500'
                             }`}
                             style={{ width: `${Math.min(100, Math.max(0, item.progressPercent))}%` }}
@@ -602,11 +602,11 @@ export function LearningPage() {
         /* ══════════════════════════════════════════════════════════════════════════
            GRID GALLERY VIEW
            ══════════════════════════════════════════════════════════════════════════ */
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 stagger-children">
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-white border border-slate-200/90 rounded-2xl p-5 space-y-4 hover:border-cyan-200 hover:shadow-md transition-all flex flex-col justify-between shadow-xs"
+              className="bg-white border border-slate-200/90 rounded-2xl p-5 space-y-4 hover:border-cyan-200 hover:shadow-md hover:-translate-y-0.5 scroll-box-lift flex flex-col justify-between shadow-xs conic-beam-ring"
             >
               <div>
                 <div className="flex justify-between items-start gap-2">
@@ -644,7 +644,7 @@ export function LearningPage() {
                   </div>
                   <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className={`h-full transition-all duration-300 ${
+                      className={`h-full transition-gpu-bar ${
                         item.status === 'COMPLETED' ? 'bg-emerald-600' : 'bg-cyan-600'
                       }`}
                       style={{ width: `${Math.min(100, Math.max(0, item.progressPercent))}%` }}
@@ -735,8 +735,8 @@ export function LearningPage() {
 
       {/* Modal: Create Learning Item */}
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto custom-scrollbar space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-lg w-full max-h-[90dvh] overflow-y-auto custom-scrollbar space-y-4 shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h2 className="text-base sm:text-lg font-bold text-slate-900">Add Learning Item</h2>
@@ -860,8 +860,8 @@ export function LearningPage() {
 
       {/* Modal: Record Activity (Log Time) */}
       {activeActivityItem && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl animate-in zoom-in-95 duration-200">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               Log Activity on: <span className="text-cyan-600">{activeActivityItem.title}</span>
             </h2>
@@ -924,8 +924,8 @@ export function LearningPage() {
 
       {/* Modal: Link Skill */}
       {activeSkillLinkItem && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full space-y-4 shadow-2xl animate-in zoom-in-95 duration-200">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
               Attach Skill to: <span className="text-purple-600">{activeSkillLinkItem.title}</span>
             </h2>

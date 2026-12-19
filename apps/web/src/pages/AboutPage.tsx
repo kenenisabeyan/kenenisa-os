@@ -43,7 +43,7 @@ const StatCard: React.FC<{ value: number; suffix: string; label: string; icon: R
   ({ value, suffix, label, icon, color, border, start }) => {
     const count = useCountUp(value, 1600, start);
     return (
-      <div className={`relative bg-white/95 rounded-2xl p-3.5 xs:p-4 sm:p-5 md:p-6 border-2 ${border} shadow-md hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 text-center group overflow-hidden flex flex-col items-center justify-center min-h-[120px] xs:min-h-[135px] sm:min-h-[150px]`}>
+      <div className={`relative bg-white/95 rounded-2xl p-3.5 xs:p-4 sm:p-5 md:p-6 border-2 ${border} shadow-md hover:shadow-2xl hover:-translate-y-1.5 scroll-box-lift conic-beam-ring text-center group overflow-clip flex flex-col items-center justify-center min-h-[120px] xs:min-h-[135px] sm:min-h-[150px]`}>
         <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br ${color} pointer-events-none`} />
         <div className="relative z-10 space-y-1 w-full min-w-0">
           <div className="text-xl sm:text-2xl mb-1 flex items-center justify-center min-h-[28px] sm:min-h-[32px]">{icon}</div>
@@ -180,15 +180,15 @@ export const AboutPage: React.FC = () => {
             {/* Left Column: High-Impact Typography & Narrative */}
             <div className="lg:col-span-7 space-y-3 sm:space-y-4 scroll-reveal">
               <h1 className="font-black tracking-tight flex flex-col">
-                <span className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl text-slate-900 tracking-tight leading-[1.05] break-words">
+                <span className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl text-slate-900 tracking-tight leading-[1.05] break-words text-enter-fade">
                   Kenenisa Beyan.
                 </span>
-                <span className="text-xl xs:text-2xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] bg-clip-text text-transparent tracking-tight leading-[1.1] mt-1 sm:mt-1.5 break-words">
+                <span className="text-xl xs:text-2xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] bg-clip-text text-transparent tracking-tight leading-[1.1] mt-1 sm:mt-1.5 break-words text-enter-fade">
                   Engineering OS &amp; Visual Architecture
                 </span>
               </h1>
 
-              <p className="text-xs xs:text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl font-medium leading-relaxed">
+              <p className="text-xs xs:text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl font-medium leading-relaxed text-enter-fade">
                 Engineering Architect &amp; Software Systems Lead designing deterministic operating platforms, evidence-backed proof vaults, and ground-truth AI reasoning architectures at Adama Science and Technology University (ASTU).
               </p>
 
@@ -196,14 +196,14 @@ export const AboutPage: React.FC = () => {
               <div className="flex flex-nowrap items-center gap-1 xs:gap-1.5 sm:gap-4 pt-1 max-w-[calc(100%-2rem)] sm:max-w-full w-fit">
                 <a
                   href="#principles"
-                  className="shrink-0 px-1.5 xs:px-2.5 sm:px-6 md:px-7 py-1.5 xs:py-2 sm:py-3.5 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-lg shadow-orange-500/20 hover:shadow-orange-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
+                  className="shrink-0 px-1.5 xs:px-2.5 sm:px-6 md:px-7 py-1.5 xs:py-2 sm:py-3.5 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-lg shadow-orange-500/20 hover:shadow-orange-500/35 hover:-translate-y-0.5 active:translate-y-0 scroll-box-lift flex items-center justify-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
                 >
                   <span>EXPLORE WORK</span>
                   <span>▾</span>
                 </a>
                 <a
                   href="#roadmap"
-                  className="shrink-0 px-1.5 xs:px-2.5 sm:px-6 md:px-7 py-1.5 xs:py-2 sm:py-3.5 border-2 border-[#20B5D6] hover:bg-[#20B5D6]/10 text-[#20B5D6] bg-white/90 font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center justify-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
+                  className="shrink-0 px-1.5 xs:px-2.5 sm:px-6 md:px-7 py-1.5 xs:py-2 sm:py-3.5 border-2 border-[#20B5D6] hover:bg-[#20B5D6]/10 text-[#20B5D6] bg-white/90 font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-xs hover:-translate-y-0.5 active:translate-y-0 scroll-box-lift flex items-center justify-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
                 >
                   <span>SYSTEM ROADMAP</span>
                   <span>▸</span>
@@ -292,8 +292,8 @@ export const AboutPage: React.FC = () => {
         <div className="absolute -top-16 -left-16 w-64 h-64 bg-indigo-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 relative z-10">
-          <div className="text-center space-y-3 max-w-3xl mx-auto scroll-reveal">
-            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">The Fragmentation Problem</h2>
+          <div className="text-center space-y-3 max-w-3xl mx-auto scroll-reveal-blur scroll-view-depth">
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight transition-gpu-text">The Fragmentation Problem</h2>
             <p className="text-lg text-slate-600 font-semibold max-w-3xl mx-auto">
               Modern practitioners operate across too many disconnected tools. This creates three compounding failures:
             </p>
@@ -325,7 +325,7 @@ export const AboutPage: React.FC = () => {
                 className={`relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b ${card.gradient} shadow-lg hover:shadow-2xl hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-${(i + 1) * 150}`}
               >
                 {/* Top Volumetric Glow Orb */}
-                <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-gradient-to-r ${card.gradient} opacity-25 blur-xl pointer-events-none group-hover:opacity-45 transition-all duration-500`} />
+                <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-gradient-to-r ${card.gradient} opacity-25 blur-xl pointer-events-none group-hover:opacity-45 transition-opacity duration-500`} />
                 {/* Top Luminous Laser Beam */}
                 <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
@@ -350,8 +350,8 @@ export const AboutPage: React.FC = () => {
       ══════════════════════════════════════════════════════════════════════ */}
       <section className="w-full py-16 sm:py-24 bg-white" id="principles">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10">
-          <div className="text-center space-y-3 scroll-reveal">
-            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">Product Philosophy 💎</h2>
+          <div className="text-center space-y-3 scroll-reveal-blur scroll-view-depth">
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight transition-gpu-text">Product Philosophy 💎</h2>
             <p className="text-slate-600 font-semibold text-base sm:text-lg">Click any principle to expand its engineering rationale.</p>
           </div>
 
@@ -362,20 +362,20 @@ export const AboutPage: React.FC = () => {
                 <div key={i} className={`scroll-reveal delay-${(i + 1) * 100} self-start w-full`}>
                   <div
                     onClick={() => setActivePrinciple(isActive ? null : i)}
-                    className={`relative group p-[2px] rounded-2xl sm:rounded-3xl cursor-pointer transition-all duration-300 overflow-hidden w-full ${
+                    className={`relative group p-[2px] rounded-2xl sm:rounded-3xl cursor-pointer scroll-box-lift conic-beam-ring overflow-clip w-full ${
                       isActive
                         ? 'bg-gradient-to-b from-[#20B5D6] via-cyan-400/50 to-slate-200/60 shadow-2xl shadow-cyan-500/25 scale-[1.01] sm:scale-[1.02]'
                         : 'bg-gradient-to-b from-slate-300/80 via-slate-200/50 to-slate-200/30 hover:from-[#20B5D6] hover:via-cyan-400/40 hover:to-slate-200/60 hover:shadow-xl hover:-translate-y-1.5'
                     }`}
                   >
                     {/* Top Volumetric Glow Orb */}
-                    <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-gradient-to-r ${p.color} opacity-20 blur-xl pointer-events-none group-hover:opacity-40 transition-all duration-500`} />
+                    <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-gradient-to-r ${p.color} opacity-20 blur-xl pointer-events-none group-hover:opacity-40 transition-opacity duration-500`} />
                     {/* Top Luminous Laser Beam */}
                     <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
                     <div className="relative w-full bg-gradient-to-b from-white via-white to-slate-50/50 rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                       {/* Centered Squircle Icon Box: Adaptive sizing */}
-                      <div className={`w-14 h-14 sm:w-20 sm:h-20 rounded-2xl sm:rounded-[1.75rem] bg-gradient-to-br ${p.color} text-white flex items-center justify-center text-2xl sm:text-4xl shadow-xl shadow-cyan-500/20 group-hover:scale-110 group-hover:rotate-2 transition-all duration-300 mx-auto mb-3 shrink-0`}>
+                      <div className={`w-14 h-14 sm:w-20 sm:h-20 rounded-2xl sm:rounded-[1.75rem] bg-gradient-to-br ${p.color} text-white flex items-center justify-center text-2xl sm:text-4xl shadow-xl shadow-cyan-500/20 group-hover:scale-110 group-hover:rotate-2 transition-transform duration-300 mx-auto mb-3 shrink-0`}>
                         {p.icon}
                       </div>
 
@@ -390,11 +390,13 @@ export const AboutPage: React.FC = () => {
                       {/* Centered Body */}
                       <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm text-center max-w-sm mb-3 sm:mb-4 break-words">{p.body}</p>
 
-                      {/* Expanded detail: Responsive max-height */}
-                      <div className={`w-full overflow-hidden transition-all duration-500 ${isActive ? 'max-h-96 opacity-100 mb-3 sm:mb-4' : 'max-h-0 opacity-0'}`}>
-                        <div className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 ${p.detailBg} space-y-1.5 text-center`}>
-                          <div className="text-[10px] font-black uppercase tracking-widest text-slate-500 text-center">Engineering Rationale</div>
-                          <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed text-center">{p.detail}</p>
+                      {/* Smooth CSS Grid accordion expansion */}
+                      <div className={`w-full grid transition-[grid-template-rows,opacity,margin-bottom] duration-300 ease-out ${isActive ? 'grid-rows-[1fr] opacity-100 mb-3 sm:mb-4' : 'grid-rows-[0fr] opacity-0'}`}>
+                        <div className="overflow-hidden">
+                          <div className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 ${p.detailBg} space-y-1.5 text-center`}>
+                            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500 text-center">Engineering Rationale</div>
+                            <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed text-center">{p.detail}</p>
+                          </div>
                         </div>
                       </div>
 
@@ -433,8 +435,8 @@ export const AboutPage: React.FC = () => {
       ══════════════════════════════════════════════════════════════════════ */}
       <section className="w-full relative bg-gradient-to-br from-slate-50/80 via-cyan-50/30 to-slate-50/80 py-16 sm:py-24 overflow-x-clip" id="stack">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 relative z-10">
-          <div className="text-center space-y-3 scroll-reveal">
-            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">Engineering Stack 🔧</h2>
+          <div className="text-center space-y-3 scroll-reveal-blur scroll-view-depth">
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight transition-gpu-text">Engineering Stack 🔧</h2>
             <p className="text-slate-600 font-semibold text-lg max-w-2xl mx-auto">
               Production-grade technologies chosen for reliability, type-safety, and real engineering precision.
             </p>
@@ -442,7 +444,7 @@ export const AboutPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 xs:gap-2.5 sm:gap-3">
             {techStack.map((tech, i) => (
-              <div key={i} className={`relative border-2 ${tech.color} rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center space-y-1.5 sm:space-y-2.5 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-default overflow-hidden flex flex-col items-center justify-between min-h-[110px] xs:min-h-[120px] sm:min-h-[135px] scroll-reveal delay-${Math.min((i + 1) * 75, 450)}`}>
+              <div key={i} className={`relative border-2 ${tech.color} rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center space-y-1.5 sm:space-y-2.5 hover:shadow-lg hover:-translate-y-1 scroll-box-lift conic-beam-ring group cursor-default overflow-clip flex flex-col items-center justify-between min-h-[110px] xs:min-h-[120px] sm:min-h-[135px] scroll-reveal delay-${Math.min((i + 1) * 75, 450)}`}>
                 <div className="w-full min-w-0 space-y-1">
                   <div className={`w-2 h-2 rounded-full ${tech.dot} mx-auto animate-pulse`} />
                   <div className="text-[8px] xs:text-[9px] font-black uppercase tracking-widest opacity-60 truncate">{tech.badge}</div>
@@ -505,7 +507,7 @@ export const AboutPage: React.FC = () => {
                 <React.Fragment key={i}>
                   <div className="flex flex-col items-center gap-3 flex-1 min-w-0">
                     {/* Step card */}
-                    <div className={`relative w-full border-2 ${step.color} rounded-2xl p-4 text-center space-y-2 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group cursor-default`}>
+                    <div className={`relative w-full border-2 ${step.color} rounded-2xl p-4 text-center space-y-2 hover:shadow-xl hover:-translate-y-1 scroll-box-lift conic-beam-ring group cursor-default`}>
                       <div className="text-2xl">{step.icon}</div>
                       <div className="text-[9px] font-black uppercase tracking-widest opacity-60">STEP {step.step}</div>
                       <div className="font-black text-sm leading-tight text-slate-900">{step.label}</div>
@@ -560,7 +562,7 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {/* Public Experience */}
             <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal-left delay-100">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-all duration-500" />
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
               <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-6 sm:p-8 space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -583,7 +585,7 @@ export const AboutPage: React.FC = () => {
 
             {/* Private Operating System */}
             <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal-right delay-200">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:bg-[#FE721D]/40 transition-all duration-500" />
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
               <div className="relative h-full w-full bg-gradient-to-b from-orange-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-6 sm:p-8 space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -627,12 +629,12 @@ export const AboutPage: React.FC = () => {
           <div className="flex flex-nowrap items-center justify-center gap-1 xs:gap-2 sm:gap-5 max-w-[calc(100%-0.75rem)] sm:max-w-full w-fit mx-auto">
             <Link
               to="/login"
-              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] shadow-lg sm:shadow-2xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105 active:scale-95 transition-all duration-300 shrink-0"
+              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] shadow-lg sm:shadow-2xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105 active:scale-95 scroll-box-lift shrink-0"
             >
               <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] text-white font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 overflow-hidden whitespace-nowrap">
                 <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/35 to-transparent pointer-events-none" />
                 <span>Get Started Free</span>
-                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-[#FE721D] group-hover/btn:translate-x-1 transition-all duration-300 shadow-sm shrink-0 font-bold text-[9px] xs:text-xs sm:text-sm">
+                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-[#FE721D] group-hover/btn:translate-x-1 scroll-box-lift shadow-sm shrink-0 font-bold text-[9px] xs:text-xs sm:text-sm">
                   →
                 </span>
               </span>
@@ -640,12 +642,12 @@ export const AboutPage: React.FC = () => {
 
             <Link
               to="/login"
-              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] to-[#FE721D] shadow-md sm:shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 transition-all duration-300 shrink-0"
+              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] to-[#FE721D] shadow-md sm:shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 scroll-box-lift shrink-0"
             >
               <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-white text-slate-900 group-hover/btn:text-[#20B5D6] font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 transition-colors overflow-clip whitespace-nowrap border border-slate-200">
                 <span className="absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-[#20B5D6]/20 to-transparent pointer-events-none" />
                 <span>Sign In</span>
-                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-cyan-50 text-[#20B5D6] flex items-center justify-center group-hover/btn:bg-[#FE721D] group-hover/btn:text-white transition-all duration-300 shadow-sm shrink-0">
+                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-cyan-50 text-[#20B5D6] flex items-center justify-center group-hover/btn:bg-[#FE721D] group-hover/btn:text-white scroll-box-lift shadow-sm shrink-0">
                   <svg className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                   </svg>

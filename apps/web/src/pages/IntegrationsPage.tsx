@@ -270,7 +270,7 @@ export const IntegrationsPage: React.FC = () => {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 stagger-children">
         <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
           <div className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Active Feeds</div>
           <div className="mt-2 flex items-baseline gap-2">
@@ -322,7 +322,7 @@ export const IntegrationsPage: React.FC = () => {
       )}
 
       {/* Provider Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 stagger-children">
         {(Object.keys(PROVIDER_METADATA) as IntegrationProvider[]).map((providerKey) => {
           const meta = PROVIDER_METADATA[providerKey];
           const summary = providers.find((p) => p.provider === providerKey);
@@ -333,7 +333,7 @@ export const IntegrationsPage: React.FC = () => {
           return (
             <div
               key={providerKey}
-              className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs hover:border-slate-300 transition-all"
+              className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs hover:border-slate-300 hover:-translate-y-0.5 scroll-box-lift conic-beam-ring"
             >
               <div>
                 <div className="flex items-start justify-between gap-4">
@@ -479,8 +479,8 @@ export const IntegrationsPage: React.FC = () => {
 
       {/* Connect Modal */}
       {selectedProviderForConnect && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-xl max-w-md w-full p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-xl max-w-md w-full p-6 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-lg font-bold text-slate-900">
                 Connect {PROVIDER_METADATA[selectedProviderForConnect]?.name}
@@ -551,8 +551,8 @@ export const IntegrationsPage: React.FC = () => {
 
       {/* Audit Logs Modal */}
       {showLogsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-xl max-w-3xl w-full p-6 max-h-[85vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 animate-fade-in">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-xl max-w-3xl w-full p-6 max-h-[85dvh] flex flex-col animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div>
                 <h3 className="text-lg font-bold text-slate-900">Integration Audit & Sync Logs</h3>

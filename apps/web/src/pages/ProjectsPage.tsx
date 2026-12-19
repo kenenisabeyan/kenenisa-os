@@ -286,7 +286,7 @@ export const ProjectsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleSetViewMode('grid')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                   viewMode === 'grid'
                     ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -301,7 +301,7 @@ export const ProjectsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleSetViewMode('board')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                   viewMode === 'board'
                     ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'
@@ -321,7 +321,7 @@ export const ProjectsPage: React.FC = () => {
                 setCreateInitialStatus('PLANNED');
                 setIsCreateOpen(true);
               }}
-              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs scroll-box-lift flex items-center justify-center gap-2 cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -480,7 +480,7 @@ export const ProjectsPage: React.FC = () => {
                     colProjects.map((p) => (
                       <div
                         key={p.id}
-                        className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all space-y-3 group"
+                        className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-300 scroll-box-lift space-y-3 group"
                       >
                         <div className="flex items-start justify-between gap-1.5">
                           <div className="flex items-center gap-1.5 flex-wrap">
@@ -590,11 +590,11 @@ export const ProjectsPage: React.FC = () => {
         /* ══════════════════════════════════════════════════════════════════════════
            GRID GALLERY VIEW
            ══════════════════════════════════════════════════════════════════════════ */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 stagger-children">
           {projects.map((p) => (
             <div
               key={p.id}
-              className="bg-white border border-slate-200/90 rounded-2xl p-5 hover:border-blue-200 hover:shadow-md transition-all duration-150 flex flex-col justify-between space-y-4 shadow-xs"
+              className="bg-white border border-slate-200/90 rounded-2xl p-5 hover:border-blue-200 hover:shadow-md hover:-translate-y-0.5 scroll-box-lift flex flex-col justify-between space-y-4 shadow-xs conic-beam-ring"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">
@@ -659,8 +659,8 @@ export const ProjectsPage: React.FC = () => {
 
       {/* Create Modal */}
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900">Create Project</h3>
@@ -780,8 +780,8 @@ export const ProjectsPage: React.FC = () => {
 
       {/* Edit Project Modal */}
       {editingProject && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-5 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-base font-bold text-slate-900">Edit Project</h3>
               <button

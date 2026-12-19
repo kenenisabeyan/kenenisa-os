@@ -220,18 +220,18 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
 
       <div className="max-w-[1720px] mx-auto relative z-10">
         {/* ── SECTION TOP HEADER ─────────────────────────────────────────────────── */}
-        <div className="mb-10">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-slate-900 tracking-tight">
+        <div className="mb-10 scroll-reveal">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-slate-900 tracking-tight transition-gpu-text">
             {title}
           </h2>
-          <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-slate-500 font-medium mt-3 max-w-5xl">
+          <p className="text-sm sm:text-base lg:text-lg xl:text-xl text-slate-500 font-medium mt-3 max-w-5xl transition-gpu-text">
             {subtitle}
           </p>
         </div>
 
         {/* ── SUMMARY CARD (PLACED DIRECTLY BELOW HEADER WITH MARGIN) ─────────────── */}
-        <div className="mb-16 md:mb-20 max-w-2xl">
-          <div className="relative rounded-2xl bg-white p-7 sm:p-9 border border-cyan-100/90 shadow-xl shadow-cyan-900/5 overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-cyan-200 group/summary">
+        <div className="mb-16 md:mb-20 max-w-2xl scroll-reveal-scale">
+          <div className="relative rounded-2xl bg-white p-7 sm:p-9 border border-cyan-100/90 shadow-xl shadow-cyan-900/5 overflow-clip conic-beam-ring scroll-box-lift hover:shadow-2xl hover:border-cyan-200 group/summary">
             {/* Left Vertical Accent Bar */}
             <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#20B5D6] rounded-l-2xl" />
 
@@ -338,7 +338,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
 
             <button
               onClick={() => setAutoTourActive((v) => !v)}
-              className={`ml-2 px-3 py-1.5 rounded-sm text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 border cursor-pointer ${
+              className={`ml-2 px-3 py-1.5 rounded-sm text-xs font-bold scroll-surface-transition shrink-0 flex items-center gap-1.5 border cursor-pointer ${
                 autoTourActive
                   ? 'bg-[#FE721D] text-white border-[#e56315] shadow-md shadow-orange-500/25 animate-pulse'
                   : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
@@ -648,7 +648,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
                   <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center justify-center z-20">
                     <div className="relative flex items-center justify-center">
                       <div
-                        className="absolute inset-0 rounded-full blur-3xl opacity-70 transition-all duration-300 group-hover:opacity-100 scale-140 pointer-events-none transform-gpu animate-water-pulse"
+                        className="absolute inset-0 rounded-full blur-3xl opacity-70 transition-opacity duration-300 group-hover:opacity-100 scale-140 pointer-events-none transform-gpu animate-water-pulse"
                         style={{ backgroundColor: step.themeColor }}
                       />
 

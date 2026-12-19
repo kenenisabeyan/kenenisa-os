@@ -236,7 +236,7 @@ export const OpportunityDetailPage: React.FC = () => {
         </button>
         <button
           onClick={handleExportBriefing}
-          className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95"
+          className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl border border-slate-300 scroll-box-lift flex items-center gap-1.5 shadow-xs cursor-pointer active:scale-95"
           title="Copy full opportunity briefing to clipboard as Markdown"
         >
           📋 Copy Briefing
@@ -542,8 +542,8 @@ export const OpportunityDetailPage: React.FC = () => {
 
       {/* Linker Modal */}
       {activeLinkType && (
-        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50">
-          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-lg">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-lg animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="text-sm font-bold text-slate-900 capitalize">Link {activeLinkType}</h3>
               <button onClick={() => setActiveLinkType(null)} className="text-slate-400 hover:text-slate-600 font-bold">

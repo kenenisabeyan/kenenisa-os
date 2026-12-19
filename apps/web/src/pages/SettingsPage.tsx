@@ -498,7 +498,7 @@ export const SettingsPage: React.FC = () => {
             <button
               type="submit"
               disabled={isSavingProfile}
-              className="w-full mt-2 px-3 py-2 text-xs font-bold text-white bg-[#20B5D6] hover:bg-[#1aa3c2] active:scale-95 rounded-xl shadow-md shadow-cyan-500/20 transition-all disabled:opacity-50 cursor-pointer"
+              className="w-full mt-2 px-3 py-2 text-xs font-bold text-white bg-[#20B5D6] hover:bg-[#1aa3c2] active:scale-95 rounded-xl shadow-md shadow-cyan-500/20 scroll-box-lift disabled:opacity-50 cursor-pointer"
             >
               {isSavingProfile ? 'Saving Profile...' : 'Save Profile Details'}
             </button>
@@ -574,7 +574,7 @@ export const SettingsPage: React.FC = () => {
                   disabled={isSubmittingPassword}
                   className={`w-full px-4 py-2.5 bg-slate-50 border ${
                     passwordFieldErrors.currentPassword ? 'border-rose-400' : 'border-slate-300'
-                  } rounded-xl text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 pr-14 transition-all`}
+                  } rounded-xl text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 pr-14 transition-[border-color,box-shadow,background-color] duration-150`}
                 />
                 <button
                   type="button"
@@ -604,7 +604,7 @@ export const SettingsPage: React.FC = () => {
                   disabled={isSubmittingPassword}
                   className={`w-full px-4 py-2.5 bg-slate-50 border ${
                     passwordFieldErrors.newPassword ? 'border-rose-400' : 'border-slate-300'
-                  } rounded-xl text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 pr-14 transition-all`}
+                  } rounded-xl text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 pr-14 transition-[border-color,box-shadow,background-color] duration-150`}
                 />
                 <button
                   type="button"
@@ -633,7 +633,7 @@ export const SettingsPage: React.FC = () => {
                 disabled={isSubmittingPassword}
                 className={`w-full px-4 py-2.5 bg-slate-50 border ${
                   passwordFieldErrors.confirmPassword ? 'border-rose-400' : 'border-slate-300'
-                } rounded-xl text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all`}
+                } rounded-xl text-slate-900 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500 transition-[border-color,box-shadow,background-color] duration-150`}
               />
               {passwordFieldErrors.confirmPassword && (
                 <p className="text-rose-600 text-xs font-medium mt-1">{passwordFieldErrors.confirmPassword}</p>
@@ -644,7 +644,7 @@ export const SettingsPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmittingPassword}
-                className="py-2.5 px-6 bg-[#20B5D6] hover:bg-[#1aa3c2] text-white font-bold rounded-xl text-xs shadow-md shadow-cyan-500/20 transition-all disabled:opacity-50 flex items-center gap-2"
+                className="py-2.5 px-6 bg-[#20B5D6] hover:bg-[#1aa3c2] text-white font-bold rounded-xl text-xs shadow-md shadow-cyan-500/20 scroll-box-lift disabled:opacity-50 flex items-center gap-2"
               >
                 {isSubmittingPassword ? (
                   <>
@@ -799,7 +799,7 @@ export const SettingsPage: React.FC = () => {
             <button
               type="submit"
               disabled={isSavingSettings}
-              className="px-5 py-2.5 rounded-xl bg-[#20B5D6] hover:bg-[#1aa3c2] active:scale-95 text-white font-bold text-xs shadow-md shadow-cyan-500/20 transition-all disabled:opacity-50 cursor-pointer"
+              className="px-5 py-2.5 rounded-xl bg-[#20B5D6] hover:bg-[#1aa3c2] active:scale-95 text-white font-bold text-xs shadow-md shadow-cyan-500/20 scroll-box-lift disabled:opacity-50 cursor-pointer"
             >
               {isSavingSettings ? 'Saving Preferences...' : 'Save Operating Preferences'}
             </button>
@@ -982,7 +982,7 @@ export const SettingsPage: React.FC = () => {
             </div>
             <button
               onClick={() => setIsCreateModalOpen(true)}
-              className="py-2.5 px-4 bg-[#FE721D] hover:bg-[#e56315] text-white font-bold rounded-xl text-xs shadow-md shadow-orange-500/20 transition-all flex items-center justify-center gap-2 shrink-0 cursor-pointer"
+              className="py-2.5 px-4 bg-[#FE721D] hover:bg-[#e56315] text-white font-bold rounded-xl text-xs shadow-md shadow-orange-500/20 scroll-box-lift flex items-center justify-center gap-2 shrink-0 cursor-pointer"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -1136,8 +1136,8 @@ export const SettingsPage: React.FC = () => {
 
       {/* Provision New User Modal */}
       {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-md shadow-2xl relative">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-md shadow-2xl relative animate-in zoom-in-95 duration-200">
             <div className="flex justify-between items-center pb-4 border-b border-slate-100 mb-5">
               <div>
                 <h3 className="text-base font-bold text-slate-900">Provision New User Account</h3>
@@ -1258,7 +1258,7 @@ export const SettingsPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isCreatingUser}
-                  className="py-2 px-5 bg-[#FE721D] hover:bg-[#e56315] text-white font-bold rounded-xl text-xs shadow-md shadow-orange-500/20 transition-all flex items-center gap-2"
+                  className="py-2 px-5 bg-[#FE721D] hover:bg-[#e56315] text-white font-bold rounded-xl text-xs shadow-md shadow-orange-500/20 scroll-box-lift flex items-center gap-2"
                 >
                   {isCreatingUser ? (
                     <>
@@ -1278,7 +1278,7 @@ export const SettingsPage: React.FC = () => {
       {/* Edit User Modal */}
       {editingUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl p-6 text-slate-900">
+          <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl p-6 text-slate-900 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
@@ -1375,7 +1375,7 @@ export const SettingsPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isUpdatingUser}
-                  className="py-2 px-5 bg-[#20B5D6] hover:bg-[#1aa3c2] text-white font-bold rounded-xl text-xs shadow-md shadow-cyan-500/20 transition-all flex items-center gap-2"
+                  className="py-2 px-5 bg-[#20B5D6] hover:bg-[#1aa3c2] text-white font-bold rounded-xl text-xs shadow-md shadow-cyan-500/20 scroll-box-lift flex items-center gap-2"
                 >
                   {isUpdatingUser ? (
                     <>

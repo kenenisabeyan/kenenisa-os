@@ -129,7 +129,7 @@ export const GraduationPage: React.FC = () => {
   } = overview!;
 
   return (
-    <div className="space-y-6 sm:space-y-8 animate-fadeIn w-full">
+    <div className="space-y-6 sm:space-y-8 route-content-enter w-full">
       {/* SECTION A: TOP HEADER & OVERVIEW */}
       <div className="bg-white border border-slate-200/90 rounded-2xl p-6 lg:p-8 shadow-xs">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-slate-100">
@@ -176,7 +176,7 @@ export const GraduationPage: React.FC = () => {
         <PageAiCopilot pageType="graduation" />
 
         {/* Academic Profile Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 pt-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 pt-6 stagger-children">
           <div className="p-3.5 bg-slate-50/70 border border-slate-100 rounded-xl">
             <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">University</div>
             <div className="text-sm font-semibold text-slate-800 line-clamp-1" title={university}>{university}</div>
@@ -259,9 +259,9 @@ export const GraduationPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 stagger-children">
           {/* 1. Academic Requirements */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-blue-300 hover:shadow-xs transition-all">
+          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-blue-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -281,7 +281,7 @@ export const GraduationPage: React.FC = () => {
               </div>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2.5">
                 <div
-                  className="bg-blue-600 h-full rounded-full transition-all duration-500"
+                  className="bg-blue-600 h-full rounded-full transition-gpu-bar"
                   style={{ width: `${progressBreakdown.academicRequirements.percent}%` }}
                 />
               </div>
@@ -297,7 +297,7 @@ export const GraduationPage: React.FC = () => {
           </div>
 
           {/* 2. Individual Project */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-indigo-300 hover:shadow-xs transition-all">
+          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-indigo-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -317,7 +317,7 @@ export const GraduationPage: React.FC = () => {
               </div>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2.5">
                 <div
-                  className="bg-indigo-600 h-full rounded-full transition-all duration-500"
+                  className="bg-indigo-600 h-full rounded-full transition-gpu-bar"
                   style={{ width: `${progressBreakdown.individualProject.percent}%` }}
                 />
               </div>
@@ -333,7 +333,7 @@ export const GraduationPage: React.FC = () => {
           </div>
 
           {/* 3. Group Project */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-purple-300 hover:shadow-xs transition-all">
+          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-purple-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -353,7 +353,7 @@ export const GraduationPage: React.FC = () => {
               </div>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2.5">
                 <div
-                  className="bg-purple-600 h-full rounded-full transition-all duration-500"
+                  className="bg-purple-600 h-full rounded-full transition-gpu-bar"
                   style={{ width: `${progressBreakdown.groupProject.percent}%` }}
                 />
               </div>
@@ -369,7 +369,7 @@ export const GraduationPage: React.FC = () => {
           </div>
 
           {/* 4. Final Documentation */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-emerald-300 hover:shadow-xs transition-all">
+          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-emerald-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -389,7 +389,7 @@ export const GraduationPage: React.FC = () => {
               </div>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2.5">
                 <div
-                  className="bg-emerald-600 h-full rounded-full transition-all duration-500"
+                  className="bg-emerald-600 h-full rounded-full transition-gpu-bar"
                   style={{ width: `${progressBreakdown.finalDocumentation.percent}%` }}
                 />
               </div>
@@ -405,7 +405,7 @@ export const GraduationPage: React.FC = () => {
           </div>
 
           {/* 5. Defense Preparation */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-amber-300 hover:shadow-xs transition-all">
+          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-amber-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -425,7 +425,7 @@ export const GraduationPage: React.FC = () => {
               </div>
               <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden mb-2.5">
                 <div
-                  className="bg-amber-600 h-full rounded-full transition-all duration-500"
+                  className="bg-amber-600 h-full rounded-full transition-gpu-bar"
                   style={{ width: `${progressBreakdown.defensePreparation.percent}%` }}
                 />
               </div>
@@ -697,7 +697,7 @@ export const GraduationPage: React.FC = () => {
                   </div>
                   <div className="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
                     <div
-                      className="bg-blue-600 h-full rounded-full transition-all duration-500"
+                      className="bg-blue-600 h-full rounded-full transition-gpu-bar"
                       style={{ width: `${project.progressPercent}%` }}
                     />
                   </div>

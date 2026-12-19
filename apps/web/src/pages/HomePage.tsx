@@ -132,15 +132,15 @@ export const HomePage: React.FC = () => {
           {/* Headline with balanced typographic hierarchy & brand gradient shimmer */}
           <div className="space-y-2 sm:space-y-3 max-w-5xl mx-auto scroll-reveal">
             <h1 className="font-black tracking-tight flex flex-col items-center justify-center">
-              <span className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl text-slate-900 tracking-tight leading-[1.05] whitespace-nowrap">
+              <span className="text-3xl xs:text-4xl sm:text-6xl lg:text-7xl text-slate-900 tracking-tight leading-[1.05] whitespace-nowrap text-enter-fade">
                 Kenenisa Beyan.
               </span>
-              <span className="text-xl xs:text-2xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] bg-clip-text text-transparent tracking-tight leading-[1.1] mt-1 sm:mt-1.5">
+              <span className="text-xl xs:text-2xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] bg-clip-text text-transparent tracking-tight leading-[1.1] mt-1 sm:mt-1.5 text-enter-fade">
                 Engineering OS &amp; Visual Architecture
               </span>
             </h1>
 
-            <p className="text-xs xs:text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto font-medium leading-relaxed pt-1">
+            <p className="text-xs xs:text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto font-medium leading-relaxed pt-1 text-enter-fade">
               A unified operating platform connecting strategic direction, daily capacity budgeting, verified evidence, and ground-truth AI reasoning into one cohesive discipline.
             </p>
           </div>
@@ -149,7 +149,7 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-nowrap items-center justify-center gap-1 xs:gap-1.5 sm:gap-4 pt-1 scroll-reveal delay-100 max-w-[calc(100%-1.5rem)] sm:max-w-full mx-auto w-fit">
             <a
               href="#workstreams"
-              className="shrink-0 px-1.5 xs:px-2 sm:px-8 py-1.5 xs:py-2 sm:py-3.5 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
+              className="shrink-0 px-1.5 xs:px-2 sm:px-8 py-1.5 xs:py-2 sm:py-3.5 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 active:translate-y-0 scroll-box-lift flex items-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
             >
               <span>EXPLORE WORK</span>
               <span>▾</span>
@@ -157,7 +157,7 @@ export const HomePage: React.FC = () => {
 
             <Link
               to="/how-it-works"
-              className="shrink-0 px-1.5 xs:px-2 sm:px-8 py-1.5 xs:py-2 sm:py-3.5 border-2 border-[#20B5D6] hover:bg-[#20B5D6]/10 text-[#20B5D6] bg-white/90 font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
+              className="shrink-0 px-1.5 xs:px-2 sm:px-8 py-1.5 xs:py-2 sm:py-3.5 border-2 border-[#20B5D6] hover:bg-[#20B5D6]/10 text-[#20B5D6] bg-white/90 font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-xs hover:-translate-y-0.5 active:translate-y-0 scroll-box-lift flex items-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
             >
               <span>SYSTEM TOUR</span>
               <span>▸</span>
@@ -165,7 +165,7 @@ export const HomePage: React.FC = () => {
 
             <Link
               to="/login"
-              className="shrink-0 px-1.5 xs:px-2 sm:px-8 py-1.5 xs:py-2 sm:py-3.5 bg-gradient-to-r from-[#20B5D6] to-[#FE721D] hover:from-[#1aa3c2] hover:to-[#e56315] text-white font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 flex items-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
+              className="shrink-0 px-1.5 xs:px-2 sm:px-8 py-1.5 xs:py-2 sm:py-3.5 bg-gradient-to-r from-[#20B5D6] to-[#FE721D] hover:from-[#1aa3c2] hover:to-[#e56315] text-white font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:-translate-y-0.5 active:translate-y-0 scroll-box-lift flex items-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
             >
               <span>LAUNCH OS</span>
               <span>→</span>
@@ -175,8 +175,8 @@ export const HomePage: React.FC = () => {
           {/* 3 Metric Cards with Cybernetic Gradient Perimeter: always in one row */}
           <div id="metrics" className="grid grid-cols-3 gap-2 xs:gap-3.5 sm:gap-6 max-w-4xl mx-auto pt-4">
             {/* Metric 1 */}
-            <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 transition-all duration-300 overflow-clip scroll-reveal-left delay-150">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover:bg-[#20B5D6]/35 transition-all duration-500" />
+            <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal-left delay-150">
+              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-6 sm:inset-x-8 h-[2.5px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-10 pointer-events-none" />
 
               <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/30 via-white to-white rounded-[10px] sm:rounded-[14px] p-2.5 xs:p-4 sm:p-7 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -188,8 +188,8 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Metric 2 */}
-            <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-md shadow-orange-500/10 hover:shadow-xl hover:shadow-orange-500/25 hover:-translate-y-1 transition-all duration-300 overflow-clip scroll-reveal delay-225">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#FE721D]/20 blur-lg pointer-events-none group-hover:bg-[#FE721D]/35 transition-all duration-500" />
+            <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-md shadow-orange-500/10 hover:shadow-xl hover:shadow-orange-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal delay-225">
+              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#FE721D]/20 blur-lg pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-6 sm:inset-x-8 h-[2.5px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-10 pointer-events-none" />
 
               <div className="relative h-full w-full bg-gradient-to-b from-orange-50/30 via-white to-white rounded-[10px] sm:rounded-[14px] p-2.5 xs:p-4 sm:p-7 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -201,8 +201,8 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Metric 3 */}
-            <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-teal-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 transition-all duration-300 overflow-clip scroll-reveal-right delay-300">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover:bg-[#20B5D6]/35 transition-all duration-500" />
+            <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-teal-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal-right delay-300">
+              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-6 sm:inset-x-8 h-[2.5px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-10 pointer-events-none" />
 
               <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/30 via-white to-white rounded-[10px] sm:rounded-[14px] p-2.5 xs:p-4 sm:p-7 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -223,10 +223,10 @@ export const HomePage: React.FC = () => {
                 to="/app/workstreams"
                 className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-75"
               >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:bg-[#20B5D6]/30 transition-all duration-300" />
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 transition-all duration-300">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 scroll-box-lift">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#20B5D6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                     </svg>
@@ -247,10 +247,10 @@ export const HomePage: React.FC = () => {
                 to="/app/goals"
                 className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-150"
               >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:bg-[#FE721D]/30 transition-all duration-300" />
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#FE721D] group-hover/step:shadow-orange-500/20 transition-all duration-300">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#FE721D] group-hover/step:shadow-orange-500/20 scroll-box-lift">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#FE721D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <circle cx="12" cy="12" r="9" strokeWidth={2} />
                       <circle cx="12" cy="12" r="4" strokeWidth={2} />
@@ -272,10 +272,10 @@ export const HomePage: React.FC = () => {
                 to="/app/projects"
                 className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-225"
               >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:bg-[#20B5D6]/30 transition-all duration-300" />
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 transition-all duration-300">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 scroll-box-lift">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#20B5D6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                     </svg>
@@ -296,10 +296,10 @@ export const HomePage: React.FC = () => {
                 to="/app/tasks"
                 className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-300"
               >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:bg-[#FE721D]/30 transition-all duration-300" />
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#FE721D] group-hover/step:shadow-orange-500/20 transition-all duration-300">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#FE721D] group-hover/step:shadow-orange-500/20 scroll-box-lift">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#FE721D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
@@ -320,10 +320,10 @@ export const HomePage: React.FC = () => {
                 to="/app/evidence"
                 className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-375"
               >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:bg-[#20B5D6]/30 transition-all duration-300" />
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 transition-all duration-300">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 scroll-box-lift">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#20B5D6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
@@ -344,10 +344,10 @@ export const HomePage: React.FC = () => {
                 to="/app/reviews"
                 className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-450"
               >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:bg-[#FE721D]/30 transition-all duration-300" />
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#FE721D] group-hover/step:shadow-orange-500/20 transition-all duration-300">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#FE721D] group-hover/step:shadow-orange-500/20 scroll-box-lift">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#FE721D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
@@ -366,12 +366,12 @@ export const HomePage: React.FC = () => {
               {/* Step 7 */}
               <Link
                 to="/app/career"
-                className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 transition-all duration-300 overflow-hidden col-span-2 sm:col-span-1 lg:col-span-1 scroll-reveal delay-500"
+                className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-box-lift overflow-clip col-span-2 sm:col-span-1 lg:col-span-1 scroll-reveal delay-500"
               >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:bg-[#20B5D6]/30 transition-all duration-300" />
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 transition-all duration-300">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 scroll-box-lift">
                     <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#20B5D6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                     </svg>
@@ -408,8 +408,8 @@ export const HomePage: React.FC = () => {
       {/* ── PROBLEM VS SOLUTION SECTION ─────────────────────────────────────────── */}
       <section className="w-full py-16 sm:py-24 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/50">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10">
-          <div className="text-center space-y-3 max-w-3xl mx-auto scroll-reveal">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight">
+          <div className="text-center space-y-3 max-w-3xl mx-auto scroll-reveal-blur scroll-view-depth">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight transition-gpu-text">
               The Problem: Fragmented Execution
             </h2>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-semibold">
@@ -419,7 +419,7 @@ export const HomePage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {/* Traditional Disconnected Workflow */}
-            <div className="relative rounded-3xl bg-gradient-to-br from-rose-50/80 via-rose-100/40 to-orange-50/60 p-4 xs:p-6 sm:p-8 md:p-10 space-y-4 sm:space-y-6 overflow-hidden scroll-reveal-left delay-100">
+            <div className="relative rounded-3xl bg-gradient-to-br from-rose-50/80 via-rose-100/40 to-orange-50/60 p-4 xs:p-6 sm:p-8 md:p-10 space-y-4 sm:space-y-6 overflow-clip scroll-box-lift hover:-translate-y-1 hover:shadow-xl scroll-reveal-left delay-100">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rose-200/80">
                 <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-rose-500 flex items-center justify-center text-white font-black text-sm sm:text-base shadow-lg shadow-rose-500/40 shrink-0">
@@ -455,7 +455,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* The KENENISA OS Operating System */}
-            <div className="relative rounded-3xl bg-gradient-to-br from-emerald-50/80 via-teal-100/40 to-cyan-50/60 p-4 xs:p-6 sm:p-8 md:p-10 space-y-4 sm:space-y-6 overflow-hidden scroll-reveal-right delay-200">
+            <div className="relative rounded-3xl bg-gradient-to-br from-emerald-50/80 via-teal-100/40 to-cyan-50/60 p-4 xs:p-6 sm:p-8 md:p-10 space-y-4 sm:space-y-6 overflow-clip scroll-box-lift hover:-translate-y-1 hover:shadow-xl scroll-reveal-right delay-200">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-emerald-200/80">
                 <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-emerald-600 flex items-center justify-center text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-500/40 shrink-0">
@@ -496,8 +496,8 @@ export const HomePage: React.FC = () => {
       {/* ── CORE ENGINEERING CONCEPT SECTION ───────────────────────────────────── */}
       <section data-offscreen-section="true" className="w-full py-16 sm:py-24 bg-white text-center">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10">
-          <div className="max-w-3xl mx-auto space-y-3 relative z-10 scroll-reveal">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight">
+          <div className="max-w-3xl mx-auto space-y-3 relative z-10 scroll-reveal-blur scroll-view-depth">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight transition-gpu-text">
               One Activity. Multiple Outcomes.
             </h2>
             <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-semibold">
@@ -629,7 +629,7 @@ export const HomePage: React.FC = () => {
             </div>
             <button
               onClick={() => navigate('/login')}
-              className="w-full max-w-[270px] sm:max-w-none sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] hover:from-[#1aa3c2] hover:to-[#e56315] text-white font-black text-xs sm:text-sm shadow-lg sm:shadow-xl shadow-orange-500/25 hover:scale-105 hover:shadow-orange-500/40 transition-all duration-300 shrink-0 group whitespace-nowrap"
+              className="w-full max-w-[270px] sm:max-w-none sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3.5 rounded-full bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] hover:from-[#1aa3c2] hover:to-[#e56315] text-white font-black text-xs sm:text-sm shadow-lg sm:shadow-xl shadow-orange-500/25 hover:scale-105 hover:shadow-orange-500/40 scroll-box-lift shrink-0 group whitespace-nowrap"
             >
               <span>Launch Command Center</span>
               <span className="group-hover:translate-x-1 transition-transform">→</span>
@@ -640,7 +640,7 @@ export const HomePage: React.FC = () => {
             {/* Deterministic Next Best Action Card */}
             <div className="relative bg-gradient-to-br from-cyan-50/70 via-sky-50/50 to-blue-50/60 rounded-3xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 overflow-hidden group scroll-reveal-left delay-100">
               {/* Ambient Background Glow */}
-              <div className="absolute -top-24 -right-24 w-64 h-64 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none group-hover:bg-cyan-400/25 transition-all duration-500" />
+              <div className="absolute -top-24 -right-24 w-64 h-64 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
 
               <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-cyan-200/80">
                 <h3 className="text-lg xs:text-xl sm:text-2xl font-black tracking-tight text-indigo-950 flex items-center gap-2.5 break-words">
@@ -658,8 +658,8 @@ export const HomePage: React.FC = () => {
               </p>
 
               {/* Inner Recommendation Box */}
-              <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-300/50 to-slate-200/60 shadow-xl shadow-cyan-500/15 hover:shadow-2xl hover:shadow-cyan-500/25 transition-all duration-300 group/box">
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover/box:bg-[#20B5D6]/35 transition-all duration-300" />
+              <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-300/50 to-slate-200/60 shadow-xl shadow-cyan-500/15 hover:shadow-2xl hover:shadow-cyan-500/25 conic-beam-ring scroll-box-lift group/box">
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover/box:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-3 h-[2.5px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full shadow-[0_0_10px_rgba(32,181,214,0.7)] pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-4 xs:p-5 sm:p-6 space-y-3 sm:space-y-4 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                   
@@ -697,7 +697,7 @@ export const HomePage: React.FC = () => {
             {/* AI Advisory Layer Card */}
             <div className="relative bg-gradient-to-br from-purple-50/70 via-fuchsia-50/50 to-indigo-50/60 rounded-3xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 overflow-hidden group scroll-reveal-right delay-200">
               {/* Ambient Background Glow */}
-              <div className="absolute -top-24 -right-24 w-64 h-64 bg-purple-400/15 rounded-full blur-3xl pointer-events-none group-hover:bg-purple-400/25 transition-all duration-500" />
+              <div className="absolute -top-24 -right-24 w-64 h-64 bg-purple-400/15 rounded-full blur-3xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
 
               <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-purple-200/80">
                 <h3 className="text-lg xs:text-xl sm:text-2xl font-black tracking-tight text-indigo-950 flex items-center gap-2.5 break-words">
@@ -715,8 +715,8 @@ export const HomePage: React.FC = () => {
               </p>
 
               {/* Inner Advisory Context Box */}
-              <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-purple-500 via-fuchsia-300/50 to-slate-200/60 shadow-xl shadow-purple-500/15 hover:shadow-2xl hover:shadow-purple-500/25 transition-all duration-300 group/box">
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-purple-500/20 blur-lg pointer-events-none group-hover/box:bg-purple-500/35 transition-all duration-300" />
+              <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-purple-500 via-fuchsia-300/50 to-slate-200/60 shadow-xl shadow-purple-500/15 hover:shadow-2xl hover:shadow-purple-500/25 conic-beam-ring scroll-box-lift group/box">
+                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-purple-500/20 blur-lg pointer-events-none group-hover/box:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-3 h-[2.5px] bg-gradient-to-r from-transparent via-purple-500 to-transparent rounded-full shadow-[0_0_10px_rgba(168,85,247,0.7)] pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-4 xs:p-5 sm:p-6 space-y-3 sm:space-y-4 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                   
@@ -761,8 +761,8 @@ export const HomePage: React.FC = () => {
       {/* ── DESIGNED FOR SERIOUS PRACTITIONERS ──────────────────────────────────── */}
       <section data-offscreen-section="true" className="w-full py-16 sm:py-24 bg-white">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 text-center">
-          <div className="space-y-3 max-w-3xl mx-auto scroll-reveal">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight">
+          <div className="space-y-3 max-w-3xl mx-auto scroll-reveal-blur scroll-view-depth">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight transition-gpu-text">
               Designed for Serious Practitioners
             </h2>
             <p className="text-base sm:text-lg text-slate-700 font-semibold">
@@ -774,7 +774,7 @@ export const HomePage: React.FC = () => {
             {/* Card 1: Students */}
             <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-purple-500 via-indigo-400/50 to-slate-200/60 shadow-lg shadow-purple-500/10 hover:shadow-2xl hover:shadow-purple-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-100">
               {/* Top Volumetric Glow Orb */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-purple-500/25 blur-xl pointer-events-none group-hover:bg-purple-500/40 transition-all duration-500" />
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-purple-500/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               {/* Top Luminous Laser Beam */}
               <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
@@ -802,7 +802,7 @@ export const HomePage: React.FC = () => {
             {/* Card 2: Engineers */}
             <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-200">
               {/* Top Volumetric Glow Orb */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-all duration-500" />
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-opacity duration-500" />
               {/* Top Luminous Laser Beam */}
               <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
@@ -830,7 +830,7 @@ export const HomePage: React.FC = () => {
             {/* Card 3: Builders */}
             <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-600 via-indigo-400/50 to-slate-200/60 shadow-lg shadow-blue-500/10 hover:shadow-2xl hover:shadow-blue-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-300">
               {/* Top Volumetric Glow Orb */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-blue-500/25 blur-xl pointer-events-none group-hover:bg-blue-500/40 transition-all duration-500" />
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-blue-500/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               {/* Top Luminous Laser Beam */}
               <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
@@ -858,7 +858,7 @@ export const HomePage: React.FC = () => {
             {/* Card 4: Career Growth */}
             <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-amber-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-400">
               {/* Top Volumetric Glow Orb */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:bg-[#FE721D]/40 transition-all duration-500" />
+              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:bg-[#FE721D]/40 transition-opacity duration-500" />
               {/* Top Luminous Laser Beam */}
               <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
@@ -906,7 +906,7 @@ export const HomePage: React.FC = () => {
             {/* Button 1: Get Started Free */}
             <Link
               to="/login"
-              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] shadow-lg sm:shadow-2xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105 active:scale-95 transition-all duration-300 shrink-0"
+              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] shadow-lg sm:shadow-2xl shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-105 active:scale-95 scroll-box-lift shrink-0"
             >
               <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-gradient-to-r from-[#20B5D6] via-[#1aa3c2] to-[#FE721D] text-white font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 overflow-hidden whitespace-nowrap">
                 {/* Shimmer light pass */}
@@ -915,7 +915,7 @@ export const HomePage: React.FC = () => {
                 <span>Get Started Free</span>
 
                 {/* Glowing Arrow Badge */}
-                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-[#FE721D] group-hover/btn:translate-x-1 transition-all duration-300 shadow-sm shrink-0 font-bold text-[9px] xs:text-xs sm:text-sm">
+                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-white/20 backdrop-blur-md flex items-center justify-center text-white group-hover/btn:bg-white group-hover/btn:text-[#FE721D] group-hover/btn:translate-x-1 scroll-box-lift shadow-sm shrink-0 font-bold text-[9px] xs:text-xs sm:text-sm">
                   →
                 </span>
               </span>
@@ -924,7 +924,7 @@ export const HomePage: React.FC = () => {
             {/* Button 2: Sign In */}
             <Link
               to="/login"
-              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] to-[#FE721D] shadow-md sm:shadow-lg shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:scale-105 active:scale-95 transition-all duration-300 shrink-0"
+              className="relative group/btn inline-flex items-center justify-center p-0.5 rounded-sm bg-gradient-to-r from-[#20B5D6] to-[#FE721D] shadow-md sm:shadow-lg shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:scale-105 active:scale-95 scroll-box-lift shrink-0"
             >
               <span className="relative px-2 xs:px-3 sm:px-9 py-1.5 xs:py-2 sm:py-4 rounded-sm bg-white text-slate-900 group-hover/btn:text-[#20B5D6] font-black text-[8.5px] xs:text-[10px] sm:text-base tracking-wide flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-3 transition-colors duration-200 overflow-clip whitespace-nowrap border border-slate-200">
                 {/* Shimmer light pass */}
@@ -933,7 +933,7 @@ export const HomePage: React.FC = () => {
                 <span>Sign In</span>
 
                 {/* Glowing User Icon Badge */}
-                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-cyan-50 text-[#20B5D6] flex items-center justify-center group-hover/btn:bg-[#FE721D] group-hover/btn:text-white transition-all duration-300 shadow-sm shrink-0">
+                <span className="w-4 h-4 xs:w-4.5 xs:h-4.5 sm:w-7 sm:h-7 rounded-sm bg-cyan-50 text-[#20B5D6] flex items-center justify-center group-hover/btn:bg-[#FE721D] group-hover/btn:text-white scroll-box-lift shadow-sm shrink-0">
                   <svg className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-current" viewBox="0 0 24 24">
                     <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
                   </svg>

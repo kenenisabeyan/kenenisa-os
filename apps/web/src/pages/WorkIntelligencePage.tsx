@@ -215,7 +215,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
             </button>
             <button
               onClick={() => navigate('/app/executive')}
-              className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-[11px] sm:text-xs shadow-md shadow-blue-500/20 transition-all flex items-center gap-1.5"
+              className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-[11px] sm:text-xs shadow-md shadow-blue-500/20 scroll-box-lift flex items-center gap-1.5"
             >
               <span>Executive Overview</span>
             </button>
@@ -232,12 +232,12 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
       ) : (
         <>
           {/* Workload Concentration Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 stagger-children">
             {/* Ready Work */}
-            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300 group">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:bg-blue-500/25 transition-all duration-300" />
+            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">{'// READY WORK'}</span>
@@ -251,7 +251,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                   </div>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                     <div
-                      className="bg-gradient-to-r from-blue-500 to-cyan-500 h-full rounded-full transition-all duration-500"
+                      className="bg-gradient-to-r from-blue-500 to-cyan-500 h-full rounded-full transition-gpu-bar"
                       style={{ width: `${Math.round((readyCount / totalTasks) * 100)}%` }}
                     />
                   </div>
@@ -260,10 +260,10 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
             </div>
 
             {/* In Progress */}
-            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-indigo-500 via-purple-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 group">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-indigo-500/15 blur-lg pointer-events-none group-hover:bg-indigo-500/25 transition-all duration-300" />
+            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-indigo-500 via-purple-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-indigo-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-purple-400 to-transparent rounded-full shadow-[0_0_8px_rgba(192,132,252,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">{'// IN PROGRESS'}</span>
@@ -277,7 +277,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                   </div>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                     <div
-                      className="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-500"
+                      className="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-gpu-bar"
                       style={{ width: `${Math.round((inProgressCount / totalTasks) * 100)}%` }}
                     />
                   </div>
@@ -286,10 +286,10 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
             </div>
 
             {/* Blocked Work */}
-            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-rose-500 via-rose-300/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 transition-all duration-300 group">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-rose-500/15 blur-lg pointer-events-none group-hover:bg-rose-500/25 transition-all duration-300" />
+            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-rose-500 via-rose-300/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-rose-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-rose-500 to-transparent rounded-full shadow-[0_0_8px_rgba(244,63,94,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-black text-rose-600 uppercase tracking-widest">{'// BLOCKED WORK'}</span>
@@ -307,7 +307,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                   </div>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                     <div
-                      className="bg-rose-500 h-full rounded-full transition-all duration-500"
+                      className="bg-rose-500 h-full rounded-full transition-gpu-bar"
                       style={{ width: `${Math.round((blockedCount / totalTasks) * 100)}%` }}
                     />
                   </div>
@@ -316,10 +316,10 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
             </div>
 
             {/* Completed */}
-            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 transition-all duration-300 group">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-emerald-500/15 blur-lg pointer-events-none group-hover:bg-emerald-500/25 transition-all duration-300" />
+            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-emerald-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent rounded-full shadow-[0_0_8px_rgba(52,211,153,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">{'// COMPLETED'}</span>
@@ -333,7 +333,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                   </div>
                   <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
                     <div
-                      className="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full transition-all duration-500"
+                      className="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full transition-gpu-bar"
                       style={{ width: `${Math.round((doneCount / totalTasks) * 100)}%` }}
                     />
                   </div>
@@ -361,7 +361,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                   <button
                     onClick={() => void handleAiTriage()}
                     disabled={aiLoading}
-                    className="px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+                    className="px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold scroll-box-lift shadow-2xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
                   >
                     {aiLoading ? (
                       <>
@@ -403,7 +403,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                     {blockedTasks.map((t) => (
                       <div
                         key={t.id}
-                        className="bg-rose-50/60 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 hover:border-rose-300 transition-all shadow-2xs"
+                        className="bg-rose-50/60 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 hover:border-rose-300 scroll-box-lift shadow-2xs"
                       >
                         <div className="space-y-1.5 min-w-0 w-full sm:w-auto">
                           <div className="flex items-center gap-2 flex-wrap">
@@ -439,7 +439,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                     {overdueTasks.map((t) => (
                       <div
                         key={t.id}
-                        className="bg-amber-50/60 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 hover:border-amber-300 transition-all shadow-2xs"
+                        className="bg-amber-50/60 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 hover:border-amber-300 scroll-box-lift shadow-2xs"
                       >
                         <div className="space-y-1.5 min-w-0 w-full sm:w-auto">
                           <div className="flex items-center gap-2 flex-wrap">
@@ -534,7 +534,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                     {unscheduledReadyTasks.map((t) => (
                       <div
                         key={t.id}
-                        className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:border-slate-300 transition-all shadow-2xs"
+                        className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:border-slate-300 scroll-box-lift shadow-2xs"
                       >
                         <div className="space-y-0.5 min-w-0">
                           <h4 className="text-xs font-bold text-slate-900 truncate">{t.title}</h4>

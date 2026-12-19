@@ -863,7 +863,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
             <div className="flex flex-col sm:flex-row gap-3">
               <a
                 href="mailto:beyankenenisa@gmail.com"
-                className="flex-1 py-3 px-4 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-xs tracking-wider uppercase rounded-sm text-center shadow-md shadow-orange-500/20 transition-all"
+                className="flex-1 py-3 px-4 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-xs tracking-wider uppercase rounded-sm text-center shadow-md shadow-orange-500/20 scroll-box-lift hover:-translate-y-0.5"
               >
                 Send Direct Email ↗
               </a>
@@ -872,7 +872,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                   setContactModalOpen(false);
                   setCvModalOpen(true);
                 }}
-                className="py-3 px-4 border border-slate-200 hover:bg-slate-50 text-slate-800 font-bold text-xs tracking-wider uppercase rounded-sm text-center transition-all"
+                className="py-3 px-4 border border-slate-200 hover:bg-slate-50 text-slate-800 font-bold text-xs tracking-wider uppercase rounded-sm text-center scroll-box-lift"
               >
                 View CV Resume
               </button>
@@ -978,7 +978,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
               </span>
               <button
                 onClick={() => window.print()}
-                className="px-4 py-2 bg-[#20B5D6] hover:bg-[#1aa3c2] text-white font-bold text-xs rounded-sm shadow-md shadow-cyan-500/20 transition-all hover:scale-105 active:scale-95"
+                className="px-4 py-2 bg-[#20B5D6] hover:bg-[#1aa3c2] text-white font-bold text-xs rounded-sm shadow-md shadow-cyan-500/20 scroll-box-lift hover:scale-105 active:scale-95"
               >
                 Print / Save PDF
               </button>

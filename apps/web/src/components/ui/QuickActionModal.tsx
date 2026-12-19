@@ -109,7 +109,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({ isOpen, onCl
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 sm:space-y-6 max-h-[90vh] flex flex-col overflow-hidden transform transition-all">
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-4 sm:p-6 space-y-4 sm:space-y-6 max-h-[90dvh] flex flex-col overflow-clip animate-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-100 shrink-0">
           <div>
             <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
@@ -129,12 +129,12 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({ isOpen, onCl
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 flex-1 overflow-y-auto custom-scrollbar pr-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3.5 flex-1 overflow-y-auto custom-scrollbar pr-1 stagger-children">
           {actions.map((act) => (
             <button
               key={act.title}
               onClick={() => handleSelect(act.path)}
-              className={`p-4 rounded-2xl border text-left flex items-start gap-3.5 transition-all shadow-xs group cursor-pointer ${act.bg}`}
+              className={`p-4 rounded-2xl border text-left flex items-start gap-3.5 scroll-box-lift hover:-translate-y-0.5 hover:shadow-md shadow-xs group cursor-pointer ${act.bg}`}
             >
               <div className="p-2.5 rounded-xl bg-white shadow-2xs shrink-0 group-hover:scale-110 transition-transform">
                 {act.icon}

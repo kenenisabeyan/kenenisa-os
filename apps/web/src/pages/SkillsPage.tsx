@@ -211,7 +211,7 @@ export function SkillsPage() {
             <div
               key={lvl}
               title={`${lvl}${isCurrent ? ' (Current)' : ''}${isTarget ? ' (Target)' : ''}`}
-              className={`h-1.5 flex-1 rounded-full transition-all ${
+              className={`h-1.5 flex-1 rounded-full transition-[background-color,transform] duration-200 ${
                 isCurrent
                   ? 'bg-purple-600 ring-2 ring-purple-300'
                   : isReached
@@ -255,7 +255,7 @@ export function SkillsPage() {
             setTargetLevel('ADVANCED');
             setIsCreateOpen(true);
           }}
-          className="px-4 py-2 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-xs rounded-xl shadow-xs transition-all flex items-center gap-1.5"
+          className="px-4 py-2 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-xs rounded-xl shadow-xs scroll-box-lift flex items-center gap-1.5"
         >
           + Add Skill
         </button>
@@ -291,7 +291,7 @@ export function SkillsPage() {
         <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
           <button
             onClick={() => handleSetViewMode('matrix')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
               viewMode === 'matrix'
                 ? 'bg-white text-blue-700 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -301,7 +301,7 @@ export function SkillsPage() {
           </button>
           <button
             onClick={() => handleSetViewMode('list')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
               viewMode === 'list'
                 ? 'bg-white text-blue-700 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -311,7 +311,7 @@ export function SkillsPage() {
           </button>
           <button
             onClick={() => handleSetViewMode('category')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
               viewMode === 'category'
                 ? 'bg-white text-blue-700 shadow-2xs'
                 : 'text-slate-600 hover:text-slate-900'
@@ -368,7 +368,7 @@ export function SkillsPage() {
                           <div
                             key={s.id}
                             onClick={() => { void handleSelectSkill(s.id); }}
-                            className={`p-3.5 rounded-xl border transition-all cursor-pointer bg-white shadow-2xs hover:shadow-xs hover:border-slate-300 space-y-2.5 ${
+                            className={`p-3.5 rounded-xl border scroll-box-lift hover:-translate-y-0.5 cursor-pointer bg-white shadow-2xs hover:shadow-xs hover:border-slate-300 space-y-2.5 ${
                               selectedSkill?.id === s.id ? 'ring-2 ring-purple-400 border-purple-300' : 'border-slate-200/90'
                             }`}
                           >
@@ -444,7 +444,7 @@ export function SkillsPage() {
                   <div
                     key={skill.id}
                     onClick={() => { void handleSelectSkill(skill.id); }}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer ${
+                    className={`p-4 rounded-2xl border scroll-box-lift cursor-pointer ${
                       selectedSkill?.id === skill.id
                         ? 'bg-purple-50/70 border-purple-300 shadow-xs ring-1 ring-purple-300'
                         : 'bg-white border-slate-200/90 hover:border-slate-300'
@@ -516,13 +516,13 @@ export function SkillsPage() {
                             setCurrentLevel(selectedSkill.currentLevel);
                             setTargetLevel(selectedSkill.targetLevel);
                           }}
-                          className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all cursor-pointer"
+                          className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl scroll-box-lift cursor-pointer"
                         >
                           Edit
                         </button>
                         <button
                           onClick={() => { void handleArchive(selectedSkill.id); }}
-                          className="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold rounded-xl transition-all cursor-pointer"
+                          className="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold rounded-xl scroll-box-lift cursor-pointer"
                         >
                           Archive
                         </button>
@@ -543,7 +543,7 @@ export function SkillsPage() {
                             <button
                               key={lvl}
                               onClick={() => void handleSetLevelDirectly(selectedSkill.id, lvl)}
-                              className={`py-2 px-1 text-center rounded-xl text-[11px] font-bold border transition-all cursor-pointer ${
+                              className={`py-2 px-1 text-center rounded-xl text-[11px] font-bold border scroll-surface-transition cursor-pointer ${
                                 isCurrent
                                   ? 'bg-purple-600 text-white border-purple-600 shadow-2xs ring-2 ring-purple-200'
                                   : 'bg-white hover:bg-purple-50 text-slate-700 border-slate-200 hover:border-purple-300'
@@ -643,7 +643,7 @@ export function SkillsPage() {
                           void handleSelectSkill(s.id);
                           handleSetViewMode('list');
                         }}
-                        className="p-3 bg-slate-50/80 hover:bg-purple-50/30 rounded-xl border border-slate-200/90 transition-all cursor-pointer flex items-center justify-between gap-2"
+                        className="p-3 bg-slate-50/80 hover:bg-purple-50/30 rounded-xl border border-slate-200/90 scroll-box-lift cursor-pointer flex items-center justify-between gap-2"
                       >
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-slate-900 truncate">{s.name}</p>
@@ -673,8 +673,8 @@ export function SkillsPage() {
 
       {/* Modal: Create Skill */}
       {isCreateOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full max-h-[90dvh] overflow-y-auto custom-scrollbar shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">Add New Skill</h2>
 
             <form onSubmit={(e) => { void handleCreateSubmit(e); }} className="space-y-3">
@@ -764,8 +764,8 @@ export function SkillsPage() {
 
       {/* Modal: Edit Skill */}
       {editSkill && (
-        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in">
+          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 max-w-md w-full max-h-[90dvh] overflow-y-auto custom-scrollbar shadow-2xl space-y-4 animate-in zoom-in-95 duration-200">
             <h2 className="text-base sm:text-lg font-bold text-slate-900">Edit Skill</h2>
 
             <form onSubmit={(e) => { void handleEditSubmit(e); }} className="space-y-3">

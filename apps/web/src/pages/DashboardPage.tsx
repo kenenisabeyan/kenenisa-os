@@ -344,7 +344,7 @@ export const DashboardPage: React.FC = () => {
             <button
               id="export-standup-btn"
               onClick={handleExportStandup}
-              className="px-3.5 py-2.5 rounded-sm bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition-all shadow-xs cursor-pointer active:scale-95"
+              className="px-3.5 py-2.5 rounded-sm bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-700 flex items-center gap-1.5 scroll-box-lift shadow-xs cursor-pointer active:scale-95"
               title="Copy Daily Standup briefing to clipboard as Markdown"
             >
               <span>📋</span>
@@ -354,7 +354,7 @@ export const DashboardPage: React.FC = () => {
               id="refresh-dashboard-btn"
               onClick={() => { void loadDashboard(); }}
               disabled={loading}
-              className="px-4 py-2.5 rounded-sm bg-white hover:bg-slate-50 border border-slate-200/90 text-xs font-bold text-slate-700 flex items-center gap-2 transition-all shadow-sm active:scale-95 disabled:opacity-50 cursor-pointer"
+              className="px-4 py-2.5 rounded-sm bg-white hover:bg-slate-50 border border-slate-200/90 text-xs font-bold text-slate-700 flex items-center gap-2 scroll-box-lift shadow-sm active:scale-95 disabled:opacity-50 cursor-pointer"
             >
               <svg
                 className={`w-4 h-4 text-cyan-600 ${loading ? 'animate-spin' : ''}`}
@@ -386,9 +386,9 @@ export const DashboardPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 stagger-children">
           {/* Question 1: WHERE AM I? */}
-          <div className="group relative bg-gradient-to-br from-blue-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-blue-100 hover:border-blue-300 transition-all hover:shadow-sm overflow-hidden min-w-0">
+          <div className="group relative bg-gradient-to-br from-blue-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-blue-100 hover:border-blue-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[9px] xs:text-[10px] font-black uppercase text-blue-600 tracking-wider flex items-center gap-1.5 truncate">
                 <svg className="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -405,7 +405,7 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Question 2: WHAT MATTERS NOW? */}
-          <div className="group relative bg-gradient-to-br from-indigo-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-indigo-100 hover:border-indigo-300 transition-all hover:shadow-sm overflow-hidden min-w-0">
+          <div className="group relative bg-gradient-to-br from-indigo-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-indigo-100 hover:border-indigo-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[9px] xs:text-[10px] font-black uppercase text-indigo-600 tracking-wider flex items-center gap-1.5 truncate">
                 <svg className="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -422,7 +422,7 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Question 3: WHAT IS HAPPENING? */}
-          <div className="group relative bg-gradient-to-br from-cyan-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-cyan-100 hover:border-cyan-300 transition-all hover:shadow-sm overflow-hidden min-w-0">
+          <div className="group relative bg-gradient-to-br from-cyan-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-cyan-100 hover:border-cyan-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[9px] xs:text-[10px] font-black uppercase text-cyan-600 tracking-wider flex items-center gap-1.5 truncate">
                 <svg className="w-3.5 h-3.5 text-cyan-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -439,7 +439,7 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Question 4: WHAT NEEDS ATTENTION? */}
-          <div className="group relative bg-gradient-to-br from-rose-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-rose-100 hover:border-rose-300 transition-all hover:shadow-sm overflow-hidden min-w-0">
+          <div className="group relative bg-gradient-to-br from-rose-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-rose-100 hover:border-rose-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[9px] xs:text-[10px] font-black uppercase text-rose-600 tracking-wider flex items-center gap-1.5 truncate">
                 <svg className="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -551,7 +551,7 @@ export const DashboardPage: React.FC = () => {
                     id="nba-start-btn"
                     onClick={() => { void handleStartTask(nextBestAction.recommendedTask!.id); }}
                     disabled={actionLoading === nextBestAction.recommendedTask.id}
-                    className="w-full sm:w-auto px-4 py-2 sm:px-6 sm:py-3 rounded-sm bg-white hover:bg-slate-100 text-blue-700 font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2 sm:px-6 sm:py-3 rounded-sm bg-white hover:bg-slate-100 text-blue-700 font-extrabold text-xs sm:text-sm shadow-md scroll-box-lift flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -565,7 +565,7 @@ export const DashboardPage: React.FC = () => {
                     id="nba-complete-btn"
                     onClick={() => { void handleCompleteTask(nextBestAction.recommendedTask!.id); }}
                     disabled={actionLoading === nextBestAction.recommendedTask.id}
-                    className="w-full sm:w-auto px-4 py-2 sm:px-6 sm:py-3 rounded-sm bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2 sm:px-6 sm:py-3 rounded-sm bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-emerald-500/25 scroll-box-lift flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -578,7 +578,7 @@ export const DashboardPage: React.FC = () => {
                   id="nba-block-btn"
                   onClick={() => { void handleBlockTask(nextBestAction.recommendedTask!.id); }}
                   disabled={actionLoading === nextBestAction.recommendedTask.id}
-                  className="w-full sm:w-auto px-3.5 py-2 sm:px-4 sm:py-3 rounded-sm bg-white/15 hover:bg-rose-500/30 text-white border border-white/20 hover:border-rose-300/40 text-xs font-bold transition-all disabled:opacity-50 text-center cursor-pointer backdrop-blur-md"
+                  className="w-full sm:w-auto px-3.5 py-2 sm:px-4 sm:py-3 rounded-sm bg-white/15 hover:bg-rose-500/30 text-white border border-white/20 hover:border-rose-300/40 text-xs font-bold scroll-box-lift disabled:opacity-50 text-center cursor-pointer backdrop-blur-md"
                 >
                   Flag Blocked
                 </button>
@@ -599,12 +599,12 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* Summary Metrics Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-8 gap-3.5" id="summary-metrics">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-8 gap-3.5 stagger-children" id="summary-metrics">
         {/* Workstreams */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300 group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-blue-500/15 blur-lg pointer-events-none group-hover:bg-blue-500/25 transition-all duration-300" />
+        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">Workstreams</span>
@@ -617,10 +617,10 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Goals */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-indigo-500 via-purple-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-indigo-500/15 blur-lg pointer-events-none group-hover:bg-indigo-500/25 transition-all duration-300" />
+        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-indigo-500 via-purple-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-indigo-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent rounded-full shadow-[0_0_8px_rgba(192,132,252,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Goals</span>
@@ -633,10 +633,10 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Projects */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-cyan-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1 transition-all duration-300 group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-cyan-500/15 blur-lg pointer-events-none group-hover:bg-cyan-500/25 transition-all duration-300" />
+        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-cyan-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-cyan-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-transparent rounded-full shadow-[0_0_8px_rgba(45,212,191,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-cyan-600 uppercase tracking-widest">Projects</span>
@@ -649,10 +649,10 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Ready Tasks */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-sky-500 via-blue-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-sky-500/20 hover:-translate-y-1 transition-all duration-300 group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-sky-500/15 blur-lg pointer-events-none group-hover:bg-sky-500/25 transition-all duration-300" />
+        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-sky-500 via-blue-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-sky-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-sky-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-blue-400 to-transparent rounded-full shadow-[0_0_8px_rgba(96,165,250,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-sky-600 uppercase tracking-widest">Ready</span>
@@ -665,10 +665,10 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* In Progress */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-600 via-indigo-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-600/20 hover:-translate-y-1 transition-all duration-300 group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-blue-600/15 blur-lg pointer-events-none group-hover:bg-blue-600/25 transition-all duration-300" />
+        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-600 via-indigo-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-600/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-blue-600/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-indigo-400 to-transparent rounded-full shadow-[0_0_8px_rgba(129,140,248,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">In Progress</span>
@@ -681,10 +681,10 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Blocked */}
-        <div className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.blockedTasks > 0 ? 'from-rose-500 via-rose-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 transition-all duration-300 group`}>
-          <div className={`absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 ${summary.blockedTasks > 0 ? 'bg-rose-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:bg-rose-500/25 transition-all duration-300`} />
+        <div className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.blockedTasks > 0 ? 'from-rose-500 via-rose-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group`}>
+          <div className={`absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 ${summary.blockedTasks > 0 ? 'bg-rose-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300`} />
           <div className={`absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent ${summary.blockedTasks > 0 ? 'via-rose-500' : 'via-slate-400'} to-transparent rounded-full shadow-[0_0_8px_rgba(244,63,94,0.7)] pointer-events-none laser-beam-sweep`} />
-          <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-rose-600 uppercase tracking-widest">Blocked</span>
@@ -699,10 +699,10 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Overdue */}
-        <div className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.overdueTasks > 0 ? 'from-amber-500 via-orange-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-amber-500/20 hover:-translate-y-1 transition-all duration-300 group`}>
-          <div className={`absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 ${summary.overdueTasks > 0 ? 'bg-amber-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:bg-amber-500/25 transition-all duration-300`} />
+        <div className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.overdueTasks > 0 ? 'from-amber-500 via-orange-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-amber-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group`}>
+          <div className={`absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 ${summary.overdueTasks > 0 ? 'bg-amber-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300`} />
           <div className={`absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent ${summary.overdueTasks > 0 ? 'via-amber-500' : 'via-slate-400'} to-transparent rounded-full shadow-[0_0_8px_rgba(245,158,11,0.7)] pointer-events-none laser-beam-sweep`} />
-          <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest">Overdue</span>
@@ -717,10 +717,10 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* 7d Completed */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 transition-all duration-300 group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-emerald-500/15 blur-lg pointer-events-none group-hover:bg-emerald-500/25 transition-all duration-300" />
+        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-emerald-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-transparent rounded-full shadow-[0_0_8px_rgba(45,212,191,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] p-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
             <div>
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">7d Done</span>
@@ -756,7 +756,7 @@ export const DashboardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSelectedWorkstreamId('ALL')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+                className={`px-3 py-1 rounded-xl text-xs font-bold scroll-surface-transition whitespace-nowrap cursor-pointer ${
                   selectedWorkstreamId === 'ALL'
                     ? 'bg-blue-600 text-white shadow-xs'
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
@@ -774,7 +774,7 @@ export const DashboardPage: React.FC = () => {
                     key={ws.id}
                     type="button"
                     onClick={() => setSelectedWorkstreamId(ws.id)}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
+                    className={`px-3 py-1 rounded-xl text-xs font-bold scroll-surface-transition whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
                       selectedWorkstreamId === ws.id
                         ? 'bg-blue-600 text-white shadow-xs'
                         : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
@@ -794,7 +794,7 @@ export const DashboardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleOpenCreateCategory}
-                className="px-2.5 py-1 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-all whitespace-nowrap cursor-pointer"
+                className="px-2.5 py-1 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 scroll-surface-transition whitespace-nowrap cursor-pointer"
                 title="Add new task category"
               >
                 + New Category
@@ -833,7 +833,7 @@ export const DashboardPage: React.FC = () => {
                     return (
                       <div
                         key={task.id}
-                        className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-blue-200 hover:bg-blue-50/20 transition-all shadow-xs"
+                        className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-blue-200 hover:bg-blue-50/20 scroll-box-lift shadow-xs"
                       >
                         <div className="flex-1 min-w-0">
                           <div className="flex flex-wrap items-center gap-2 mb-1.5">
@@ -862,7 +862,7 @@ export const DashboardPage: React.FC = () => {
                             <button
                               onClick={() => { void handleStartTask(task.id); }}
                               disabled={actionLoading === task.id}
-                              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition-all shadow-xs active:scale-95 disabled:opacity-50 cursor-pointer"
+                              className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs scroll-box-lift shadow-xs active:scale-95 disabled:opacity-50 cursor-pointer"
                             >
                               ▶ Start
                             </button>
@@ -871,7 +871,7 @@ export const DashboardPage: React.FC = () => {
                             <button
                               onClick={() => { void handleCompleteTask(task.id); }}
                               disabled={actionLoading === task.id}
-                              className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs transition-all shadow-xs active:scale-95 disabled:opacity-50 cursor-pointer"
+                              className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs scroll-box-lift shadow-xs active:scale-95 disabled:opacity-50 cursor-pointer"
                             >
                               ✓ Done
                             </button>
@@ -880,7 +880,7 @@ export const DashboardPage: React.FC = () => {
                             <button
                               onClick={() => { void handleBlockTask(task.id); }}
                               disabled={actionLoading === task.id}
-                              className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-xl text-xs transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                              className="px-2.5 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold rounded-xl text-xs scroll-box-lift active:scale-95 disabled:opacity-50 cursor-pointer"
                               title="Flag Blocked"
                             >
                               ⛔ Block
@@ -890,7 +890,7 @@ export const DashboardPage: React.FC = () => {
                             <button
                               onClick={() => { void handleReopenTask(task.id); }}
                               disabled={actionLoading === task.id}
-                              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                              className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs scroll-box-lift active:scale-95 disabled:opacity-50 cursor-pointer"
                             >
                               ↻ Reopen
                             </button>
@@ -979,7 +979,7 @@ export const DashboardPage: React.FC = () => {
                     <button
                       onClick={() => { void handleStartTask(task.id); }}
                       disabled={actionLoading === task.id}
-                      className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs transition-all shadow-sm active:scale-95 disabled:opacity-50"
+                      className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs scroll-box-lift shadow-sm active:scale-95 disabled:opacity-50"
                     >
                       Start Task
                     </button>
@@ -1079,7 +1079,7 @@ export const DashboardPage: React.FC = () => {
                 value={scratchpadText}
                 onChange={(e) => handleScratchpadChange(e.target.value)}
                 placeholder="Capture fleeting thoughts, ideas, bugs, or study topics. Auto-saved locally..."
-                className="w-full bg-slate-50/80 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 font-mono leading-relaxed transition-all resize-y"
+                className="w-full bg-slate-50/80 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 font-mono leading-relaxed transition-[border-color,box-shadow,background-color] duration-150 resize-y"
               />
             </div>
 
@@ -1108,7 +1108,7 @@ export const DashboardPage: React.FC = () => {
                   type="button"
                   onClick={handleOpenConvertToTask}
                   disabled={!scratchpadText.trim()}
-                  className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-40 text-white font-bold text-xs shadow-xs scroll-box-lift flex items-center gap-1.5 cursor-pointer"
                 >
                   <ZapIcon className="w-3.5 h-3.5 text-white" />
                   <span>Convert to Task</span>
@@ -1127,7 +1127,7 @@ export const DashboardPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleOpenCreateCategory}
-                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold scroll-box-lift shadow-xs flex items-center gap-1.5 cursor-pointer"
                 title="Add new category"
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1139,7 +1139,7 @@ export const DashboardPage: React.FC = () => {
 
             <div className="space-y-3">
               {workstreams.map((ws) => (
-                <div key={ws.id} className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 hover:border-blue-200 transition-all group">
+                <div key={ws.id} className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 hover:border-blue-200 scroll-box-lift group">
                   <div className="flex items-center justify-between mb-1.5">
                     <div className="flex items-center gap-2">
                       <h4 className="text-xs font-extrabold text-slate-900">{ws.name}</h4>
@@ -1197,7 +1197,7 @@ export const DashboardPage: React.FC = () => {
               return (
                 <div className="space-y-3">
                   {filteredProjects.map((proj) => (
-                    <div key={proj.id} className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 hover:border-blue-200 transition-all">
+                    <div key={proj.id} className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 hover:border-blue-200 scroll-box-lift">
                       <div className="flex items-center justify-between mb-1">
                         <h4 className="text-xs font-extrabold text-slate-900 truncate">{proj.name}</h4>
                         <span className={`px-2 py-0.5 rounded text-[10px] font-black border ${priorityBadgeStyle(proj.priority)}`}>
@@ -1245,7 +1245,7 @@ export const DashboardPage: React.FC = () => {
       {/* Create Task Category Modal */}
       {isCreateCategoryOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-2xl shadow-2xl p-6 text-slate-900 space-y-4">
+          <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-2xl shadow-2xl p-6 text-slate-900 space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div>
                 <h3 className="font-bold text-slate-900 text-base">Add New Task Category</h3>
@@ -1319,7 +1319,7 @@ export const DashboardPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmittingCategory}
-                  className="py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-sm text-xs shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+                  className="py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-sm text-xs shadow-md shadow-blue-500/20 scroll-box-lift cursor-pointer"
                 >
                   {isSubmittingCategory ? 'Creating...' : 'Create Category'}
                 </button>
@@ -1332,7 +1332,7 @@ export const DashboardPage: React.FC = () => {
       {/* Convert Scratchpad to Task Modal */}
       {isConvertToTaskOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-3xl shadow-2xl p-6 text-slate-900 space-y-4">
+          <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-3xl shadow-2xl p-6 text-slate-900 space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div>
                 <h3 className="font-bold text-slate-900 text-base">Convert Note to Task</h3>
@@ -1434,7 +1434,7 @@ export const DashboardPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isConverting}
-                  className="py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-sm text-xs shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+                  className="py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-sm text-xs shadow-md shadow-blue-500/20 scroll-box-lift cursor-pointer"
                 >
                   {isConverting ? 'Creating Task...' : 'Create Executable Task'}
                 </button>
@@ -1447,7 +1447,7 @@ export const DashboardPage: React.FC = () => {
       {/* Edit Task Category Modal */}
       {editingCategory && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-2xl shadow-2xl p-6 text-slate-900 space-y-4">
+          <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-2xl shadow-2xl p-6 text-slate-900 space-y-4 animate-in zoom-in-95 duration-200">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <div>
                 <h3 className="font-bold text-slate-900 text-base">Edit Category / Workstream</h3>
@@ -1539,7 +1539,7 @@ export const DashboardPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isUpdatingCategory}
-                  className="py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-sm text-xs shadow-md shadow-blue-500/20 transition-all cursor-pointer"
+                  className="py-2 px-5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-sm text-xs shadow-md shadow-blue-500/20 scroll-box-lift cursor-pointer"
                 >
                   {isUpdatingCategory ? 'Saving Changes...' : 'Save Changes'}
                 </button>

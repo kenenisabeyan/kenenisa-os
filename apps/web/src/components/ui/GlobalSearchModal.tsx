@@ -49,7 +49,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
 
   return (
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-24 p-3 sm:p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-xl w-full overflow-hidden flex flex-col transform transition-all">
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-xl w-full overflow-clip flex flex-col animate-in zoom-in-95 duration-200">
         {/* Search Input Bar */}
         <div className="p-3.5 sm:p-4 border-b border-slate-200/90 flex items-center gap-2.5 sm:gap-3 bg-slate-50/50">
           <svg className="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -77,7 +77,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
         </div>
 
         {/* Search Results list */}
-        <div className="max-h-[50vh] overflow-y-auto p-3 space-y-1.5 custom-scrollbar">
+        <div className="max-h-[50vh] overflow-y-auto p-3 space-y-1.5 custom-scrollbar stagger-children">
           {filtered.length === 0 ? (
             <div className="py-12 text-center text-xs text-slate-400 font-medium">
               No matching operating surfaces found for &quot;{query}&quot;
@@ -87,7 +87,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
               <button
                 key={item.id}
                 onClick={() => handleSelect(item.path)}
-                className="w-full p-3 rounded-2xl border border-transparent hover:border-blue-200 hover:bg-blue-50/40 text-left flex items-center justify-between gap-3 transition-all group cursor-pointer"
+                className="w-full p-3 rounded-2xl border border-transparent hover:border-blue-200 hover:bg-blue-50/40 text-left flex items-center justify-between gap-3 scroll-box-lift group cursor-pointer"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-0.5">
@@ -98,7 +98,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
                   </div>
                   <p className="text-[11px] text-slate-500 font-medium truncate">{item.subtitle}</p>
                 </div>
-                <svg className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-gpu-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </button>
