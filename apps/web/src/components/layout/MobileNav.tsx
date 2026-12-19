@@ -39,7 +39,7 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
       />
 
       {/* Drawer Content */}
-      <div className="relative flex-1 max-w-xs w-72 bg-white h-[100dvh] shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
+      <div className="relative flex-1 max-w-xs w-72 bg-white h-dvh overscroll-contain shadow-2xl flex flex-col z-10 animate-in slide-in-from-left duration-200">
         <div className="absolute top-3.5 right-3.5 z-20">
           <button
             onClick={onClose}
@@ -72,7 +72,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({ onOpenMenu }) 
   return (
     <nav
       aria-label="Mobile Navigation Bar"
-      className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200/90 backdrop-blur-md z-40 flex items-center justify-around px-1 select-none shadow-lg h-[calc(4rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)]"
+      className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200/90 backdrop-blur-md transform-gpu z-40 flex items-center justify-around px-1 select-none shadow-lg h-[calc(4rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)]"
     >
       {primaryLinks.map((link) => (
         <NavLink

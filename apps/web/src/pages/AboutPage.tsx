@@ -231,10 +231,13 @@ export const AboutPage: React.FC = () => {
             <div className="lg:col-span-5 flex justify-center lg:justify-end scroll-reveal-scale delay-150">
               <div className="relative w-full max-w-sm sm:max-w-md aspect-[4/5]">
                 {/* Main Rounded Portrait Card */}
-                <div className="w-full h-full rounded-[2.5rem] overflow-hidden shadow-2xl bg-slate-100 relative group">
+                <div className="w-full h-full rounded-[2.5rem] overflow-clip shadow-2xl bg-slate-100 relative group">
                   <img
                     src="/kenenisa-portrait.jpg"
                     alt="Kenenisa Beyan"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
                     className="w-full h-full object-cover group-hover:scale-103 transition-transform duration-700"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/logo-icon.jpg';

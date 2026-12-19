@@ -268,7 +268,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
     <div
       ref={layoutRootRef}
       data-scrolled="false"
-      className="group/scroll min-h-screen bg-[#FAFAFA] text-slate-900 flex flex-col font-sans selection:bg-[#20B5D6]/20 selection:text-[#0b7994]"
+      className="group/scroll min-h-dvh bg-[#FAFAFA] text-slate-900 flex flex-col font-sans selection:bg-[#20B5D6]/20 selection:text-[#0b7994]"
     >
       
       {/* ══════════════════════════════════════════════════════════════════════
@@ -284,7 +284,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       />
 
       <header
-        className="fixed top-0 inset-x-0 z-40 h-20 flex items-center px-4 sm:px-8 lg:px-14 justify-between transition-[background-color,border-color,box-shadow] duration-200 transform-gpu bg-transparent border-b border-transparent shadow-none group-data-[scrolled=true]/scroll:bg-white/95 group-data-[scrolled=true]/scroll:border-slate-100 group-data-[scrolled=true]/scroll:backdrop-blur-md group-data-[scrolled=true]/scroll:shadow-xs"
+        className="fixed top-0 inset-x-0 z-40 h-16 sm:h-20 flex items-center px-4 sm:px-8 lg:px-14 justify-between transition-[background-color,border-color,box-shadow] duration-200 transform-gpu bg-transparent border-b border-transparent shadow-none group-data-[scrolled=true]/scroll:bg-white/95 group-data-[scrolled=true]/scroll:border-slate-100 group-data-[scrolled=true]/scroll:backdrop-blur-md group-data-[scrolled=true]/scroll:shadow-xs"
       >
         {/* Horizontal Scroll Progress Bar Indicator: Tracks body scroll progress along header top */}
         <div
@@ -307,6 +307,10 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
               <img
                 src="/kenenisa-avatar.jpg"
                 alt="Kenenisa OS"
+                width={44}
+                height={44}
+                decoding="async"
+                fetchPriority="high"
                 className="w-full h-full object-cover aspect-square rounded-full"
                 onError={(e) => {
                   (e.currentTarget as HTMLImageElement).src = '/logo-icon.jpg';
@@ -406,16 +410,16 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       ══════════════════════════════════════════════════════════════════════ */}
       {drawerOpen && (
         <>
-          {/* Heavy Frosted Glass Backdrop Overlay */}
+          {/* Lightweight Frosted Backdrop Overlay for fast mobile open */}
           <div
-            className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md sm:backdrop-blur-lg transition-opacity animate-in fade-in duration-300"
+            className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
 
           {/* Slide-In White Drawer Panel from Right */}
           <aside
-            className="fixed top-0 right-0 bottom-0 w-80 sm:w-96 max-w-[88vw] h-full bg-white z-50 shadow-2xl flex flex-col justify-between p-6 sm:p-7 animate-in slide-in-from-right duration-300 ease-out font-sans text-slate-900"
+            className="fixed top-0 right-0 bottom-0 w-80 sm:w-96 max-w-[88vw] h-dvh bg-white z-50 shadow-2xl flex flex-col justify-between p-6 sm:p-7 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] animate-in slide-in-from-right duration-200 ease-out font-sans text-slate-900"
             aria-label="Slide-Out Navigation Drawer"
           >
             {/* Top Close Button & Brand Header */}
@@ -425,6 +429,10 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                   <img
                     src="/kenenisa-avatar.jpg"
                     alt="Kenenisa OS"
+                    width={36}
+                    height={36}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover aspect-square rounded-full"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/logo-icon.jpg';
@@ -445,7 +453,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
             </div>
 
             {/* Menu Navigation Items with dividers and '+' indicators (Exact match to reference) */}
-            <div className="flex-1 overflow-y-auto py-2 pr-1 space-y-0 [scrollbar-width:thin] [-ms-overflow-style:none]">
+            <div className="flex-1 overflow-y-auto overscroll-contain py-2 pr-1 space-y-0 [scrollbar-width:thin] [-ms-overflow-style:none]">
               {drawerMenuItems.map((item) => {
                 const isActive = isItemActive(item);
                 const isExpanded = expandedItem === item.id;
@@ -541,7 +549,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       ══════════════════════════════════════════════════════════════════════ */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#FE721D] hover:bg-[#e56315] text-white shadow-2xl flex items-center justify-center transition-[opacity,transform] duration-200 transform-gpu hover:scale-110 active:scale-95 cursor-pointer group opacity-0 pointer-events-none translate-y-4 scale-75 group-data-[scrolled=true]/scroll:opacity-100 group-data-[scrolled=true]/scroll:pointer-events-auto group-data-[scrolled=true]/scroll:translate-y-0 group-data-[scrolled=true]/scroll:scale-100"
+        className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-5 sm:bottom-6 sm:right-6 z-40 w-12 h-12 rounded-full bg-[#FE721D] hover:bg-[#e56315] text-white shadow-2xl flex items-center justify-center transition-[opacity,transform] duration-200 transform-gpu hover:scale-110 active:scale-95 cursor-pointer group opacity-0 pointer-events-none translate-y-4 scale-75 group-data-[scrolled=true]/scroll:opacity-100 group-data-[scrolled=true]/scroll:pointer-events-auto group-data-[scrolled=true]/scroll:translate-y-0 group-data-[scrolled=true]/scroll:scale-100"
         title="Back to top"
         aria-label="Scroll to Top"
       >
@@ -590,6 +598,10 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 <img
                   src="/kenenisa-avatar.jpg"
                   alt="Kenenisa OS"
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover aspect-square rounded-full"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).src = '/logo-icon.jpg';
@@ -642,7 +654,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       {contactModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-md transition-opacity"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
             onClick={() => setContactModalOpen(false)}
           />
           <div className="relative bg-white rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl border border-slate-200 z-10 animate-in zoom-in-95 duration-200">
@@ -652,6 +664,10 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                   <img
                     src="/kenenisa-avatar.jpg"
                     alt="Kenenisa Beyan"
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover aspect-square rounded-full"
                     onError={(e) => {
                       (e.currentTarget as HTMLImageElement).src = '/logo-icon.jpg';
@@ -725,10 +741,10 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       {cvModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-md transition-opacity"
+            className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"
             onClick={() => setCvModalOpen(false)}
           />
-          <div className="relative bg-white rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200 z-10 animate-in zoom-in-95 duration-200 font-sans">
+          <div className="relative bg-white rounded-3xl p-6 sm:p-8 max-w-2xl w-full max-h-[90dvh] overscroll-contain overflow-y-auto shadow-2xl border border-slate-200 z-10 animate-in zoom-in-95 duration-200 font-sans">
             <div className="flex justify-between items-start pb-4 border-b border-slate-100 mb-6">
               <div>
                 <span className="text-[10px] font-black uppercase text-[#20B5D6] tracking-widest">
