@@ -236,7 +236,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
             {/* Ready Work */}
             <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300 group">
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:bg-blue-500/25 transition-all duration-300" />
-              <div className="absolute top-0 left-6 right-6 h-[2.5px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)] pointer-events-none group-hover:left-2 group-hover:right-2 transition-all duration-300" />
+              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 
                 <div className="flex items-center justify-between">
@@ -262,7 +262,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
             {/* In Progress */}
             <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-indigo-500 via-purple-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 group">
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-indigo-500/15 blur-lg pointer-events-none group-hover:bg-indigo-500/25 transition-all duration-300" />
-              <div className="absolute top-0 left-6 right-6 h-[2.5px] bg-gradient-to-r from-transparent via-purple-400 to-transparent rounded-full shadow-[0_0_8px_rgba(192,132,252,0.7)] pointer-events-none group-hover:left-2 group-hover:right-2 transition-all duration-300" />
+              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-purple-400 to-transparent rounded-full shadow-[0_0_8px_rgba(192,132,252,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 
                 <div className="flex items-center justify-between">
@@ -288,7 +288,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
             {/* Blocked Work */}
             <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-rose-500 via-rose-300/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 transition-all duration-300 group">
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-rose-500/15 blur-lg pointer-events-none group-hover:bg-rose-500/25 transition-all duration-300" />
-              <div className="absolute top-0 left-6 right-6 h-[2.5px] bg-gradient-to-r from-transparent via-rose-500 to-transparent rounded-full shadow-[0_0_8px_rgba(244,63,94,0.7)] pointer-events-none group-hover:left-2 group-hover:right-2 transition-all duration-300" />
+              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-rose-500 to-transparent rounded-full shadow-[0_0_8px_rgba(244,63,94,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 
                 <div className="flex items-center justify-between">
@@ -318,7 +318,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
             {/* Completed */}
             <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 transition-all duration-300 group">
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-emerald-500/15 blur-lg pointer-events-none group-hover:bg-emerald-500/25 transition-all duration-300" />
-              <div className="absolute top-0 left-6 right-6 h-[2.5px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent rounded-full shadow-[0_0_8px_rgba(52,211,153,0.7)] pointer-events-none group-hover:left-2 group-hover:right-2 transition-all duration-300" />
+              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent rounded-full shadow-[0_0_8px_rgba(52,211,153,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                 
                 <div className="flex items-center justify-between">

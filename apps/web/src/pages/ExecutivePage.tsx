@@ -228,7 +228,7 @@ export const ExecutivePage: React.FC = () => {
                     className="relative group p-[2px] rounded-3xl bg-gradient-to-b from-blue-500 via-indigo-400/40 to-slate-200/60 shadow-xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden"
                   >
                     <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:bg-blue-500/25 transition-all duration-300" />
-                    <div className="absolute top-0 left-6 right-6 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full pointer-events-none group-hover:left-2 group-hover:right-2 transition-all duration-300" />
+                    <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                     <div className="relative w-full h-full bg-white/95 backdrop-blur-xl rounded-[22px] p-4 sm:p-5 space-y-4 flex flex-col justify-between overflow-hidden shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                       <div className="space-y-2.5">
                         <div className="flex items-start justify-between gap-2">
