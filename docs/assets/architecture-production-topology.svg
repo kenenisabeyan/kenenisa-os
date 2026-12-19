@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 270" width="1200" height="270" role="img" aria-label="KENENISA OS Production SRE Health Probes and Lifecycle Architecture">
+  <defs>
+    <linearGradient id="prBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="prClip">
+      <rect width="1200" height="270" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#prClip)">
+    <rect width="1200" height="270" fill="url(#prBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="268.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      PRODUCTION SRE ARCHITECTURE — CONFIG FAIL-FAST, HEALTH PROBES &amp; GRACEFUL LIFECYCLE
+    </text>
+    <text x="1156" y="34" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#4ADE80">
+      10s Bounded Shutdown • Zero Silent Boot Drift
+    </text>
+
+    <!-- 4 horizontal blocks (width 260, gap 24 => 44, 328, 612, 896 -> end 1156) -->
+    <!-- Block 1: Boot Config -->
+    <g transform="translate(44, 56)">
+      <rect width="260" height="178" rx="14" fill="#0B1324" stroke="#3AB1EC" stroke-width="1.4" />
+      <rect width="260" height="32" rx="14" fill="#3AB1EC" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#7DD3FC">01 BOOT GUARD (CONFIG)</text>
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Zod Env Validation</text>
+      <text x="16" y="78" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Validates PORT, CORS, AI &amp; DB</text>
+      <text x="16" y="96" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Fails fast before listen()</text>
+      <text x="16" y="114" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Prod local-DB safety warn</text>
+      <text x="16" y="148" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#38BDF8">apps/api/src/config/index.ts</text>
+    </g>
+
+    <!-- Block 2: Runtime Probes -->
+    <g transform="translate(328, 56)">
+      <rect width="260" height="178" rx="14" fill="#0B1324" stroke="#22C55E" stroke-width="1.4" />
+      <rect width="260" height="32" rx="14" fill="#22C55E" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#86EFAC">02 LIVENESS &amp; READY</text>
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">3 Health Probe Tiers</text>
+      <text x="16" y="78" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• /health (limiter skipped)</text>
+      <text x="16" y="96" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• /live (event-loop alive)</text>
+      <text x="16" y="114" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• /ready (2s SQL SELECT 1 race)</text>
+      <text x="16" y="148" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#4ADE80">Heap Check (&lt;1GB) + Uptime</text>
+    </g>
+
+    <!-- Block 3: Ops CLI -->
+    <g transform="translate(612, 56)">
+      <rect width="260" height="178" rx="14" fill="#0B1324" stroke="#6366F1" stroke-width="1.4" />
+      <rect width="260" height="32" rx="14" fill="#6366F1" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#A5B4FC">03 OPS CLI SCRIPTS</text>
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Administrative Tooling</text>
+      <text x="16" y="78" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• create-owner.ts (TX 45s)</text>
+      <text x="16" y="96" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• cleanup-sessions.ts purge</text>
+      <text x="16" y="114" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• check-db.ts table/mig check</text>
+      <text x="16" y="148" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#818CF8">apps/api/src/scripts/</text>
+    </g>
+
+    <!-- Block 4: Shutdown & Recovery -->
+    <g transform="translate(896, 56)">
+      <rect width="260" height="178" rx="14" fill="#0B1324" stroke="#FF5A00" stroke-width="1.4" />
+      <rect width="260" height="32" rx="14" fill="#FF5A00" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FDBA74">04 GRACEFUL SHUTDOWN</text>
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">Bounded Signal Handler</text>
+      <text x="16" y="78" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Traps SIGTERM &amp; SIGINT</text>
+      <text x="16" y="96" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• Drains HTTP + prisma.$disconnect</text>
+      <text x="16" y="114" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">• 10s force-exit safety watchdog</text>
+      <text x="16" y="148" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#FB923C">uncaughtException Safe Drain</text>
+    </g>
+  </g>
+</svg>

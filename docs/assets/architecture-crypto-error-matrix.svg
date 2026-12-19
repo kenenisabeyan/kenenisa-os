@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="KENENISA OS Cryptographic Defense and Error Normalization Matrix">
+  <defs>
+    <linearGradient id="crBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B14" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <clipPath id="crClip">
+      <rect width="1200" height="280" rx="18" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#crClip)">
+    <rect width="1200" height="280" fill="url(#crBg)" />
+    <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="17.5" fill="none" stroke="#1E293B" stroke-width="1.5" />
+
+    <text x="44" y="34" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#94A3B8" letter-spacing="1.2">
+      CRYPTOGRAPHIC PRIMITIVES &amp; STANDARDIZED ERROR TAXONOMY (APPS/API/SRC/UTILS)
+    </text>
+    <text x="1156" y="34" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#C084FC">
+      Zero Plaintext Secrets • Uniform Error Envelopes
+    </text>
+
+    <!-- Left Section: Cryptography (3 cards stacked or 2 columns) -->
+    <!-- Card 1: Argon2id + Session -->
+    <g transform="translate(44, 56)">
+      <rect width="352" height="194" rx="14" fill="#0B1324" stroke="#8B5CF6" stroke-width="1.4" />
+      <rect width="352" height="32" rx="14" fill="#8B5CF6" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#C4B5FD">AUTH CRYPTO (PASSWORD &amp; SESSION)</text>
+
+      <rect x="14" y="46" width="324" height="62" rx="9" fill="#111C33" stroke="#1E293B" />
+      <text x="26" y="67" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">Argon2id Password Hashing</text>
+      <text x="26" y="85" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">64 MB RAM (65536) • 3 Iterations • P=1</text>
+      <text x="26" y="100" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#A78BFA">crypto.ts / password.ts</text>
+
+      <rect x="14" y="118" width="324" height="62" rx="9" fill="#111C33" stroke="#1E293B" />
+      <text x="26" y="139" font-family="'Inter', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">256-Bit CSPRNG + SHA-256 Cookie</text>
+      <text x="26" y="157" font-family="'Inter', sans-serif" font-size="11" fill="#94A3B8">randomBytes(32) → HttpOnly + SHA-256 DB</text>
+      <text x="26" y="172" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#7DD3FC">cookies.ts • 7-Day TTL • Cross-Origin Safe</text>
+    </g>
+
+    <!-- Middle Card: AES-256-GCM Credential Vault -->
+    <g transform="translate(424, 56)">
+      <rect width="340" height="194" rx="14" fill="#0B1324" stroke="#3AB1EC" stroke-width="1.4" />
+      <rect width="340" height="32" rx="14" fill="#3AB1EC" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#7DD3FC">INTEGRATION VAULT (ENCRYPTION.TS)</text>
+
+      <text x="16" y="58" font-family="'Inter', sans-serif" font-size="14" font-weight="700" fill="#F8FAFC">AES-256-GCM Authenticated Cipher</text>
+      <text x="16" y="80" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• 96-bit Random IV per secret</text>
+      <text x="16" y="99" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• SHA-256 derived 32-byte Master Key</text>
+      <text x="16" y="118" font-family="'Inter', sans-serif" font-size="11.5" fill="#94A3B8">• AuthTag tamper verification on decrypt</text>
+
+      <rect x="16" y="136" width="308" height="44" rx="8" fill="#111C33" stroke="#1E293B" />
+      <text x="28" y="155" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#38BDF8">Format: ${ivHex}:${cipher}:${authTag}</text>
+      <text x="28" y="171" font-family="'Inter', sans-serif" font-size="10.5" fill="#94A3B8">Protects GitHub / Google OAuth Tokens</text>
+    </g>
+
+    <!-- Right Card: Error Taxonomy & Response Envelope -->
+    <g transform="translate(792, 56)">
+      <rect width="364" height="194" rx="14" fill="#0B1324" stroke="#FF5A00" stroke-width="1.4" />
+      <rect width="364" height="32" rx="14" fill="#FF5A00" fill-opacity="0.16" />
+      <text x="16" y="21" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FDBA74">ERROR NORMALIZATION &amp; ENVELOPES</text>
+
+      <text x="16" y="56" font-family="'Inter', sans-serif" font-size="13.5" font-weight="700" fill="#F8FAFC">AppError + Prisma Code Mapper</text>
+      <text x="16" y="78" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#FCA5A5">400 BadRequest   • P2003 → 400 RefErr</text>
+      <text x="16" y="96" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#FDBA74">401/403 Auth/RBAC • P2025 → 404 NotFound</text>
+      <text x="16" y="114" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#FDE047">409 Conflict     • P2002 → 409 Unique</text>
+      <text x="16" y="132" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10.5" fill="#93C5FD">422 Zod Validate • 429 RateLimit</text>
+
+      <rect x="16" y="146" width="332" height="34" rx="8" fill="#111C33" stroke="#1E293B" />
+      <text x="26" y="167" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="10" fill="#86EFAC">sendSuccess / sendError → meta{requestId, path}</text>
+    </g>
+  </g>
+</svg>

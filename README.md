@@ -148,6 +148,18 @@ Task Execution (Task DAG + NBA)
 
 <br />
 
+<div align="center">
+  <img src="./docs/assets/architecture-crypto-error-matrix.svg" alt="Cryptographic Primitives and Error Normalization Matrix" width="100%" />
+</div>
+
+<br />
+
+<div align="center">
+  <img src="./docs/assets/architecture-production-topology.svg" alt="Production SRE Health Probes and Lifecycle Architecture" width="100%" />
+</div>
+
+<br />
+
 ```mermaid
 flowchart LR
     User([👤 Owner / Engineer]) -->|HttpOnly Cookie / CORS| WebUI["🖥️ React 19 SPA<br/>Vite + Tailwind + Router v7"]
@@ -398,16 +410,23 @@ npm run format:check               # Verifies Prettier formatting consistency
 | :--- | :--- | :--- |
 | **`apps/api`** | Express Modular Monolith • 21 Domain Modules • Neon Retry &amp; `Server-Timing` | [Backend README](./apps/api/README.md) |
 | &nbsp;&nbsp;↳ `prisma/` | 46 Prisma Models • 30 Enums • Migrations &amp; Seeding | [Schema README](./apps/api/prisma/README.md) |
+| &nbsp;&nbsp;↳ `src/config/` | Boot-Time Zod Env Schema &amp; Auth Cookie Policy | [Config README](./apps/api/src/config/README.md) |
 | &nbsp;&nbsp;↳ `src/lib/` | Prisma `3x` Cold-Start Retry • `hrtime.bigint()` Profiler &amp; Pino | [Infra Lib README](./apps/api/src/lib/README.md) |
+| &nbsp;&nbsp;↳ `src/utils/` | Argon2id • `AES-256-GCM` Vault • SHA-256 Tokens • `AppError` | [Utils Crypto README](./apps/api/src/utils/README.md) |
 | &nbsp;&nbsp;↳ `src/services/` | Secret-Redacting `AuditLog`, `/ready` DB Timeout Probe &amp; DTOs | [Services README](./apps/api/src/services/README.md) |
+| &nbsp;&nbsp;↳ `src/scripts/` | Owner Bootstrap, Session Purge, DB Introspection &amp; Migrations | [Scripts CLI README](./apps/api/src/scripts/README.md) |
 | &nbsp;&nbsp;↳ `src/middleware/` | Helmet, CORS, 3-Tier Rate Limits, `AsyncLocalStorage`, Auth &amp; Zod | [Middleware README](./apps/api/src/middleware/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/workstreams/` | `Workstream → Goal → Project → Milestone` Hierarchy &amp; Reordering | [Workstreams README](./apps/api/src/domain/workstreams/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/auth/` | Argon2id • 256-Bit SHA-256 Sessions • Recovery &amp; Audit Logs | [Auth README](./apps/api/src/domain/auth/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/dashboard/` | Command Center Aggregator &amp; 100-Pt Deterministic NBA Engine | [Dashboard README](./apps/api/src/domain/dashboard/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/tasks/` | 5-Level Subtasks • Cycle-Safe DAG Validation &amp; Cascade Rollups | [Tasks DAG README](./apps/api/src/domain/tasks/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/planning/` | 4-Horizon Plans (`Year → Day`) • Conflict-Free TimeBlocks &amp; Capacity | [Planning README](./apps/api/src/domain/planning/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/results/` | Multi-Horizon Insights &amp; 3-Sheet `ExcelJS` `.xlsx` Export | [Results README](./apps/api/src/domain/results/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/analytics/` | 17 Live Aggregation Endpoints Across Velocity, Risk &amp; Career | [Analytics README](./apps/api/src/domain/analytics/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/academics/` | ASTU 5th-Year Semesters, Courses, Exams &amp; Comprehension Depth | [Academics README](./apps/api/src/domain/academics/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/graduation/` | ASTU 5th-Year Academic &amp; Individual/Group Capstone Engine | [Graduation README](./apps/api/src/domain/graduation/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/learning/` | Learning Tracks &amp; 5-Tier Capability Matrix (`BEGINNER → EXPERT`) | [Learning README](./apps/api/src/domain/learning/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/evidence/` | 16 Proof-of-Work Artifact Types &amp; Weekly Retro Context Loop | [Evidence README](./apps/api/src/domain/evidence/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/opportunities/` | 13-Stage Career/Freelance CRM Linked to Portfolio Evidence | [Opportunities README](./apps/api/src/domain/opportunities/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/graduation/` | ASTU 5th-Year Academic &amp; Individual/Group Capstone Engine | [Graduation README](./apps/api/src/domain/graduation/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/users/` | `OWNER` / `ADMIN` / `USER` RBAC • Atomic Provisioning &amp; Audit | [Users RBAC README](./apps/api/src/domain/users/README.md) |

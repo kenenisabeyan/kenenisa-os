@@ -75,21 +75,27 @@ npm run lint --workspace=@kenenisa-os/api
 | Path | Role | Documentation |
 | :--- | :--- | :--- |
 | `src/domain/` | 21 domain slices (controllers, services, routes, AI core) | [`src/domain/README.md`](./src/domain/README.md) |
+| `src/domain/workstreams/` | `Workstream → Goal → Project → Milestone` Hierarchy | [`workstreams/README.md`](./src/domain/workstreams/README.md) |
 | `src/domain/auth/` | Argon2id, SHA-256 Sessions, Recovery &amp; Audit Logs | [`auth/README.md`](./src/domain/auth/README.md) |
 | `src/domain/dashboard/` | Command Center &amp; 100-Pt Deterministic NBA Engine | [`dashboard/README.md`](./src/domain/dashboard/README.md) |
 | `src/domain/tasks/` | 5-Level Tasks, Cycle-Safe DAGs &amp; Cascade Hooks | [`tasks/README.md`](./src/domain/tasks/README.md) |
 | `src/domain/planning/` | 4-Horizon Plans, TimeBlocks &amp; Capacity Math | [`planning/README.md`](./src/domain/planning/README.md) |
 | `src/domain/results/` | Multi-Horizon Analytics &amp; 3-Sheet ExcelJS `.xlsx` | [`results/README.md`](./src/domain/results/README.md) |
 | `src/domain/analytics/` | 17 Live Velocity, Capacity, Risk &amp; Growth Endpoints | [`analytics/README.md`](./src/domain/analytics/README.md) |
-| `src/domain/learning/` | Learning Tracks &amp; 5-Tier Skill Matrix | [`learning/README.md`](./src/domain/learning/README.md) |
-| `src/domain/opportunities/` | 13-Stage Career &amp; Freelance CRM Pipeline | [`opportunities/README.md`](./src/domain/opportunities/README.md) |
+| `src/domain/academics/` | ASTU Semesters, Courses, Exams &amp; Syllabus Depth | [`academics/README.md`](./src/domain/academics/README.md) |
 | `src/domain/graduation/` | ASTU 5th-Year Academics &amp; Capstone Readiness | [`graduation/README.md`](./src/domain/graduation/README.md) |
+| `src/domain/learning/` | Learning Tracks &amp; 5-Tier Skill Matrix | [`learning/README.md`](./src/domain/learning/README.md) |
+| `src/domain/evidence/` | 16 Artifact Types &amp; Weekly Retro Context Loop | [`evidence/README.md`](./src/domain/evidence/README.md) |
+| `src/domain/opportunities/` | 13-Stage Career &amp; Freelance CRM Pipeline | [`opportunities/README.md`](./src/domain/opportunities/README.md) |
 | `src/domain/users/` | `OWNER`/`ADMIN`/`USER` RBAC Governance &amp; Provisioning | [`users/README.md`](./src/domain/users/README.md) |
 | `src/domain/intelligence/` | AI Context Builder, Gemini/OpenAI/Grounded &amp; Two-Phase safety | [`intelligence/README.md`](./src/domain/intelligence/README.md) |
 | `src/domain/integration/` | Bidirectional state cascades &amp; external sync adapters | [`integration/README.md`](./src/domain/integration/README.md) |
 | `src/domain/automation/` | `DomainEventBus` &amp; loop-guarded automation rule engine | [`automation/README.md`](./src/domain/automation/README.md) |
+| `src/config/` | Boot-Time Zod Env Guard &amp; Auth Cookie Policy | [`src/config/README.md`](./src/config/README.md) |
 | `src/lib/` | Prisma Cold-Start Retry, `AsyncLocalStorage` Profiler &amp; Pino | [`src/lib/README.md`](./src/lib/README.md) |
+| `src/utils/` | Argon2id, `AES-256-GCM` Vault, `AppError` &amp; JSON Envelopes | [`src/utils/README.md`](./src/utils/README.md) |
 | `src/services/` | Audit Secret Redaction, `/ready` Probe &amp; DTOs | [`src/services/README.md`](./src/services/README.md) |
+| `src/scripts/` | Owner Bootstrap, Session Purge &amp; DB Introspection CLI | [`src/scripts/README.md`](./src/scripts/README.md) |
 | `src/repositories/` | Encapsulated Prisma data-access rules &amp; patterns | [`src/repositories/README.md`](./src/repositories/README.md) |
 | `src/schemas/` | Endpoint-specific Zod validators | [`src/schemas/README.md`](./src/schemas/README.md) |
 | `src/middleware/` | Security headers, 3 rate-limiters, `Server-Timing`, Auth &amp; Zod guard | [`middleware/README.md`](./src/middleware/README.md) |
