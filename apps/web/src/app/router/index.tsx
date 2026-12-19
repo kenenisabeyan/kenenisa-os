@@ -14,9 +14,9 @@ const CHUNK_RELOAD_KEY = 'kenenisa-os-chunk-reload';
 /**
  * Wraps dynamic route imports so stale hashed chunks after a new deployment automatically recover once via reload.
  */
-function lazyWithRetry<TProps = Record<string, never>>(
-  factory: () => Promise<{ default: React.ComponentType<TProps> }>,
-): React.LazyExoticComponent<React.ComponentType<TProps>> {
+function lazyWithRetry(
+  factory: () => Promise<{ default: React.ComponentType }>,
+): React.LazyExoticComponent<React.ComponentType> {
   return lazy(async () => {
     try {
       const mod = await factory();
@@ -37,7 +37,7 @@ function lazyWithRetry<TProps = Record<string, never>>(
         if (isChunkError && reloadedFor !== currentPath) {
           window.sessionStorage.setItem(CHUNK_RELOAD_KEY, currentPath);
           window.location.reload();
-          return new Promise<{ default: React.ComponentType<TProps> }>(() => {});
+          return new Promise<{ default: React.ComponentType }>(() => {});
         }
       }
       throw error;
