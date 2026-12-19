@@ -175,7 +175,7 @@ export const HomePage: React.FC = () => {
           {/* 3 Metric Cards with Cybernetic Gradient Perimeter: always in one row */}
           <div id="metrics" className="grid grid-cols-3 gap-2 xs:gap-3.5 sm:gap-6 max-w-4xl mx-auto pt-4">
             {/* Metric 1 */}
-            <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal-left delay-150">
+            <div data-spotlight="true" className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal-left delay-150">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-6 sm:inset-x-8 h-[2.5px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-10 pointer-events-none" />
 
@@ -188,7 +188,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Metric 2 */}
-            <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-md shadow-orange-500/10 hover:shadow-xl hover:shadow-orange-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal delay-225">
+            <div data-spotlight="true" className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-md shadow-orange-500/10 hover:shadow-xl hover:shadow-orange-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal delay-225">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#FE721D]/20 blur-lg pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-6 sm:inset-x-8 h-[2.5px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-10 pointer-events-none" />
 
@@ -201,7 +201,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Metric 3 */}
-            <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-teal-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal-right delay-300">
+            <div data-spotlight="true" className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-teal-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal-right delay-300">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-6 sm:inset-x-8 h-[2.5px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-10 pointer-events-none" />
 
@@ -221,7 +221,7 @@ export const HomePage: React.FC = () => {
               {/* Step 1 */}
               <Link
                 to="/app/workstreams"
-                className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-75"
+                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-75"
               >
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
@@ -245,7 +245,7 @@ export const HomePage: React.FC = () => {
               {/* Step 2 */}
               <Link
                 to="/app/goals"
-                className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-150"
+                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-150"
               >
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
@@ -270,7 +270,7 @@ export const HomePage: React.FC = () => {
               {/* Step 3 */}
               <Link
                 to="/app/projects"
-                className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-225"
+                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-225"
               >
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
@@ -294,7 +294,7 @@ export const HomePage: React.FC = () => {
               {/* Step 4 */}
               <Link
                 to="/app/tasks"
-                className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-300"
+                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-300"
               >
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
@@ -318,7 +318,7 @@ export const HomePage: React.FC = () => {
               {/* Step 5 */}
               <Link
                 to="/app/evidence"
-                className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-375"
+                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-375"
               >
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
@@ -342,7 +342,7 @@ export const HomePage: React.FC = () => {
               {/* Step 6 */}
               <Link
                 to="/app/reviews"
-                className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-450"
+                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-450"
               >
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
@@ -366,7 +366,7 @@ export const HomePage: React.FC = () => {
               {/* Step 7 */}
               <Link
                 to="/app/career"
-                className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-box-lift overflow-clip col-span-2 sm:col-span-1 lg:col-span-1 scroll-reveal delay-500"
+                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-box-lift overflow-clip col-span-2 sm:col-span-1 lg:col-span-1 scroll-reveal delay-500"
               >
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
@@ -638,7 +638,7 @@ export const HomePage: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             {/* Deterministic Next Best Action Card */}
-            <div className="relative bg-gradient-to-br from-cyan-50/70 via-sky-50/50 to-blue-50/60 rounded-3xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 overflow-hidden group scroll-reveal-left delay-100">
+            <div data-spotlight="true" className="relative bg-gradient-to-br from-cyan-50/70 via-sky-50/50 to-blue-50/60 rounded-3xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 overflow-clip group scroll-reveal-left delay-100">
               {/* Ambient Background Glow */}
               <div className="absolute -top-24 -right-24 w-64 h-64 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
 
@@ -695,7 +695,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* AI Advisory Layer Card */}
-            <div className="relative bg-gradient-to-br from-purple-50/70 via-fuchsia-50/50 to-indigo-50/60 rounded-3xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 overflow-hidden group scroll-reveal-right delay-200">
+            <div data-spotlight="true" className="relative bg-gradient-to-br from-purple-50/70 via-fuchsia-50/50 to-indigo-50/60 rounded-3xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 overflow-clip group scroll-reveal-right delay-200">
               {/* Ambient Background Glow */}
               <div className="absolute -top-24 -right-24 w-64 h-64 bg-purple-400/15 rounded-full blur-3xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
 
@@ -772,7 +772,7 @@ export const HomePage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {/* Card 1: Students */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-purple-500 via-indigo-400/50 to-slate-200/60 shadow-lg shadow-purple-500/10 hover:shadow-2xl hover:shadow-purple-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-100">
+            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-purple-500 via-indigo-400/50 to-slate-200/60 shadow-lg shadow-purple-500/10 hover:shadow-2xl hover:shadow-purple-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-100">
               {/* Top Volumetric Glow Orb */}
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-purple-500/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               {/* Top Luminous Laser Beam */}
@@ -800,7 +800,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Card 2: Engineers */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-200">
+            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-200">
               {/* Top Volumetric Glow Orb */}
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-opacity duration-500" />
               {/* Top Luminous Laser Beam */}
@@ -828,7 +828,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Card 3: Builders */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-600 via-indigo-400/50 to-slate-200/60 shadow-lg shadow-blue-500/10 hover:shadow-2xl hover:shadow-blue-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-300">
+            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-600 via-indigo-400/50 to-slate-200/60 shadow-lg shadow-blue-500/10 hover:shadow-2xl hover:shadow-blue-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-300">
               {/* Top Volumetric Glow Orb */}
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-blue-500/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               {/* Top Luminous Laser Beam */}
@@ -856,7 +856,7 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Card 4: Career Growth */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-amber-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-400">
+            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-amber-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-400">
               {/* Top Volumetric Glow Orb */}
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:bg-[#FE721D]/40 transition-opacity duration-500" />
               {/* Top Luminous Laser Beam */}

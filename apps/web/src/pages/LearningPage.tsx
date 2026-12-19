@@ -606,7 +606,7 @@ export function LearningPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-white border border-slate-200/90 rounded-2xl p-5 space-y-4 hover:border-cyan-200 hover:shadow-md hover:-translate-y-0.5 scroll-box-lift flex flex-col justify-between shadow-xs conic-beam-ring"
+              data-spotlight="true" className="bg-white border border-slate-200/90 rounded-2xl p-5 space-y-4 hover:border-cyan-200 hover:shadow-md hover:-translate-y-0.5 scroll-box-lift flex flex-col justify-between shadow-xs conic-beam-ring"
             >
               <div>
                 <div className="flex justify-between items-start gap-2">

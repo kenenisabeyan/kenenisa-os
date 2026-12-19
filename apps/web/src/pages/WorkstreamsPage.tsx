@@ -186,7 +186,7 @@ export const WorkstreamsPage: React.FC = () => {
           {workstreams.map((ws) => (
             <div
               key={ws.id}
-              className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 hover:border-slate-300 hover:-translate-y-0.5 hover:shadow-md scroll-box-lift flex flex-col justify-between space-y-4 shadow-xs conic-beam-ring"
+              data-spotlight="true" className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 hover:border-slate-300 hover:-translate-y-0.5 hover:shadow-md scroll-box-lift flex flex-col justify-between space-y-4 shadow-xs conic-beam-ring"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">

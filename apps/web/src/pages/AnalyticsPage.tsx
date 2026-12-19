@@ -284,7 +284,7 @@ export const AnalyticsPage: React.FC = () => {
           {/* Top KPI Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 stagger-children">
             {/* Tasks Done */}
-            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -304,7 +304,7 @@ export const AnalyticsPage: React.FC = () => {
             </div>
 
             {/* Capacity */}
-            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-emerald-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent rounded-full shadow-[0_0_8px_rgba(52,211,153,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -326,7 +326,7 @@ export const AnalyticsPage: React.FC = () => {
             </div>
 
             {/* Learning */}
-            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-purple-500 via-indigo-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-purple-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-purple-500 via-indigo-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-purple-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-purple-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-purple-400 to-transparent rounded-full shadow-[0_0_8px_rgba(192,132,252,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -345,7 +345,7 @@ export const AnalyticsPage: React.FC = () => {
             </div>
 
             {/* Evidence */}
-            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-amber-500 via-orange-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-amber-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-amber-500 via-orange-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-amber-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-amber-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-amber-400 to-transparent rounded-full shadow-[0_0_8px_rgba(251,191,36,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -362,7 +362,7 @@ export const AnalyticsPage: React.FC = () => {
             </div>
 
             {/* Projects */}
-            <div className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-indigo-500 via-blue-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-indigo-500 via-blue-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-indigo-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-blue-400 to-transparent rounded-full shadow-[0_0_8px_rgba(96,165,250,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -379,7 +379,7 @@ export const AnalyticsPage: React.FC = () => {
             </div>
 
             {/* Overdue */}
-            <div className={`relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b ${overview.execution.overdueTasks > 0 ? 'from-rose-500 via-rose-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0`}>
+            <div data-spotlight="true" className={`relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b ${overview.execution.overdueTasks > 0 ? 'from-rose-500 via-rose-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0`}>
               <div className={`absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 ${overview.execution.overdueTasks > 0 ? 'bg-rose-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300`} />
               <div className={`absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent ${overview.execution.overdueTasks > 0 ? 'via-rose-500' : 'via-slate-400'} to-transparent rounded-full shadow-[0_0_8px_rgba(244,63,94,0.7)] pointer-events-none laser-beam-sweep`} />
               <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -422,7 +422,7 @@ export const AnalyticsPage: React.FC = () => {
 
           {/* TAB 1: OVERVIEW & TRENDS */}
           {activeTab === 'overview' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               {/* Deterministic Performance & Focus Index Card */}
               <div className="bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-white border border-blue-200/90 rounded-2xl p-5 space-y-4 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-100 pb-3">
@@ -601,7 +601,7 @@ export const AnalyticsPage: React.FC = () => {
 
           {/* TAB 2: PROJECTS & GOALS */}
           {activeTab === 'projects' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               {/* Projects Table */}
               <div className="bg-white border border-slate-200/90 p-5 rounded-2xl space-y-4 shadow-xs">
                 <h3 className="text-sm font-semibold text-slate-900">Projects Analytics</h3>
@@ -609,7 +609,7 @@ export const AnalyticsPage: React.FC = () => {
                   <p className="text-xs text-slate-500 py-4">No active or completed projects.</p>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full text-left text-xs table-smooth-rows">
                       <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                         <tr>
                           <th className="py-2.5 px-3">Project</th>
@@ -656,7 +656,7 @@ export const AnalyticsPage: React.FC = () => {
                   <p className="text-xs text-slate-500 py-4">No strategic goals created.</p>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full text-left text-xs table-smooth-rows">
                       <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                         <tr>
                           <th className="py-2.5 px-3">Goal</th>
@@ -698,11 +698,11 @@ export const AnalyticsPage: React.FC = () => {
 
           {/* TAB 3: WORKSTREAMS */}
           {activeTab === 'workstreams' && (
-            <div className="bg-white border border-slate-200/90 p-5 rounded-2xl space-y-4 shadow-xs">
+            <div className="bg-white border border-slate-200/90 p-5 rounded-2xl space-y-4 shadow-xs tab-panel-enter">
               <h3 className="text-sm font-semibold text-slate-900">Workstream Resource & Output Allocation</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 stagger-children">
                 {workstreams.map((w) => (
-                  <div key={w.workstreamId} className="bg-slate-50 border border-slate-200 p-4 rounded-xl space-y-3">
+                  <div key={w.workstreamId} data-spotlight="true" className="bg-slate-50 border border-slate-200 p-4 rounded-xl space-y-3 scroll-box-lift hover:-translate-y-0.5 hover:border-blue-200">
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-slate-900 text-sm">{w.name}</span>
                       <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
@@ -737,7 +737,7 @@ export const AnalyticsPage: React.FC = () => {
 
           {/* TAB 4: LEARNING & SKILLS */}
           {activeTab === 'learning' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               {/* Learning & Evidence Summary Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="bg-white border border-slate-200/90 p-4 rounded-xl space-y-2 shadow-xs">
@@ -805,7 +805,7 @@ export const AnalyticsPage: React.FC = () => {
                   <p className="text-xs text-slate-500 py-4">No skills registered.</p>
                 ) : (
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left text-xs">
+                    <table className="w-full text-left text-xs table-smooth-rows">
                       <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                         <tr>
                           <th className="py-2.5 px-3">Skill</th>
@@ -843,13 +843,13 @@ export const AnalyticsPage: React.FC = () => {
 
           {/* TAB 5: WEEKLY HISTORY */}
           {activeTab === 'history' && (
-            <div className="bg-white border border-slate-200/90 p-5 rounded-2xl space-y-4 shadow-xs">
+            <div className="bg-white border border-slate-200/90 p-5 rounded-2xl space-y-4 shadow-xs tab-panel-enter">
               <h3 className="text-sm font-semibold text-slate-900">Historical Weekly Operating Snapshots</h3>
               {history.length === 0 ? (
                 <p className="text-xs text-slate-500 py-4">No historical weekly plans found.</p>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full text-left text-xs table-smooth-rows">
                     <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
                       <tr>
                         <th className="py-2.5 px-3">Week</th>

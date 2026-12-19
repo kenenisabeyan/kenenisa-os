@@ -420,7 +420,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                   key={link.label}
                   type="button"
                   onClick={() => setContactModalOpen(true)}
-                  className={`text-xs font-bold tracking-widest uppercase transition-colors cursor-pointer ${
+                  className={`link-underline-sweep py-1 text-xs font-bold tracking-widest uppercase transition-gpu-text cursor-pointer ${
                     contactModalOpen
                       ? 'text-[#20B5D6] font-black'
                       : 'text-slate-800 hover:text-[#FE721D]'
@@ -441,7 +441,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                 key={link.path}
                 href={link.path!}
                 onClick={(e) => scrollToTarget(link.path!, e)}
-                className={`text-xs font-bold tracking-widest uppercase transition-colors cursor-pointer ${
+                className={`link-underline-sweep py-1 text-xs font-bold tracking-widest uppercase transition-gpu-text cursor-pointer ${
                   isActive
                     ? 'text-[#20B5D6] font-black'
                     : 'text-slate-800 hover:text-[#FE721D]'
@@ -767,19 +767,19 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
             <div className="space-y-3">
               <span className="text-[10px] font-black uppercase text-[#20B5D6] tracking-widest">Navigation</span>
               <ul className="space-y-2">
-                <li><a href="/" onClick={(e) => scrollToTarget('/', e)} className="hover:text-[#FE721D] transition-colors cursor-pointer">Home</a></li>
-                <li><a href="/about" onClick={(e) => scrollToTarget('/about', e)} className="hover:text-[#FE721D] transition-colors cursor-pointer">About</a></li>
-                <li><a href="/capabilities" onClick={(e) => scrollToTarget('/capabilities', e)} className="hover:text-[#FE721D] transition-colors cursor-pointer">Capabilities</a></li>
-                <li><a href="/how-it-works" onClick={(e) => scrollToTarget('/how-it-works', e)} className="hover:text-[#FE721D] transition-colors cursor-pointer">How It Works</a></li>
+                <li><a href="/" onClick={(e) => scrollToTarget('/', e)} className="inline-block link-underline-sweep hover:text-[#FE721D] transition-gpu-text cursor-pointer">Home</a></li>
+                <li><a href="/about" onClick={(e) => scrollToTarget('/about', e)} className="inline-block link-underline-sweep hover:text-[#FE721D] transition-gpu-text cursor-pointer">About</a></li>
+                <li><a href="/capabilities" onClick={(e) => scrollToTarget('/capabilities', e)} className="inline-block link-underline-sweep hover:text-[#FE721D] transition-gpu-text cursor-pointer">Capabilities</a></li>
+                <li><a href="/how-it-works" onClick={(e) => scrollToTarget('/how-it-works', e)} className="inline-block link-underline-sweep hover:text-[#FE721D] transition-gpu-text cursor-pointer">How It Works</a></li>
               </ul>
             </div>
 
             <div className="space-y-3">
               <span className="text-[10px] font-black uppercase text-[#20B5D6] tracking-widest">Connect</span>
               <ul className="space-y-2">
-                <li><a href="mailto:beyankenenisa@gmail.com" className="hover:text-[#FE721D] transition-colors">beyankenenisa@gmail.com</a></li>
-                <li><button onClick={() => setCvModalOpen(true)} className="hover:text-[#FE721D] transition-colors text-left">View CV Resume</button></li>
-                <li><Link to="/login" className="hover:text-[#FE721D] transition-colors">Sign In</Link></li>
+                <li><a href="mailto:beyankenenisa@gmail.com" className="inline-block link-underline-sweep hover:text-[#FE721D] transition-gpu-text">beyankenenisa@gmail.com</a></li>
+                <li><button onClick={() => setCvModalOpen(true)} className="inline-block link-underline-sweep hover:text-[#FE721D] transition-gpu-text text-left">View CV Resume</button></li>
+                <li><Link to="/login" className="inline-block link-underline-sweep hover:text-[#FE721D] transition-gpu-text">Sign In</Link></li>
               </ul>
             </div>
           </div>

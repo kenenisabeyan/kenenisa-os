@@ -912,7 +912,7 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         <div className="overflow-x-auto custom-scrollbar">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-xs table-smooth-rows">
             <thead>
               <tr className="border-b border-slate-200 text-slate-400 uppercase text-[10px] tracking-wider font-bold">
                 <th className="py-2.5 px-3">Event Action</th>
@@ -1040,7 +1040,7 @@ export const SettingsPage: React.FC = () => {
 
           {/* Users Table */}
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
+            <table className="w-full text-left border-collapse text-xs table-smooth-rows">
               <thead>
                 <tr className="border-b border-slate-200 text-slate-400 uppercase text-[10px] tracking-wider font-bold">
                   <th className="py-3 px-3">User</th>

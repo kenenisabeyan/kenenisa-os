@@ -12,9 +12,9 @@ export const LoadingSkeleton: React.FC<LoadingSkeletonProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`space-y-3 w-full animate-pulse ${className}`} aria-label="Loading content">
+    <div className={`space-y-3 w-full ${className}`} aria-label="Loading content">
       {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className={`w-full bg-slate-200/70 border border-slate-200 rounded-2xl ${height}`} />
+        <div key={i} className={`w-full bg-slate-200/70 border border-slate-200 rounded-2xl shimmer-skeleton ${height}`} />
       ))}
     </div>
   );

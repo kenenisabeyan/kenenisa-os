@@ -333,6 +333,7 @@ export const IntegrationsPage: React.FC = () => {
           return (
             <div
               key={providerKey}
+              data-spotlight="true"
               className="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between shadow-xs hover:border-slate-300 hover:-translate-y-0.5 scroll-box-lift conic-beam-ring"
             >
               <div>

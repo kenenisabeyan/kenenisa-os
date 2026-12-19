@@ -547,7 +547,7 @@ export const GoalsPage: React.FC = () => {
           {goals.map((g) => (
             <div
               key={g.id}
-              className="bg-white border border-slate-200/90 rounded-2xl p-5 hover:border-blue-200 hover:shadow-md hover:-translate-y-0.5 scroll-box-lift flex flex-col justify-between space-y-4 shadow-xs conic-beam-ring"
+              data-spotlight="true" className="bg-white border border-slate-200/90 rounded-2xl p-5 hover:border-blue-200 hover:shadow-md hover:-translate-y-0.5 scroll-box-lift flex flex-col justify-between space-y-4 shadow-xs conic-beam-ring"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-2">

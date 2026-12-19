@@ -225,7 +225,8 @@ export const ExecutivePage: React.FC = () => {
                   <div
                     key={ws.id}
                     onClick={() => navigate('/app/workstreams')}
-                    className="relative group p-[2px] rounded-3xl bg-gradient-to-b from-blue-500 via-indigo-400/40 to-slate-200/60 shadow-xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring cursor-pointer overflow-clip"
+                    data-spotlight="true"
+                className="relative group p-[2px] rounded-3xl bg-gradient-to-b from-blue-500 via-indigo-400/40 to-slate-200/60 shadow-xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring cursor-pointer overflow-clip"
                   >
                     <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
                     <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full pointer-events-none laser-beam-sweep" />

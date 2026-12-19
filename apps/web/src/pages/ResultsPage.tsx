@@ -351,19 +351,20 @@ export const ResultsPage: React.FC = () => {
 
       {/* TAB 1: OVERVIEW SUB-VIEW */}
       {activeTab === 'overview' && (
-        <div className="space-y-6">
+        <div className="space-y-6 tab-panel-enter">
           {/* Main Outcome Records Grid */}
           <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
             <h2 className="text-sm font-black text-slate-900 uppercase tracking-wide">
               What Happened (Factual Outcome Records)
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 stagger-children">
               {detailedOutcomes.map((item) => (
                 <div
                   key={item.id}
+                  data-spotlight="true"
                   onClick={() => setSelectedOutcome(item)}
-                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 transition-colors cursor-pointer space-y-3"
+                  className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 scroll-box-lift hover:-translate-y-0.5 cursor-pointer space-y-3"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -421,7 +422,7 @@ export const ResultsPage: React.FC = () => {
 
       {/* TAB 2: TIMELINE SUB-VIEW */}
       {activeTab === 'timeline' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4 tab-panel-enter">
           <h2 className="text-sm font-black text-slate-900 uppercase tracking-wide">
             Chronological Timeline View
           </h2>
@@ -448,7 +449,7 @@ export const ResultsPage: React.FC = () => {
 
       {/* TAB 3: ANALYSIS SUB-VIEW */}
       {activeTab === 'analysis' && (
-        <div className="space-y-6">
+        <div className="space-y-6 tab-panel-enter">
           {/* Period Comparison & Capacity Analysis */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Period Comparison */}
@@ -540,14 +541,14 @@ export const ResultsPage: React.FC = () => {
 
       {/* TAB 4: RECOMMENDATIONS SUB-VIEW */}
       {activeTab === 'recommendations' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+        <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4 tab-panel-enter">
           <h2 className="text-sm font-black text-slate-900 uppercase tracking-wide">
             Actionable Next Actions (Next Best Action Engine)
           </h2>
 
-          <div className="space-y-3">
+          <div className="space-y-3 stagger-children">
             {analysis?.recommendations.map((rec) => (
-              <div key={rec.id} className="p-4 rounded-xl bg-slate-50 border flex items-start gap-3">
+              <div key={rec.id} data-spotlight="true" className="p-4 rounded-xl bg-slate-50 border hover:border-cyan-300 scroll-box-lift flex items-start gap-3">
                 <span className="w-6 h-6 rounded-full bg-[#3AB1EC]/15 text-[#0284c7] font-black text-xs flex items-center justify-center shrink-0">
                   {rec.actionNumber}
                 </span>
@@ -568,7 +569,7 @@ export const ResultsPage: React.FC = () => {
 
       {/* TAB 5: REPORTS (EXCEL WORKSPACE) */}
       {activeTab === 'reports' && (
-        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-clip tab-panel-enter">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 sm:px-5 py-3 bg-slate-50/90 text-slate-900 border-b border-slate-200">
             <span className="text-xs font-black uppercase text-emerald-700">📊 In-App Spreadsheet Workspace</span>
             <div className="flex items-center gap-1 overflow-x-auto custom-scrollbar flex-nowrap bg-slate-200/80 p-1 rounded-xl w-full sm:w-auto">
@@ -587,7 +588,7 @@ export const ResultsPage: React.FC = () => {
           </div>
 
           <div className="overflow-x-auto custom-scrollbar">
-            <table className="w-full text-left text-xs border-collapse">
+            <table className="w-full text-left text-xs border-collapse table-smooth-rows">
               <thead>
                 <tr className="bg-slate-100 border-b font-bold text-slate-700">
                   {spreadsheet?.sheets[activeSheetIndex]?.columns.map((col) => (

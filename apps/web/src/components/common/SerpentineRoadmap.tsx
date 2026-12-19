@@ -231,7 +231,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
 
         {/* ── SUMMARY CARD (PLACED DIRECTLY BELOW HEADER WITH MARGIN) ─────────────── */}
         <div className="mb-16 md:mb-20 max-w-2xl scroll-reveal-scale">
-          <div className="relative rounded-2xl bg-white p-7 sm:p-9 border border-cyan-100/90 shadow-xl shadow-cyan-900/5 overflow-clip conic-beam-ring scroll-box-lift hover:shadow-2xl hover:border-cyan-200 group/summary">
+          <div data-spotlight="true" className="relative rounded-2xl bg-white p-7 sm:p-9 border border-cyan-100/90 shadow-xl shadow-cyan-900/5 overflow-clip conic-beam-ring scroll-box-lift hover:shadow-2xl hover:border-cyan-200 group/summary">
             {/* Left Vertical Accent Bar */}
             <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#20B5D6] rounded-l-2xl" />
 

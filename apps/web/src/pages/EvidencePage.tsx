@@ -277,7 +277,8 @@ export const EvidencePage: React.FC = () => {
                 <div
                   key={item.id}
                   onClick={() => setActiveItem(item)}
-                  className={`bg-white border rounded-2xl p-5 scroll-box-lift hover:-translate-y-0.5 cursor-pointer shadow-xs hover:shadow-sm hover:border-slate-300 space-y-3.5 flex flex-col justify-between conic-beam-ring ${
+                  data-spotlight="true"
+                className={`bg-white border rounded-2xl p-5 scroll-box-lift hover:-translate-y-0.5 cursor-pointer shadow-xs hover:shadow-sm hover:border-slate-300 space-y-3.5 flex flex-col justify-between conic-beam-ring ${
                     activeItem?.id === item.id ? 'ring-2 ring-emerald-400 border-emerald-300' : 'border-slate-200/90'
                   }`}
                 >

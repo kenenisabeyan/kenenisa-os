@@ -208,9 +208,9 @@ export const PerformanceInspectorModal: React.FC<{ isOpen: boolean; onClose: () 
         {/* Tab Content */}
         <div className="p-6 overflow-y-auto flex-1 space-y-6">
           {activeTab === 'active' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               {/* Active Route Telemetry Card */}
-              <div className="p-6 rounded-2xl bg-gradient-to-br from-blue-50/50 via-white to-slate-50 border border-blue-100">
+              <div data-spotlight="true" className="p-6 rounded-2xl bg-gradient-to-br from-blue-50/50 via-white to-slate-50 border border-blue-100 scroll-box-lift">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600">
@@ -309,8 +309,8 @@ export const PerformanceInspectorModal: React.FC<{ isOpen: boolean; onClose: () 
                 <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
                   Recent Route Network Operations
                 </h4>
-                <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                  <table className="w-full text-left text-xs">
+                <div className="border border-slate-200 rounded-2xl overflow-clip bg-white shadow-sm">
+                  <table className="w-full text-left text-xs table-smooth-rows">
                     <thead className="bg-slate-50 border-b border-slate-100 text-slate-500">
                       <tr>
                         <th className="py-2.5 px-4 font-semibold">Endpoint</th>
@@ -372,21 +372,21 @@ export const PerformanceInspectorModal: React.FC<{ isOpen: boolean; onClose: () 
           )}
 
           {activeTab === 'routes' && (
-            <div className="space-y-4">
+            <div className="space-y-4 tab-panel-enter">
               <div className="flex items-center justify-between">
                 <p className="text-xs text-slate-500">
                   Benchmarked route performance across all application sidebar modules.
                 </p>
                 <button
                   onClick={() => webPerformanceProfiler.clear()}
-                  className="px-3 py-1 text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100"
+                  className="px-3 py-1 text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl hover:bg-rose-100 scroll-surface-transition cursor-pointer"
                 >
                   Clear Benchmarks
                 </button>
               </div>
 
-              <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                <table className="w-full text-left text-xs">
+              <div className="border border-slate-200 rounded-2xl overflow-clip bg-white shadow-sm">
+                <table className="w-full text-left text-xs table-smooth-rows">
                   <thead className="bg-slate-50 border-b border-slate-100 text-slate-500">
                     <tr>
                       <th className="py-2.5 px-4 font-semibold">Route</th>
@@ -423,10 +423,10 @@ export const PerformanceInspectorModal: React.FC<{ isOpen: boolean; onClose: () 
           )}
 
           {activeTab === 'database' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               {backendData ? (
                 <>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 stagger-children">
                     <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200">
                       <span className="text-xs text-slate-500 block mb-1">Total Queries Recorded</span>
                       <div className="text-2xl font-bold text-slate-900">
@@ -460,8 +460,8 @@ export const PerformanceInspectorModal: React.FC<{ isOpen: boolean; onClose: () 
                     <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
                       Recent Prisma Database Queries (Microsecond Level)
                     </h4>
-                    <div className="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
-                      <table className="w-full text-left text-xs">
+                    <div className="border border-slate-200 rounded-2xl overflow-clip bg-white shadow-sm">
+                      <table className="w-full text-left text-xs table-smooth-rows">
                         <thead className="bg-slate-50 border-b border-slate-100 text-slate-500">
                           <tr>
                             <th className="py-2.5 px-4 font-semibold">Model</th>
@@ -499,7 +499,7 @@ export const PerformanceInspectorModal: React.FC<{ isOpen: boolean; onClose: () 
           )}
 
           {activeTab === 'ai' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               <div className="p-4 bg-blue-50/60 rounded-2xl border border-blue-200/80 text-xs text-blue-900">
                 <span className="font-bold">AI Performance Isolation Verified:</span> AI operations
                 execute asynchronously on dedicated worker threads. Normal page navigation never waits

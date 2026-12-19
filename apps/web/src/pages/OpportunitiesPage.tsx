@@ -587,7 +587,7 @@ export const OpportunitiesPage: React.FC = () => {
               onClick={() => {
                 void navigate(`/app/opportunities/${op.id}`);
               }}
-              className="bg-white hover:border-blue-300 border border-slate-200/90 p-4 sm:p-5 rounded-2xl cursor-pointer scroll-box-lift hover:-translate-y-0.5 space-y-4 group shadow-xs hover:shadow-md conic-beam-ring"
+              data-spotlight="true" className="bg-white hover:border-blue-300 border border-slate-200/90 p-4 sm:p-5 rounded-2xl cursor-pointer scroll-box-lift hover:-translate-y-0.5 space-y-4 group shadow-xs hover:shadow-md conic-beam-ring"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-1 min-w-0">

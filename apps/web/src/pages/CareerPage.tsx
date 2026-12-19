@@ -208,7 +208,7 @@ export const CareerPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-3.5 text-xs">
               {/* 1. Verified Skills */}
-              <div className="relative group p-[2px] rounded-2xl bg-gradient-to-b from-indigo-500 via-blue-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip min-w-0">
+              <div data-spotlight="true" className="relative group p-[2px] rounded-2xl bg-gradient-to-b from-indigo-500 via-blue-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip min-w-0">
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-indigo-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-indigo-500 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-3.5 sm:p-4 space-y-2.5 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -228,7 +228,7 @@ export const CareerPage: React.FC = () => {
               </div>
 
               {/* 2. Active Projects */}
-              <div className="relative group p-[2px] rounded-2xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip min-w-0">
+              <div data-spotlight="true" className="relative group p-[2px] rounded-2xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip min-w-0">
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-3.5 sm:p-4 space-y-2.5 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -247,7 +247,7 @@ export const CareerPage: React.FC = () => {
               </div>
 
               {/* 3. Verified Evidence */}
-              <div className="relative group p-[2px] rounded-2xl bg-gradient-to-b from-cyan-500 via-teal-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip min-w-0">
+              <div data-spotlight="true" className="relative group p-[2px] rounded-2xl bg-gradient-to-b from-cyan-500 via-teal-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip min-w-0">
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-cyan-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-3.5 sm:p-4 space-y-2.5 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -266,7 +266,7 @@ export const CareerPage: React.FC = () => {
               </div>
 
               {/* 4. Opportunities */}
-              <div className="relative group p-[2px] rounded-2xl bg-gradient-to-b from-purple-500 via-indigo-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-purple-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip min-w-0">
+              <div data-spotlight="true" className="relative group p-[2px] rounded-2xl bg-gradient-to-b from-purple-500 via-indigo-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-purple-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip min-w-0">
                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-purple-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
                 <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-purple-500 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
                 <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-3.5 sm:p-4 space-y-2.5 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">

@@ -388,7 +388,7 @@ export const DashboardPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 stagger-children">
           {/* Question 1: WHERE AM I? */}
-          <div className="group relative bg-gradient-to-br from-blue-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-blue-100 hover:border-blue-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
+          <div data-spotlight="true" className="group relative bg-gradient-to-br from-blue-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-blue-100 hover:border-blue-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[9px] xs:text-[10px] font-black uppercase text-blue-600 tracking-wider flex items-center gap-1.5 truncate">
                 <svg className="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -405,7 +405,7 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Question 2: WHAT MATTERS NOW? */}
-          <div className="group relative bg-gradient-to-br from-indigo-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-indigo-100 hover:border-indigo-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
+          <div data-spotlight="true" className="group relative bg-gradient-to-br from-indigo-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-indigo-100 hover:border-indigo-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[9px] xs:text-[10px] font-black uppercase text-indigo-600 tracking-wider flex items-center gap-1.5 truncate">
                 <svg className="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -422,7 +422,7 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Question 3: WHAT IS HAPPENING? */}
-          <div className="group relative bg-gradient-to-br from-cyan-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-cyan-100 hover:border-cyan-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
+          <div data-spotlight="true" className="group relative bg-gradient-to-br from-cyan-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-cyan-100 hover:border-cyan-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[9px] xs:text-[10px] font-black uppercase text-cyan-600 tracking-wider flex items-center gap-1.5 truncate">
                 <svg className="w-3.5 h-3.5 text-cyan-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -439,7 +439,7 @@ export const DashboardPage: React.FC = () => {
           </div>
 
           {/* Question 4: WHAT NEEDS ATTENTION? */}
-          <div className="group relative bg-gradient-to-br from-rose-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-rose-100 hover:border-rose-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
+          <div data-spotlight="true" className="group relative bg-gradient-to-br from-rose-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-rose-100 hover:border-rose-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-[9px] xs:text-[10px] font-black uppercase text-rose-600 tracking-wider flex items-center gap-1.5 truncate">
                 <svg className="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -601,7 +601,7 @@ export const DashboardPage: React.FC = () => {
       {/* Summary Metrics Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-8 gap-3.5 stagger-children" id="summary-metrics">
         {/* Workstreams */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
           <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)] pointer-events-none laser-beam-sweep" />
           <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -617,7 +617,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Goals */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-indigo-500 via-purple-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-indigo-500 via-purple-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
           <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-indigo-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent rounded-full shadow-[0_0_8px_rgba(192,132,252,0.7)] pointer-events-none laser-beam-sweep" />
           <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -633,7 +633,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Projects */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-cyan-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-cyan-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
           <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-cyan-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-transparent rounded-full shadow-[0_0_8px_rgba(45,212,191,0.7)] pointer-events-none laser-beam-sweep" />
           <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -649,7 +649,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Ready Tasks */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-sky-500 via-blue-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-sky-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-sky-500 via-blue-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-sky-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
           <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-sky-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-blue-400 to-transparent rounded-full shadow-[0_0_8px_rgba(96,165,250,0.7)] pointer-events-none laser-beam-sweep" />
           <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -665,7 +665,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* In Progress */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-600 via-indigo-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-600/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-600 via-indigo-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-600/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
           <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-blue-600/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-indigo-400 to-transparent rounded-full shadow-[0_0_8px_rgba(129,140,248,0.7)] pointer-events-none laser-beam-sweep" />
           <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -681,7 +681,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Blocked */}
-        <div className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.blockedTasks > 0 ? 'from-rose-500 via-rose-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group`}>
+        <div data-spotlight="true" className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.blockedTasks > 0 ? 'from-rose-500 via-rose-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group`}>
           <div className={`absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 ${summary.blockedTasks > 0 ? 'bg-rose-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300`} />
           <div className={`absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent ${summary.blockedTasks > 0 ? 'via-rose-500' : 'via-slate-400'} to-transparent rounded-full shadow-[0_0_8px_rgba(244,63,94,0.7)] pointer-events-none laser-beam-sweep`} />
           <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -699,7 +699,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* Overdue */}
-        <div className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.overdueTasks > 0 ? 'from-amber-500 via-orange-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-amber-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group`}>
+        <div data-spotlight="true" className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.overdueTasks > 0 ? 'from-amber-500 via-orange-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-amber-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group`}>
           <div className={`absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 ${summary.overdueTasks > 0 ? 'bg-amber-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300`} />
           <div className={`absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent ${summary.overdueTasks > 0 ? 'via-amber-500' : 'via-slate-400'} to-transparent rounded-full shadow-[0_0_8px_rgba(245,158,11,0.7)] pointer-events-none laser-beam-sweep`} />
           <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
@@ -717,7 +717,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* 7d Completed */}
-        <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
+        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
           <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-emerald-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
           <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-transparent rounded-full shadow-[0_0_8px_rgba(45,212,191,0.7)] pointer-events-none laser-beam-sweep" />
           <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">

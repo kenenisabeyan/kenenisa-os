@@ -43,7 +43,7 @@ const StatCard: React.FC<{ value: number; suffix: string; label: string; icon: R
   ({ value, suffix, label, icon, color, border, start }) => {
     const count = useCountUp(value, 1600, start);
     return (
-      <div className={`relative bg-white/95 rounded-2xl p-3.5 xs:p-4 sm:p-5 md:p-6 border-2 ${border} shadow-md hover:shadow-2xl hover:-translate-y-1.5 scroll-box-lift conic-beam-ring text-center group overflow-clip flex flex-col items-center justify-center min-h-[120px] xs:min-h-[135px] sm:min-h-[150px]`}>
+      <div data-spotlight="true" className={`relative bg-white/95 rounded-2xl p-3.5 xs:p-4 sm:p-5 md:p-6 border-2 ${border} shadow-md hover:shadow-2xl hover:-translate-y-1.5 scroll-box-lift conic-beam-ring text-center group overflow-clip flex flex-col items-center justify-center min-h-[120px] xs:min-h-[135px] sm:min-h-[150px]`}>
         <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br ${color} pointer-events-none`} />
         <div className="relative z-10 space-y-1 w-full min-w-0">
           <div className="text-xl sm:text-2xl mb-1 flex items-center justify-center min-h-[28px] sm:min-h-[32px]">{icon}</div>
@@ -322,7 +322,8 @@ export const AboutPage: React.FC = () => {
             ].map((card, i) => (
               <div
                 key={i}
-                className={`relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b ${card.gradient} shadow-lg hover:shadow-2xl hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-${(i + 1) * 150}`}
+                data-spotlight="true"
+                className={`relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b ${card.gradient} shadow-lg hover:shadow-2xl hover:-translate-y-1.5 scroll-surface-transition conic-beam-ring overflow-clip scroll-reveal delay-${(i + 1) * 150}`}
               >
                 {/* Top Volumetric Glow Orb */}
                 <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-gradient-to-r ${card.gradient} opacity-25 blur-xl pointer-events-none group-hover:opacity-45 transition-opacity duration-500`} />
@@ -361,6 +362,7 @@ export const AboutPage: React.FC = () => {
               return (
                 <div key={i} className={`scroll-reveal delay-${(i + 1) * 100} self-start w-full`}>
                   <div
+                    data-spotlight="true"
                     onClick={() => setActivePrinciple(isActive ? null : i)}
                     className={`relative group p-[2px] rounded-2xl sm:rounded-3xl cursor-pointer scroll-box-lift conic-beam-ring overflow-clip w-full ${
                       isActive
@@ -444,7 +446,7 @@ export const AboutPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 xs:gap-2.5 sm:gap-3">
             {techStack.map((tech, i) => (
-              <div key={i} className={`relative border-2 ${tech.color} rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center space-y-1.5 sm:space-y-2.5 hover:shadow-lg hover:-translate-y-1 scroll-box-lift conic-beam-ring group cursor-default overflow-clip flex flex-col items-center justify-between min-h-[110px] xs:min-h-[120px] sm:min-h-[135px] scroll-reveal delay-${Math.min((i + 1) * 75, 450)}`}>
+              <div key={i} data-spotlight="true" className={`relative border-2 ${tech.color} rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center space-y-1.5 sm:space-y-2.5 hover:shadow-lg hover:-translate-y-1 scroll-box-lift conic-beam-ring group cursor-default overflow-clip flex flex-col items-center justify-between min-h-[110px] xs:min-h-[120px] sm:min-h-[135px] scroll-reveal delay-${Math.min((i + 1) * 75, 450)}`}>
                 <div className="w-full min-w-0 space-y-1">
                   <div className={`w-2 h-2 rounded-full ${tech.dot} mx-auto animate-pulse`} />
                   <div className="text-[8px] xs:text-[9px] font-black uppercase tracking-widest opacity-60 truncate">{tech.badge}</div>
@@ -507,7 +509,7 @@ export const AboutPage: React.FC = () => {
                 <React.Fragment key={i}>
                   <div className="flex flex-col items-center gap-3 flex-1 min-w-0">
                     {/* Step card */}
-                    <div className={`relative w-full border-2 ${step.color} rounded-2xl p-4 text-center space-y-2 hover:shadow-xl hover:-translate-y-1 scroll-box-lift conic-beam-ring group cursor-default`}>
+                    <div data-spotlight="true" className={`relative w-full border-2 ${step.color} rounded-2xl p-4 text-center space-y-2 hover:shadow-xl hover:-translate-y-1 scroll-box-lift conic-beam-ring group cursor-default overflow-clip`}>
                       <div className="text-2xl">{step.icon}</div>
                       <div className="text-[9px] font-black uppercase tracking-widest opacity-60">STEP {step.step}</div>
                       <div className="font-black text-sm leading-tight text-slate-900">{step.label}</div>

@@ -171,7 +171,7 @@ export const HowItWorksPage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {/* Pillar 1 */}
-            <div id="deterministic" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal-left delay-100">
+            <div id="deterministic" data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal-left delay-100">
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
@@ -194,7 +194,7 @@ export const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* Pillar 2 */}
-            <div id="proof" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-xl shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-200">
+            <div id="proof" data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-xl shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-200">
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
@@ -217,7 +217,7 @@ export const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* Pillar 3 */}
-            <div id="growth" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-sky-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal-right delay-300">
+            <div id="growth" data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-sky-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal-right delay-300">
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
               <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
 
@@ -258,7 +258,7 @@ export const HowItWorksPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 xs:gap-3 sm:gap-4 text-center text-xs">
             {/* 1. Problem */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-slate-400 via-slate-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-slate-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-75">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-slate-400 via-slate-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-slate-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-75">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-slate-400/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-slate-500 to-transparent rounded-full shadow-[0_0_8px_rgba(100,116,139,0.6)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
@@ -268,7 +268,7 @@ export const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* 2. Question */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-cyan-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-150">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-cyan-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-150">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full shadow-[0_0_8px_rgba(32,181,214,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
@@ -278,7 +278,7 @@ export const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* 3. Design */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-teal-400 via-teal-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-teal-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-225">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-teal-400 via-teal-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-teal-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-225">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-teal-400/20 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-teal-500 to-transparent rounded-full shadow-[0_0_8px_rgba(20,184,166,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
@@ -288,7 +288,7 @@ export const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* 4. Build */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-[#FE721D] via-orange-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-orange-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-300">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-orange-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-300">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/20 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full shadow-[0_0_8px_rgba(254,114,29,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
@@ -298,7 +298,7 @@ export const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* 5. Verification */}
-            <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-emerald-400 via-emerald-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-emerald-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step col-span-2 sm:col-span-1 scroll-reveal delay-375">
+            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-emerald-400 via-emerald-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-emerald-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step col-span-2 sm:col-span-1 scroll-reveal delay-375">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-emerald-400/20 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
               <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-emerald-500 to-transparent rounded-full shadow-[0_0_8px_rgba(16,185,129,0.7)] pointer-events-none laser-beam-sweep" />
               <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
