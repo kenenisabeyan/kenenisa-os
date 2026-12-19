@@ -723,6 +723,84 @@ dialog {
   animation: pageSettleIn 200ms var(--ease-out-expo) both;
 }
 
+/* Route & Workspace Header Choreography */
+@keyframes pageHeaderEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-header-enter {
+  animation: pageHeaderEnter 260ms var(--ease-out-expo) both;
+}
+
+.route-content-enter {
+  animation: pageHeaderEnter 240ms var(--ease-out-expo) both;
+}
+
+@keyframes textRevealFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.text-enter-fade {
+  animation: textRevealFade 280ms var(--ease-smooth-decel) both;
+}
+
+/* Cascading Box/Card Grid Stagger (zero layout reflow) */
+@keyframes staggerChildEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.stagger-children > * {
+  animation: staggerChildEnter 320ms var(--ease-out-expo) both;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 20ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 50ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 80ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 110ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 140ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 170ms; }
+.stagger-children > *:nth-child(n+7) { animation-delay: 200ms; }
+
+/* Purposeful Transition Primitives Replacing Generic transition-all */
+.transition-gpu-bar {
+  transition-property: width, transform, opacity;
+  transition-duration: 540ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.transition-gpu-text {
+  transition-property: color, opacity, transform;
+  transition-duration: var(--transition-fast);
+  transition-timing-function: var(--ease-smooth-decel);
+}
+
+.scroll-box-lift {
+  transition-property: transform, opacity, box-shadow, border-color, background-color;
+  transition-duration: var(--transition-base);
+  transition-timing-function: var(--ease-out-expo);
+}
+
 .scroll-snap-track {
   scroll-snap-type: x proximity;
   scroll-padding-inline: 1rem;
@@ -917,6 +995,10 @@ select:focus-visible {
   .scroll-reveal-blur,
   .scroll-view-depth,
   .page-settle-entrance,
+  .page-header-enter,
+  .route-content-enter,
+  .text-enter-fade,
+  .stagger-children > *,
   .interaction-ripple-wave,
   .animate-in,
   .animate-fade-in,
