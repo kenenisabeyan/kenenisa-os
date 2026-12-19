@@ -81,7 +81,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({ onOpenMenu }) 
           aria-label={link.label}
           onMouseEnter={() => mobilePrefetchMap[link.path]?.()}
           className={({ isActive }) =>
-            `flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 px-1 rounded-xl text-[10px] font-semibold transition-all ${
+            `flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 px-1 rounded-xl text-[10px] font-semibold transition-[background-color,color,border-color,transform] duration-150 ${
               isActive
                 ? 'text-[#2563eb] font-bold bg-blue-50/80 border border-blue-200/70 shadow-2xs'
                 : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100/60'
@@ -103,7 +103,7 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({ onOpenMenu }) 
         <button
           onClick={onOpenMenu}
           aria-label="Open Full Menu"
-          className="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 px-1 rounded-xl text-[10px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 transition-all cursor-pointer"
+          className="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 px-1 rounded-xl text-[10px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-100/60 transition-[background-color,color,transform] duration-150 cursor-pointer"
         >
           <svg className="w-5 h-5 mb-0.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />

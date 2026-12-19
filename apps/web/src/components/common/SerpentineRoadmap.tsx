@@ -586,7 +586,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
                     {!isEven && (
                       <div
                         onClick={() => setActiveStepIndex(isActive ? null : idx)}
-                        className={`p-2 transition-all duration-300 space-y-6 relative group/card cursor-pointer bg-transparent max-w-xl ml-auto ${
+                        className={`p-2 scroll-surface-transition space-y-6 relative group/card cursor-pointer bg-transparent max-w-xl ml-auto ${
                           isActive ? 'scale-[1.02] bg-white/70 backdrop-blur-md rounded-3xl p-6 border border-slate-200 shadow-xl' : 'hover:-translate-y-1'
                         }`}
                       >
@@ -654,7 +654,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
 
                       <button
                         onClick={() => setActiveStepIndex(isActive ? null : idx)}
-                        className={`w-36 h-36 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full bg-white border border-white/80 flex flex-col items-center justify-center transition-all duration-300 group-hover:scale-105 cursor-pointer relative z-10 shadow-2xl ${
+                        className={`w-36 h-36 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full bg-white border border-white/80 flex flex-col items-center justify-center scroll-surface-transition group-hover:scale-105 cursor-pointer relative z-10 shadow-2xl ${
                           isActive ? 'scale-110 ring-4 ring-offset-2' : ''
                         }`}
                         style={{
@@ -680,7 +680,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
                     {isEven && (
                       <div
                         onClick={() => setActiveStepIndex(isActive ? null : idx)}
-                        className={`p-2 transition-all duration-300 space-y-6 relative group/card cursor-pointer bg-transparent max-w-xl ${
+                        className={`p-2 scroll-surface-transition space-y-6 relative group/card cursor-pointer bg-transparent max-w-xl ${
                           isActive ? 'scale-[1.02] bg-white/70 backdrop-blur-md rounded-3xl p-6 border border-slate-200 shadow-xl' : 'hover:-translate-y-1'
                         }`}
                       >

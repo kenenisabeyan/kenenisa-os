@@ -477,7 +477,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
           {user ? (
             <button
               onClick={() => navigate('/app/dashboard')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-[#20B5D6] hover:bg-[#1aa3c2] text-white text-xs font-bold transition-all shadow-md shadow-cyan-500/20"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-[#20B5D6] hover:bg-[#1aa3c2] text-white text-xs font-bold scroll-surface-transition hover:-translate-y-0.5 shadow-md shadow-cyan-500/20"
             >
               <span>App</span>
               <span>→</span>
@@ -485,7 +485,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
           ) : (
             <Link
               to="/login"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-[#FE721D] hover:bg-[#e56315] text-white text-xs font-bold transition-all shadow-md shadow-orange-500/20"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-[#FE721D] hover:bg-[#e56315] text-white text-xs font-bold scroll-surface-transition hover:-translate-y-0.5 shadow-md shadow-orange-500/20"
             >
               <span>Sign In</span>
             </Link>
@@ -614,7 +614,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     setDrawerOpen(false);
                     navigate('/app/dashboard');
                   }}
-                  className="w-full py-3.5 px-4 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-xs sm:text-sm tracking-widest uppercase rounded-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 transition-all hover:scale-102 active:scale-98 cursor-pointer"
+                  className="w-full py-3.5 px-4 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-xs sm:text-sm tracking-widest uppercase rounded-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 scroll-surface-transition hover:scale-102 active:scale-98 cursor-pointer"
                 >
                   <span>DASHBOARD</span>
                   <span className="text-base font-bold leading-none">↗</span>
@@ -625,7 +625,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
                     setDrawerOpen(false);
                     navigate('/login');
                   }}
-                  className="w-full py-3.5 px-4 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-xs sm:text-sm tracking-widest uppercase rounded-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 transition-all hover:scale-102 active:scale-98 cursor-pointer"
+                  className="w-full py-3.5 px-4 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-xs sm:text-sm tracking-widest uppercase rounded-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 scroll-surface-transition hover:scale-102 active:scale-98 cursor-pointer"
                 >
                   <span>SIGN IN</span>
                   <span className="text-base font-bold leading-none">↗</span>

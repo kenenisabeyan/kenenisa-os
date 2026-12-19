@@ -232,7 +232,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                   onMouseEnter={() => routePrefetchMap[item.path]?.()}
                   title={item.label}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`group relative flex items-center justify-between gap-2.5 w-full px-3 py-2 rounded-sm text-xs font-semibold transition-all duration-150 ${
+                  className={`group relative flex items-center justify-between gap-2.5 w-full px-3 py-2 rounded-sm text-xs font-semibold transition-[background-color,color,border-color,box-shadow,transform] duration-150 ${
                     isActive
                       ? 'bg-blue-50/90 text-blue-700 font-bold shadow-2xs border border-blue-200/70'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
