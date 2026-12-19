@@ -173,7 +173,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* 3 Metric Cards with Cybernetic Gradient Perimeter: always in one row */}
-          <div className="grid grid-cols-3 gap-2 xs:gap-3.5 sm:gap-6 max-w-4xl mx-auto pt-4">
+          <div id="metrics" className="grid grid-cols-3 gap-2 xs:gap-3.5 sm:gap-6 max-w-4xl mx-auto pt-4">
             {/* Metric 1 */}
             <div className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 transition-all duration-300 overflow-clip scroll-reveal-left delay-150">
               <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover:bg-[#20B5D6]/35 transition-all duration-500" />
@@ -392,7 +392,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ── HIGH-IMPACT SERPENTINE ROADMAP JOURNEY ──────────────────────────────── */}
-      <section className="w-full">
+      <section id="roadmap" className="w-full">
         <SerpentineRoadmap
           title="Personal Engineering & Operating Loop"
           subtitle="From strategic direction to observable evidence and career progression."
@@ -494,7 +494,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ── CORE ENGINEERING CONCEPT SECTION ───────────────────────────────────── */}
-      <section className="w-full py-16 sm:py-24 bg-white text-center">
+      <section data-offscreen-section="true" className="w-full py-16 sm:py-24 bg-white text-center">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10">
           <div className="max-w-3xl mx-auto space-y-3 relative z-10 scroll-reveal">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight">
@@ -619,7 +619,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ── COMMAND CENTER PREVIEW ───────────────────────────────────────────────── */}
-      <section className="w-full py-16 sm:py-24 bg-gradient-to-br from-slate-50/80 via-cyan-50/20 to-purple-50/30 overflow-x-clip">
+      <section data-offscreen-section="true" className="w-full py-16 sm:py-24 bg-gradient-to-br from-slate-50/80 via-cyan-50/20 to-purple-50/30 overflow-x-clip">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-8">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 scroll-reveal">
             <div>
@@ -759,7 +759,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ── DESIGNED FOR SERIOUS PRACTITIONERS ──────────────────────────────────── */}
-      <section className="w-full py-16 sm:py-24 bg-white">
+      <section data-offscreen-section="true" className="w-full py-16 sm:py-24 bg-white">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 text-center">
           <div className="space-y-3 max-w-3xl mx-auto scroll-reveal">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight">
@@ -887,7 +887,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ── FINAL CTA BANNER ────────────────────────────────────────────────────── */}
-      <section className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-x-clip group scroll-reveal-scale">
+      <section data-offscreen-section="true" className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-x-clip group scroll-reveal-scale">
         {/* Ambient Glowing Orbs */}
         <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#20B5D6]/15 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
         <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-[#FE721D]/15 rounded-full blur-3xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />

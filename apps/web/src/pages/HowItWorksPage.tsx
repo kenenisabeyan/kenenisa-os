@@ -171,7 +171,7 @@ export const HowItWorksPage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
             {/* Pillar 1 */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 transition-all duration-300 overflow-hidden scroll-reveal-left delay-100">
+            <div id="deterministic" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal-left delay-100">
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-all duration-500" />
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent opacity-80 group-hover:w-48 group-hover:opacity-100 transition-all duration-500 z-20 pointer-events-none" />
 
@@ -194,7 +194,7 @@ export const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* Pillar 2 */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-xl shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-2 transition-all duration-300 overflow-hidden scroll-reveal delay-200">
+            <div id="proof" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-xl shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-200">
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:bg-[#FE721D]/40 transition-all duration-500" />
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent opacity-80 group-hover:w-48 group-hover:opacity-100 transition-all duration-500 z-20 pointer-events-none" />
 
@@ -217,7 +217,7 @@ export const HowItWorksPage: React.FC = () => {
             </div>
 
             {/* Pillar 3 */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-sky-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 transition-all duration-300 overflow-hidden scroll-reveal-right delay-300">
+            <div id="growth" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-sky-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal-right delay-300">
               <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-all duration-500" />
               <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent opacity-80 group-hover:w-48 group-hover:opacity-100 transition-all duration-500 z-20 pointer-events-none" />
 
@@ -243,7 +243,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* ── ENGINEERING R&D PHILOSOPHY ─────────────────────────────────────────── */}
-      <section className="w-full relative bg-gradient-to-br from-cyan-50/70 via-emerald-50/50 to-slate-50/70 py-16 sm:py-24 overflow-x-clip">
+      <section data-offscreen-section="true" className="w-full relative bg-gradient-to-br from-cyan-50/70 via-emerald-50/50 to-slate-50/70 py-16 sm:py-24 overflow-x-clip">
         <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 text-center relative z-10">
@@ -311,7 +311,7 @@ export const HowItWorksPage: React.FC = () => {
       </section>
 
       {/* ── CALL TO ACTION ────────────────────────────────────────────────────── */}
-      <section className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-x-clip">
+      <section data-offscreen-section="true" className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-x-clip">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 text-center space-y-6 relative z-10 scroll-reveal-scale">
           <h3 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Ready to examine the full system capabilities?

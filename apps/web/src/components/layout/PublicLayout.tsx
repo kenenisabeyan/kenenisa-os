@@ -3,6 +3,13 @@ import { Link, useNavigate, useLocation, Outlet } from 'react-router-dom';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { useScrollReveal } from '../../lib/useScrollReveal.js';
 import { useInteractiveMotion } from '../../lib/useInteractiveMotion.js';
+import {
+  computeScrollMetrics,
+  smoothScrollToElement,
+  smoothScrollToId,
+  smoothScrollToTop,
+  cancelActiveSmoothScroll,
+} from '../../lib/smoothScroll.js';
 
 interface PublicLayoutProps {
   children?: React.ReactNode;
@@ -29,37 +36,50 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   const [cvModalOpen, setCvModalOpen] = useState(false);
   const layoutRootRef = useRef<HTMLDivElement>(null);
   const isScrolledRef = useRef(false);
+  const previousScrollYRef = useRef(0);
   const horizontalProgressRef = useRef<HTMLDivElement>(null);
   const verticalProgressRef = useRef<HTMLDivElement>(null);
   const circleProgressRef = useRef<SVGCircleElement>(null);
+  const fabButtonRef = useRef<HTMLButtonElement>(null);
 
-  // High-performance RAF scroll monitor: updates progress bars & header chrome directly with 0 React re-renders
+  // High-performance RAF scroll monitor: updates progress bars, CSS vars & header chrome with 0 React re-renders
   useEffect(() => {
     let ticking = false;
 
     const updateScrollMetrics = () => {
-      const currentScrollY = window.scrollY;
-      const shouldBeScrolled = currentScrollY > 30;
+      const metrics = computeScrollMetrics(
+        window.scrollY,
+        previousScrollYRef.current,
+        document.documentElement.scrollHeight,
+        window.innerHeight,
+      );
+      previousScrollYRef.current = metrics.scrollY;
 
-      if (isScrolledRef.current !== shouldBeScrolled) {
-        isScrolledRef.current = shouldBeScrolled;
-        if (layoutRootRef.current) {
-          layoutRootRef.current.dataset.scrolled = shouldBeScrolled ? 'true' : 'false';
+      if (layoutRootRef.current) {
+        if (isScrolledRef.current !== metrics.isScrolled) {
+          isScrolledRef.current = metrics.isScrolled;
+          layoutRootRef.current.dataset.scrolled = metrics.isScrolled ? 'true' : 'false';
         }
+        if (metrics.direction !== 'idle') {
+          layoutRootRef.current.dataset.scrollDir = metrics.direction;
+        }
+        layoutRootRef.current.dataset.atBottom = metrics.isNearBottom ? 'true' : 'false';
+        layoutRootRef.current.style.setProperty('--scroll-progress', metrics.ratio.toFixed(4));
       }
-
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = totalHeight > 0 ? Math.min(1, Math.max(0, currentScrollY / totalHeight)) : 0;
 
       if (horizontalProgressRef.current) {
-        horizontalProgressRef.current.style.transform = `scaleX(${ratio})`;
+        horizontalProgressRef.current.style.transform = `scaleX(${metrics.ratio})`;
       }
       if (verticalProgressRef.current) {
-        verticalProgressRef.current.style.transform = `scaleY(${ratio})`;
+        verticalProgressRef.current.style.transform = `scaleY(${metrics.ratio})`;
       }
       if (circleProgressRef.current) {
         const circumference = 138.23;
-        circleProgressRef.current.style.strokeDashoffset = `${circumference - ratio * circumference}`;
+        circleProgressRef.current.style.strokeDashoffset = `${circumference - metrics.ratio * circumference}`;
+      }
+      if (fabButtonRef.current) {
+        fabButtonRef.current.setAttribute('aria-label', `Scroll to Top (${metrics.percent}% read)`);
+        fabButtonRef.current.title = `Back to top (${metrics.percent}%)`;
       }
 
       ticking = false;
@@ -73,11 +93,15 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     updateScrollMetrics();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
-  // Global smooth scrolling for in-page anchor links (e.g. #workstreams, #principles, #roadmap)
+  // Global interruptible smooth scrolling for in-page anchor links (e.g. #workstreams, #principles, #roadmap)
   useEffect(() => {
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
@@ -86,10 +110,8 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       if (!href || href === '#' || href.length < 2) return;
 
       const id = href.replace('#', '');
-      const element = document.getElementById(id);
-      if (element) {
+      if (smoothScrollToId(id)) {
         e.preventDefault();
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
         window.history.pushState(null, '', href);
       }
     };
@@ -98,21 +120,18 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
     return () => document.removeEventListener('click', handleAnchorClick);
   }, []);
 
-  // Instantly position new page at top before browser paint on route change
+  // Instantly position new page at top before browser paint on route change, or smooth-scroll to hash anchor
   useLayoutEffect(() => {
     setDrawerOpen(false);
+    cancelActiveSmoothScroll();
 
     if (location.hash) {
       const id = location.hash.replace('#', '');
       const timer = setTimeout(() => {
-        const targetEl = document.getElementById(id);
-        if (targetEl) {
-          targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 50);
+        smoothScrollToId(id);
+      }, 60);
       return () => clearTimeout(timer);
     } else {
-      // Instantly position at top before paint
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }
   }, [location.pathname, location.hash]);
@@ -133,27 +152,35 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
 
     // If already on the target page:
     if (location.pathname === normalizedTarget) {
-      if (hash) {
-        const el = document.getElementById(hash);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
-        }
+      if (hash && smoothScrollToId(hash)) {
+        return;
       }
-      // Smooth scroll to the hero/top of current page
       const hero = document.getElementById('hero');
       if (hero) {
-        hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        smoothScrollToElement(hero, { extraOffsetPx: 16 });
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        smoothScrollToTop();
       }
       return;
     }
 
-    // Navigating to a DIFFERENT page:
-    // Navigate immediately without scrolling the outgoing page!
+    // Navigating to a different page: let route effect position cleanly
     navigate(targetPathWithHash);
   };
+
+  // Close drawer or modals seamlessly on Escape key
+  useEffect(() => {
+    if (!drawerOpen && !contactModalOpen && !cvModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setDrawerOpen(false);
+        setContactModalOpen(false);
+        setCvModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [drawerOpen, contactModalOpen, cvModalOpen]);
 
   // Lock body scroll when drawer or modal is open
   useEffect(() => {
@@ -548,8 +575,9 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
            FLOATING ACTION BUTTON (FAB): Appears smoothly on scroll with progress ring
       ══════════════════════════════════════════════════════════════════════ */}
       <button
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-5 sm:bottom-6 sm:right-6 z-40 w-12 h-12 rounded-full bg-[#FE721D] hover:bg-[#e56315] text-white shadow-2xl flex items-center justify-center transition-[opacity,transform] duration-200 transform-gpu hover:scale-110 active:scale-95 cursor-pointer group opacity-0 pointer-events-none translate-y-4 scale-75 group-data-[scrolled=true]/scroll:opacity-100 group-data-[scrolled=true]/scroll:pointer-events-auto group-data-[scrolled=true]/scroll:translate-y-0 group-data-[scrolled=true]/scroll:scale-100"
+        ref={fabButtonRef}
+        onClick={() => smoothScrollToTop()}
+        className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] right-5 sm:bottom-6 sm:right-6 z-40 w-12 h-12 rounded-full bg-[#FE721D] hover:bg-[#e56315] text-white shadow-2xl flex items-center justify-center scroll-surface-transition transform-gpu hover:scale-110 active:scale-95 cursor-pointer group opacity-0 pointer-events-none translate-y-4 scale-75 group-data-[scrolled=true]/scroll:opacity-100 group-data-[scrolled=true]/scroll:pointer-events-auto group-data-[scrolled=true]/scroll:translate-y-0 group-data-[scrolled=true]/scroll:scale-100"
         title="Back to top"
         aria-label="Scroll to Top"
       >

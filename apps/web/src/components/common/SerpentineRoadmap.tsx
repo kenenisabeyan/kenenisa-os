@@ -1,5 +1,6 @@
 import React from 'react';
 import { ZapIcon } from './ZapIcon.js';
+import { smoothScrollToElement } from '../../lib/smoothScroll.js';
 
 export interface RoadmapStep {
   number: string;
@@ -305,7 +306,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
 
           {/* ── Interactive Mobile Stage Switcher & Flow Bar (Visible on Mobile) ── */}
           <div className="md:hidden flex items-center justify-between bg-white/95 p-2.5 rounded-2xl border border-slate-200/90 shadow-sm mb-6 relative z-20">
-            <div className="flex items-center gap-1.5 overflow-x-auto touch-pan-x no-scrollbar py-0.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto touch-pan-x scroll-snap-track no-scrollbar py-0.5">
               {steps.map((s, sIdx) => {
                 const isCur = activeStepIndex === sIdx;
                 return (
@@ -315,10 +316,10 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
                       setActiveStepIndex(isCur ? null : sIdx);
                       const el = document.getElementById(`mobile-step-card-${sIdx}`);
                       if (el) {
-                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        smoothScrollToElement(el, { block: 'center' });
                       }
                     }}
-                    className={`px-3 py-1.5 rounded-sm text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer ${
+                    className={`scroll-snap-pill px-3 py-1.5 rounded-sm text-xs font-black scroll-surface-transition flex items-center gap-1.5 cursor-pointer ${
                       isCur
                         ? 'text-white shadow-md scale-105'
                         : 'bg-slate-100 text-slate-700 hover:bg-slate-200'

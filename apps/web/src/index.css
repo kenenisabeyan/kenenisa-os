@@ -19,6 +19,13 @@
   --color-text: #0F172A;
   --color-text-muted: #64748B;
   --color-focus: #6366F1;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth-decel: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 180ms;
+  --transition-base: 300ms;
+  --transition-slow: 520ms;
+  --scroll-progress: 0;
 }
 
 /* ── Base Resets & Global Typography ─────────────────────────────────────── */
@@ -474,12 +481,21 @@ dialog {
 }
 
 /* ── Advanced Scroll-Driven Transitions & Reveal System ──────────────────────── */
-.scroll-reveal {
+.scroll-reveal,
+.scroll-reveal-left,
+.scroll-reveal-right,
+.scroll-reveal-scale,
+.scroll-reveal-blur {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
   backface-visibility: hidden;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.scroll-reveal {
+  transform: translate3d(0, 22px, 0);
+  transition-property: opacity, transform;
+  transition-duration: var(--transition-slow);
 }
 
 .scroll-reveal.is-revealed {
@@ -489,11 +505,9 @@ dialog {
 }
 
 .scroll-reveal-left {
-  opacity: 0;
-  transform: translate3d(-30px, 0, 0);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-  backface-visibility: hidden;
+  transform: translate3d(-26px, 0, 0);
+  transition-property: opacity, transform;
+  transition-duration: var(--transition-slow);
 }
 
 .scroll-reveal-left.is-revealed {
@@ -503,11 +517,9 @@ dialog {
 }
 
 .scroll-reveal-right {
-  opacity: 0;
-  transform: translate3d(30px, 0, 0);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-  backface-visibility: hidden;
+  transform: translate3d(26px, 0, 0);
+  transition-property: opacity, transform;
+  transition-duration: var(--transition-slow);
 }
 
 .scroll-reveal-right.is-revealed {
@@ -517,17 +529,78 @@ dialog {
 }
 
 .scroll-reveal-scale {
-  opacity: 0;
-  transform: scale(0.95) translate3d(0, 16px, 0);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-  backface-visibility: hidden;
+  transform: scale(0.95) translate3d(0, 14px, 0);
+  transition-property: opacity, transform;
+  transition-duration: 560ms;
 }
 
 .scroll-reveal-scale.is-revealed {
   opacity: 1;
   transform: scale(1) translate3d(0, 0, 0);
   will-change: auto;
+}
+
+.scroll-reveal-blur {
+  transform: translate3d(0, 14px, 0);
+  filter: blur(4px);
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--transition-slow);
+}
+
+.scroll-reveal-blur.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+  will-change: auto;
+}
+
+/* Below-the-fold layout/paint virtualization with intrinsic height reservation */
+[data-offscreen-section="true"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 620px;
+}
+
+/* Standardized GPU transition primitives */
+.scroll-surface-transition {
+  transition-property: transform, box-shadow, border-color, background-color, opacity;
+  transition-duration: var(--transition-base);
+  transition-timing-function: var(--ease-smooth-decel);
+}
+
+.transition-gpu-fast {
+  transition-property: transform, opacity;
+  transition-duration: var(--transition-fast);
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.scroll-snap-track {
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 1rem;
+  overscroll-behavior-x: contain;
+}
+
+.scroll-snap-pill {
+  scroll-snap-align: start;
+}
+
+/* Progressive CSS View-Timeline enhancement on supporting browsers */
+@keyframes scrollDepthReveal {
+  from {
+    opacity: 0.86;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-view-depth {
+    animation: scrollDepthReveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 24%;
+  }
 }
 
 /* Stagger transition delays for dynamic cascading entry */
@@ -573,9 +646,11 @@ dialog {
     transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .scroll-reveal-scale {
+  .scroll-reveal-scale,
+  .scroll-reveal-blur {
+    filter: none;
     transform: scale(0.97) translate3d(0, 10px, 0);
-    transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1), transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.36s var(--ease-out-expo), transform 0.36s var(--ease-out-expo);
   }
 
   .delay-150,
@@ -680,7 +755,7 @@ select:focus-visible {
 /* ── Refined Elastic Easing on Hover Lifts ─────────────────────────────────── */
 [class*="hover:-translate-y"],
 [class*="hover:scale"] {
-  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-timing-function: var(--ease-out-expo);
 }
 
 /* Accessibility: immediate visibility when motion reduced */
@@ -689,9 +764,20 @@ select:focus-visible {
   .scroll-reveal-left,
   .scroll-reveal-right,
   .scroll-reveal-scale,
+  .scroll-reveal-blur,
+  .scroll-view-depth,
   .page-settle-entrance,
-  .interaction-ripple-wave {
+  .interaction-ripple-wave,
+  .animate-ambient-drift,
+  .animate-mesh-float,
+  .animate-pulse-beacon,
+  .animate-satellite-orbit,
+  .animate-laser-travel,
+  .animate-photon-bridge,
+  .animate-plasma-travel,
+  .animate-spine-flow {
     opacity: 1 !important;
+    filter: none !important;
     transform: none !important;
     transition: none !important;
     animation: none !important;

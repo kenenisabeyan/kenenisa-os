@@ -415,7 +415,7 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            ENGINEERING R&D ROADMAP
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full">
+      <section id="roadmap" className="w-full">
         <SerpentineRoadmap
           title="Engineering R&D Methodology Roadmap"
           subtitle="How features and system methodologies in KENENISA OS are designed, tested, verified, and established."
@@ -458,7 +458,7 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            AI ADVISORY PIPELINE: Advanced Visual Diagram
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full relative bg-gradient-to-br from-purple-50/70 via-indigo-50/50 to-blue-50/60 py-16 sm:py-24 overflow-x-clip">
+      <section data-offscreen-section="true" className="w-full relative bg-gradient-to-br from-purple-50/70 via-indigo-50/50 to-blue-50/60 py-16 sm:py-24 overflow-x-clip">
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 relative z-10">
@@ -549,7 +549,7 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            PUBLIC vs PRIVATE ARCHITECTURE BOUNDARY
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full relative bg-gradient-to-br from-indigo-50/60 via-purple-50/40 to-cyan-50/60 py-16 sm:py-24 overflow-x-clip">
+      <section data-offscreen-section="true" className="w-full relative bg-gradient-to-br from-indigo-50/60 via-purple-50/40 to-cyan-50/60 py-16 sm:py-24 overflow-x-clip">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-8 relative z-10">
           <div className="text-center space-y-3 scroll-reveal">
             <h2 className="text-3xl sm:text-4xl font-black text-indigo-950 tracking-tight">
@@ -610,7 +610,7 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            FINAL CTA BANNER: Premium Glass
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-x-clip group scroll-reveal-scale">
+      <section data-offscreen-section="true" className="w-full relative bg-gradient-to-br from-cyan-50/60 via-white to-orange-50/60 py-16 sm:py-24 text-center overflow-x-clip group scroll-reveal-scale">
         <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-cyan-400/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -top-20 -right-20 w-64 h-64 bg-orange-400/10 rounded-full blur-3xl pointer-events-none" />
 

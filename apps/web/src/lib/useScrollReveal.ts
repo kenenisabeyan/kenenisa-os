@@ -13,7 +13,8 @@ export function useScrollReveal() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const selector = '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale';
+    const selector =
+      '.scroll-reveal, .scroll-reveal-left, .scroll-reveal-right, .scroll-reveal-scale, .scroll-reveal-blur';
 
     // If IntersectionObserver is not supported or user prefers reduced motion, reveal everything immediately
     if (!('IntersectionObserver' in window)) {
