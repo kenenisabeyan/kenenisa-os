@@ -39,7 +39,7 @@ export const EmptyStateCard: React.FC<EmptyStateCardProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center p-8 bg-white border border-slate-300 border-dashed rounded-2xl text-center shadow-xs ${className}`}
+      className={`flex flex-col items-center justify-center p-8 bg-white border border-slate-300 border-dashed rounded-2xl text-center shadow-xs animate-in fade-in slide-in-from-top-1 duration-200 scroll-box-lift ${className}`}
     >
       {icon ? (
         <div className="w-12 h-12 rounded-2xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-600 mb-4 shadow-xs">
@@ -57,7 +57,7 @@ export const EmptyStateCard: React.FC<EmptyStateCardProps> = ({
       {actionLabel && onAction && (
         <button
           onClick={onAction}
-          className="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white font-semibold text-xs shadow-md shadow-blue-500/20 transition-all duration-150 active:scale-[0.98]"
+          className="px-4 py-2 rounded-xl bg-[#3B82F6] hover:bg-blue-600 text-white font-semibold text-xs shadow-md shadow-blue-500/20 transition-[transform,opacity,background-color,box-shadow] duration-150 active:scale-[0.98]"
         >
           {actionLabel}
         </button>
@@ -81,7 +81,7 @@ export const ErrorStateCard: React.FC<ErrorStateCardProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center p-6 bg-rose-50 border border-rose-200 rounded-2xl text-center ${className}`}
+      className={`flex flex-col items-center justify-center p-6 bg-rose-50 border border-rose-200 rounded-2xl text-center animate-in fade-in slide-in-from-top-1 duration-200 ${className}`}
     >
       <div className="w-10 h-10 rounded-xl bg-rose-100 border border-rose-200 flex items-center justify-center text-rose-600 mb-3">
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -98,7 +98,7 @@ export const ErrorStateCard: React.FC<ErrorStateCardProps> = ({
       {onRetry && (
         <button
           onClick={onRetry}
-          className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition-all duration-150"
+          className="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition-[transform,opacity,background-color,box-shadow] duration-150"
         >
           Try Again
         </button>

@@ -34,7 +34,9 @@ export const RouteProfiler: React.FC<RouteProfilerProps> = ({ id, children }) =>
 
   return (
     <Profiler id={id} onRender={handleRender}>
-      {children}
+      <div key={id} className="route-content-enter">
+        {children}
+      </div>
     </Profiler>
   );
 };

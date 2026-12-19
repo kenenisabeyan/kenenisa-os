@@ -1,34 +1,35 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { AppLayout } from '../components/layout/AppLayout.js';
 import { RouteSuspenseFallback } from '../components/layout/RouteSuspenseFallback.js';
 import { RouteProfiler } from '../components/performance/RouteProfiler.js';
+import { lazyWithRetry } from '../lib/lazyWithRetry.js';
 
-// Lazy-loaded route components for high-speed code-splitting & instant sidebar transitions
-const DashboardPage = lazy(() => import('./DashboardPage.js').then((m) => ({ default: m.DashboardPage })));
-const GraduationPage = lazy(() => import('./GraduationPage.js').then((m) => ({ default: m.GraduationPage })));
-const AcademicsPage = lazy(() => import('./AcademicsPage.js').then((m) => ({ default: m.AcademicsPage })));
-const IntegrationsPage = lazy(() => import('./IntegrationsPage.js').then((m) => ({ default: m.IntegrationsPage })));
-const ExecutivePage = lazy(() => import('./ExecutivePage.js').then((m) => ({ default: m.ExecutivePage })));
-const WorkIntelligencePage = lazy(() => import('./WorkIntelligencePage.js').then((m) => ({ default: m.WorkIntelligencePage })));
-const IntelligencePage = lazy(() => import('./IntelligencePage.js').then((m) => ({ default: m.IntelligencePage })));
-const AnalyticsPage = lazy(() => import('./AnalyticsPage.js').then((m) => ({ default: m.AnalyticsPage })));
-const CareerPage = lazy(() => import('./CareerPage.js').then((m) => ({ default: m.CareerPage })));
-const SettingsPage = lazy(() => import('./SettingsPage.js').then((m) => ({ default: m.SettingsPage })));
-const OpportunitiesPage = lazy(() => import('./OpportunitiesPage.js').then((m) => ({ default: m.OpportunitiesPage })));
-const OpportunityDetailPage = lazy(() => import('./OpportunityDetailPage.js').then((m) => ({ default: m.OpportunityDetailPage })));
-const PlanningPage = lazy(() => import('./PlanningPage.js').then((m) => ({ default: m.PlanningPage })));
-const LearningPage = lazy(() => import('./LearningPage.js').then((m) => ({ default: m.LearningPage })));
-const SkillsPage = lazy(() => import('./SkillsPage.js').then((m) => ({ default: m.SkillsPage })));
-const EvidencePage = lazy(() => import('./EvidencePage.js').then((m) => ({ default: m.EvidencePage })));
-const ResultsPage = lazy(() => import('./ResultsPage.js').then((m) => ({ default: m.ResultsPage })));
-const ReviewsPage = lazy(() => import('./ReviewsPage.js').then((m) => ({ default: m.ReviewsPage })));
-const WorkstreamsPage = lazy(() => import('./WorkstreamsPage.js').then((m) => ({ default: m.WorkstreamsPage })));
-const GoalsPage = lazy(() => import('./GoalsPage.js').then((m) => ({ default: m.GoalsPage })));
-const ProjectsPage = lazy(() => import('./ProjectsPage.js').then((m) => ({ default: m.ProjectsPage })));
-const MilestonesPage = lazy(() => import('./MilestonesPage.js').then((m) => ({ default: m.MilestonesPage })));
-const TasksPage = lazy(() => import('./TasksPage.js').then((m) => ({ default: m.TasksPage })));
-const NotFoundPage = lazy(() => import('./NotFoundPage.js').then((m) => ({ default: m.NotFoundPage })));
+// Lazy-loaded route components with automatic stale-chunk reload recovery post-deploy
+const DashboardPage = lazyWithRetry(() => import('./DashboardPage.js').then((m) => ({ default: m.DashboardPage })));
+const GraduationPage = lazyWithRetry(() => import('./GraduationPage.js').then((m) => ({ default: m.GraduationPage })));
+const AcademicsPage = lazyWithRetry(() => import('./AcademicsPage.js').then((m) => ({ default: m.AcademicsPage })));
+const IntegrationsPage = lazyWithRetry(() => import('./IntegrationsPage.js').then((m) => ({ default: m.IntegrationsPage })));
+const ExecutivePage = lazyWithRetry(() => import('./ExecutivePage.js').then((m) => ({ default: m.ExecutivePage })));
+const WorkIntelligencePage = lazyWithRetry(() => import('./WorkIntelligencePage.js').then((m) => ({ default: m.WorkIntelligencePage })));
+const IntelligencePage = lazyWithRetry(() => import('./IntelligencePage.js').then((m) => ({ default: m.IntelligencePage })));
+const AnalyticsPage = lazyWithRetry(() => import('./AnalyticsPage.js').then((m) => ({ default: m.AnalyticsPage })));
+const CareerPage = lazyWithRetry(() => import('./CareerPage.js').then((m) => ({ default: m.CareerPage })));
+const SettingsPage = lazyWithRetry(() => import('./SettingsPage.js').then((m) => ({ default: m.SettingsPage })));
+const OpportunitiesPage = lazyWithRetry(() => import('./OpportunitiesPage.js').then((m) => ({ default: m.OpportunitiesPage })));
+const OpportunityDetailPage = lazyWithRetry(() => import('./OpportunityDetailPage.js').then((m) => ({ default: m.OpportunityDetailPage })));
+const PlanningPage = lazyWithRetry(() => import('./PlanningPage.js').then((m) => ({ default: m.PlanningPage })));
+const LearningPage = lazyWithRetry(() => import('./LearningPage.js').then((m) => ({ default: m.LearningPage })));
+const SkillsPage = lazyWithRetry(() => import('./SkillsPage.js').then((m) => ({ default: m.SkillsPage })));
+const EvidencePage = lazyWithRetry(() => import('./EvidencePage.js').then((m) => ({ default: m.EvidencePage })));
+const ResultsPage = lazyWithRetry(() => import('./ResultsPage.js').then((m) => ({ default: m.ResultsPage })));
+const ReviewsPage = lazyWithRetry(() => import('./ReviewsPage.js').then((m) => ({ default: m.ReviewsPage })));
+const WorkstreamsPage = lazyWithRetry(() => import('./WorkstreamsPage.js').then((m) => ({ default: m.WorkstreamsPage })));
+const GoalsPage = lazyWithRetry(() => import('./GoalsPage.js').then((m) => ({ default: m.GoalsPage })));
+const ProjectsPage = lazyWithRetry(() => import('./ProjectsPage.js').then((m) => ({ default: m.ProjectsPage })));
+const MilestonesPage = lazyWithRetry(() => import('./MilestonesPage.js').then((m) => ({ default: m.MilestonesPage })));
+const TasksPage = lazyWithRetry(() => import('./TasksPage.js').then((m) => ({ default: m.TasksPage })));
+const NotFoundPage = lazyWithRetry(() => import('./NotFoundPage.js').then((m) => ({ default: m.NotFoundPage })));
 
 export const AppShellPage: React.FC = () => {
   return (

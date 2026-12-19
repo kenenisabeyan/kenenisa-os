@@ -52,7 +52,7 @@ export const Badge: React.FC<BadgeProps> = ({ variant, label, className = '' }) 
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider border shadow-2xs backdrop-blur-md transition-all duration-200 ${style.bg} ${style.text} ${style.border} ${className}`}
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider border shadow-2xs backdrop-blur-md transition-[transform,opacity,background-color,border-color,box-shadow,color] duration-200 ${style.bg} ${style.text} ${style.border} ${className}`}
     >
       {showDot && (
         <span className="relative flex h-1.5 w-1.5">
