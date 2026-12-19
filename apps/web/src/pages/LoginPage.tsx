@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Navigate, Link, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../features/auth/useAuth.js';
 import { loginSchema } from '@kenenisa-os/shared';
-import { ApiError, isApiError } from '../lib/api-client.js';
+import { ApiError, isApiError, wakeBackend } from '../lib/api-client.js';
 import { ZapIcon } from '../components/common/ZapIcon.js';
 
 export const LoginPage: React.FC = () => {
@@ -14,8 +14,25 @@ export const LoginPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSlowWakeup, setIsSlowWakeup] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
   const [authError, setAuthError] = useState<string | null>(null);
+
+  // Pre-warm sleeping Render API instance as soon as user opens login after deployment
+  useEffect(() => {
+    void wakeBackend();
+  }, []);
+
+  useEffect(() => {
+    if (!isSubmitting) {
+      setIsSlowWakeup(false);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setIsSlowWakeup(true);
+    }, 3500);
+    return () => window.clearTimeout(timer);
+  }, [isSubmitting]);
 
   // If already authenticated, redirect to app shell
   if (authState === 'AUTHENTICATED') {
@@ -60,7 +77,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex items-center justify-center p-4 relative overflow-hidden font-sans">
+    <div className="min-h-dvh bg-[#F8FAFC] text-slate-900 flex items-center justify-center p-4 py-8 relative overflow-x-clip font-sans">
       {/* Background Subtle Accent Glows */}
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#3AB1EC]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#3B82F6]/10 rounded-full blur-3xl pointer-events-none" />
@@ -198,6 +215,15 @@ export const LoginPage: React.FC = () => {
             )}
           </div>
 
+          {isSlowWakeup && !authError && (
+            <div
+              role="status"
+              className="p-3 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-800 text-xs font-medium leading-relaxed"
+            >
+              Backend server is waking up from inactivity (Render free-tier cold start can take 30–50s). Signing you in automatically...
+            </div>
+          )}
+
           <button
             type="submit"
             id="login-submit-btn"
@@ -207,7 +233,7 @@ export const LoginPage: React.FC = () => {
             {isSubmitting ? (
               <>
                 <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                <span>Authenticating...</span>
+                <span>{isSlowWakeup ? 'Waking Backend Server...' : 'Authenticating...'}</span>
               </>
             ) : (
               <span>Sign In</span>

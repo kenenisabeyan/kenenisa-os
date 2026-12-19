@@ -47,7 +47,36 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
-    void checkAuth();
+    if (typeof window === 'undefined') {
+      void checkAuth();
+      return;
+    }
+
+    const publicPaths = new Set(['/', '/about', '/capabilities', '/how-it-works']);
+    const isPublicRoute = publicPaths.has(window.location.pathname);
+
+    if (!isPublicRoute) {
+      void checkAuth();
+      return;
+    }
+
+    // Defer auth session probe on public landing routes so mobile hero paint and scroll stay uncontended
+    const idleApi = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof idleApi.requestIdleCallback === 'function') {
+      const idleId = idleApi.requestIdleCallback(() => {
+        void checkAuth();
+      }, { timeout: 1200 });
+      return () => idleApi.cancelIdleCallback?.(idleId);
+    }
+
+    const timer = window.setTimeout(() => {
+      void checkAuth();
+    }, 650);
+    return () => window.clearTimeout(timer);
   }, [checkAuth]);
 
   const login = useCallback(async (credentials: LoginInput): Promise<PublicUserDto> => {

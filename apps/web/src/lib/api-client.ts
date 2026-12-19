@@ -75,6 +75,34 @@ export function invalidateApiCache(prefix?: string): void {
   }
 }
 
+let wakePromise: Promise<boolean> | null = null;
+let lastWakeAt = 0;
+
+/**
+ * Triggers a deduplicated, lightweight health ping to wake sleeping Render instances before auth or data calls.
+ */
+export function wakeBackend(): Promise<boolean> {
+  if (typeof window === 'undefined') return Promise.resolve(true);
+  const now = Date.now();
+  if (wakePromise && now - lastWakeAt < 30000) {
+    return wakePromise;
+  }
+  lastWakeAt = now;
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 55000);
+  wakePromise = fetch(`${BASE_URL}/api/v1/health`, {
+    method: 'GET',
+    credentials: 'omit',
+    signal: controller.signal,
+  })
+    .then((res) => res.ok)
+    .catch(() => false)
+    .finally(() => {
+      window.clearTimeout(timer);
+    });
+  return wakePromise;
+}
+
 /**
  * Prefetches an API endpoint into memory cache in the background (e.g. on sidebar link hover).
  */

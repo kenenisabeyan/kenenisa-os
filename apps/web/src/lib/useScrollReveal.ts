@@ -32,9 +32,9 @@ export function useScrollReveal() {
         }
       },
       {
-        // High-performance aggressive pre-reveal: triggers 240px before entering viewport for instant zero-lag display
+        // High-performance aggressive pre-reveal: triggers well before entering viewport on desktop & rapid mobile touch scrolls
         threshold: 0.01,
-        rootMargin: '240px 0px 240px 0px',
+        rootMargin: '320px 0px 320px 0px',
       }
     );
 
@@ -46,7 +46,7 @@ export function useScrollReveal() {
         const el = elements[i] as HTMLElement;
         const rect = el.getBoundingClientRect();
 
-        // Immediately reveal hero and the immediate next section so initial scroll is 100% fluid
+        // Immediately reveal hero, above-fold, and scrolled-past elements so touch momentum never flashes hidden cards
         if (rect.top <= viewportCeiling) {
           el.classList.add('is-revealed');
         } else {
@@ -58,29 +58,40 @@ export function useScrollReveal() {
     // Run on initial paint via RAF for zero layout thrashing
     const rafId = requestAnimationFrame(observeUnrevealed);
 
-    // Watch for newly mounted DOM nodes (e.g. lazy-loaded content or tab switches) without monitoring class attributes
+    // Watch for newly mounted DOM nodes (excluding click ripples) without monitoring class attributes
     let mutationRaf: number | null = null;
     const mutationObserver = new MutationObserver((mutations) => {
-      let hasNewNodes = false;
+      let hasRelevantNodes = false;
       for (let i = 0; i < mutations.length; i++) {
-        if (mutations[i].addedNodes.length > 0) {
-          hasNewNodes = true;
-          break;
+        const added = mutations[i].addedNodes;
+        for (let j = 0; j < added.length; j++) {
+          const node = added[j];
+          if (node instanceof HTMLElement && !node.classList.contains('interaction-ripple-wave')) {
+            hasRelevantNodes = true;
+            break;
+          }
         }
+        if (hasRelevantNodes) break;
       }
-      if (hasNewNodes) {
+      if (hasRelevantNodes) {
         if (mutationRaf) cancelAnimationFrame(mutationRaf);
         mutationRaf = requestAnimationFrame(observeUnrevealed);
       }
     });
 
+    const handleHashChange = () => {
+      requestAnimationFrame(observeUnrevealed);
+    };
+
     if (document.body) {
       mutationObserver.observe(document.body, { childList: true, subtree: true });
     }
+    window.addEventListener('hashchange', handleHashChange, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
       if (mutationRaf) cancelAnimationFrame(mutationRaf);
+      window.removeEventListener('hashchange', handleHashChange);
       observer.disconnect();
       mutationObserver.disconnect();
     };

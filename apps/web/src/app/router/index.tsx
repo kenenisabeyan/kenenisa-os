@@ -9,14 +9,50 @@ import { HowItWorksPage } from '../../pages/HowItWorksPage.js';
 import { CapabilitiesPage } from '../../pages/CapabilitiesPage.js';
 import { AboutPage } from '../../pages/AboutPage.js';
 
+const CHUNK_RELOAD_KEY = 'kenenisa-os-chunk-reload';
+
+/**
+ * Wraps dynamic route imports so stale hashed chunks after a new deployment automatically recover once via reload.
+ */
+function lazyWithRetry<TProps = Record<string, never>>(
+  factory: () => Promise<{ default: React.ComponentType<TProps> }>,
+): React.LazyExoticComponent<React.ComponentType<TProps>> {
+  return lazy(async () => {
+    try {
+      const mod = await factory();
+      if (typeof window !== 'undefined') {
+        window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+      }
+      return mod;
+    } catch (error) {
+      if (typeof window !== 'undefined') {
+        const message = error instanceof Error ? error.message : String(error);
+        const isChunkError =
+          message.includes('Failed to fetch dynamically imported module') ||
+          message.includes('Importing a module script failed') ||
+          message.includes('ChunkLoadError');
+        const currentPath = window.location.pathname + window.location.search;
+        const reloadedFor = window.sessionStorage.getItem(CHUNK_RELOAD_KEY);
+
+        if (isChunkError && reloadedFor !== currentPath) {
+          window.sessionStorage.setItem(CHUNK_RELOAD_KEY, currentPath);
+          window.location.reload();
+          return new Promise<{ default: React.ComponentType<TProps> }>(() => {});
+        }
+      }
+      throw error;
+    }
+  });
+}
+
 // Lazy-loaded auth and app pages
-const LoginPage = lazy(() => import('../../pages/LoginPage.js').then((m) => ({ default: m.LoginPage })));
-const ForgotPasswordPage = lazy(() => import('../../pages/ForgotPasswordPage.js').then((m) => ({ default: m.ForgotPasswordPage })));
-const ForgotEmailPage = lazy(() => import('../../pages/ForgotEmailPage.js').then((m) => ({ default: m.ForgotEmailPage })));
-const AppShellPage = lazy(() => import('../../pages/AppShellPage.js').then((m) => ({ default: m.AppShellPage })));
+const LoginPage = lazyWithRetry(() => import('../../pages/LoginPage.js').then((m) => ({ default: m.LoginPage })));
+const ForgotPasswordPage = lazyWithRetry(() => import('../../pages/ForgotPasswordPage.js').then((m) => ({ default: m.ForgotPasswordPage })));
+const ForgotEmailPage = lazyWithRetry(() => import('../../pages/ForgotEmailPage.js').then((m) => ({ default: m.ForgotEmailPage })));
+const AppShellPage = lazyWithRetry(() => import('../../pages/AppShellPage.js').then((m) => ({ default: m.AppShellPage })));
 
 const TopLevelLoader: React.FC = () => (
-  <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-4">
+  <div className="min-h-dvh bg-[#F8FAFC] flex flex-col items-center justify-center p-4">
     <div className="w-10 h-10 border-4 border-blue-500/20 border-t-blue-600 rounded-full animate-spin" />
   </div>
 );

@@ -163,22 +163,22 @@ dialog {
 /* ── Modern Dynamic Animations & Glass Utilities ───────────────────────────── */
 @keyframes floatSlow {
   0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
   50% {
-    transform: translateY(-8px) rotate(0.5deg);
+    transform: translate3d(0, -8px, 0) rotate(0.5deg);
   }
 }
 
 @keyframes meshFloat {
   0% {
-    transform: translate(0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate(25px, -25px) scale(1.1);
+    transform: translate3d(25px, -25px, 0) scale(1.1);
   }
   100% {
-    transform: translate(0, 0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -305,20 +305,16 @@ dialog {
 }
 
 @keyframes spineGradientFlow {
-  0% {
-    background-position: 0% 0%;
+  0%, 100% {
+    opacity: 0.78;
   }
   50% {
-    background-position: 0% 100%;
-  }
-  100% {
-    background-position: 0% 0%;
+    opacity: 1;
   }
 }
 
 .animate-spine-flow {
-  background-size: 100% 300%;
-  animation: spineGradientFlow 7s ease infinite;
+  animation: spineGradientFlow 3.5s ease-in-out infinite;
 }
 
 @keyframes shimmerSweep {
@@ -362,22 +358,20 @@ dialog {
 
 @keyframes photonBridge {
   0% {
-    left: -10%;
     opacity: 0;
-    transform: scaleX(0.2);
+    transform: translate3d(-4px, 0, 0) scaleX(0.35);
   }
   30% {
     opacity: 1;
-    transform: scaleX(1);
+    transform: translate3d(8px, 0, 0) scaleX(1);
   }
   70% {
     opacity: 1;
-    transform: scaleX(1);
+    transform: translate3d(16px, 0, 0) scaleX(1);
   }
   100% {
-    left: 110%;
     opacity: 0;
-    transform: scaleX(0.2);
+    transform: translate3d(26px, 0, 0) scaleX(0.35);
   }
 }
 
@@ -551,15 +545,49 @@ dialog {
 /* Subtle floating ambient parallax movement */
 @keyframes ambientDrift {
   0%, 100% {
-    transform: translate(0, 0);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate(14px, -16px);
+    transform: translate3d(14px, -16px, 0);
   }
 }
 
 .animate-ambient-drift {
   animation: ambientDrift 12s ease-in-out infinite;
+}
+
+/* Mobile-tuned rapid reveal dynamics: never stall rapid touch-flick scrolling */
+@media (max-width: 767px) {
+  .scroll-reveal {
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .scroll-reveal-left {
+    transform: translate3d(-14px, 0, 0);
+    transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .scroll-reveal-right {
+    transform: translate3d(14px, 0, 0);
+    transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .scroll-reveal-scale {
+    transform: scale(0.97) translate3d(0, 10px, 0);
+    transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1), transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .delay-150,
+  .delay-200,
+  .delay-250,
+  .delay-300,
+  .delay-375,
+  .delay-450,
+  .delay-500,
+  .delay-600 {
+    transition-delay: 90ms;
+  }
 }
 
 /* ── Interactive Tactile Shockwave & Click Dynamics ────────────────────────── */

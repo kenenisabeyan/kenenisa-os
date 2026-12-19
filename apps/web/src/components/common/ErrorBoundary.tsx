@@ -24,16 +24,41 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   private handleReset = (): void => {
+    const msg = this.state.error?.message || '';
+    const isStaleChunk =
+      msg.includes('Failed to fetch dynamically imported module') ||
+      msg.includes('Importing a module script failed') ||
+      msg.includes('ChunkLoadError');
+
+    if (isStaleChunk && typeof window !== 'undefined') {
+      window.location.reload();
+      return;
+    }
+
     this.setState({ hasError: false, error: undefined });
   };
 
   public render(): ReactNode {
     if (this.state.hasError) {
+      const msg = this.state.error?.message || '';
+      const isStaleChunk =
+        msg.includes('Failed to fetch dynamically imported module') ||
+        msg.includes('Importing a module script failed') ||
+        msg.includes('ChunkLoadError');
+
       return (
-        <div className="p-8 max-w-2xl mx-auto my-12">
+        <div className="p-4 sm:p-8 max-w-2xl mx-auto my-8 sm:my-12">
           <ErrorStateCard
-            title="An unexpected application error occurred"
-            message={this.state.error?.message || 'Something went wrong while rendering this section.'}
+            title={
+              isStaleChunk
+                ? 'A newer deployment is available'
+                : 'An unexpected application error occurred'
+            }
+            message={
+              isStaleChunk
+                ? 'The app was updated cleanly in production. Tap retry to load the latest deployed assets.'
+                : this.state.error?.message || 'Something went wrong while rendering this section.'
+            }
             onRetry={this.handleReset}
           />
         </div>

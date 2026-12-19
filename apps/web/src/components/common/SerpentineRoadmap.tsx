@@ -196,11 +196,11 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
         @keyframes waterPulse {
           0%, 100% {
             opacity: 0.65;
-            transform: scale(1.35);
+            transform: translate3d(0, 0, 0) scale(1.35);
           }
           50% {
             opacity: 0.95;
-            transform: scale(1.50);
+            transform: translate3d(0, 0, 0) scale(1.50);
           }
         }
         .animate-water-flow {
@@ -304,8 +304,8 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
           </div>
 
           {/* ── Interactive Mobile Stage Switcher & Flow Bar (Visible on Mobile) ── */}
-          <div className="md:hidden flex items-center justify-between bg-white/80 backdrop-blur-md p-2.5 rounded-2xl border border-slate-200/90 shadow-sm mb-6 relative z-20">
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <div className="md:hidden flex items-center justify-between bg-white/95 p-2.5 rounded-2xl border border-slate-200/90 shadow-sm mb-6 relative z-20">
+            <div className="flex items-center gap-1.5 overflow-x-auto touch-pan-x no-scrollbar py-0.5">
               {steps.map((s, sIdx) => {
                 const isCur = activeStepIndex === sIdx;
                 return (
@@ -357,24 +357,16 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
             </button>
           </div>
 
-          {/* ── Vertical Animated Energy Spine (Visible on Mobile) - GPU Composited ── */}
-          <div className="md:hidden absolute left-[22px] top-16 bottom-6 w-2 rounded-full z-0 overflow-visible pointer-events-none transform-gpu will-change-transform">
+          {/* ── Vertical Animated Energy Spine (Visible on Mobile) - Paint Isolated ── */}
+          <div className="md:hidden absolute left-[22px] top-16 bottom-6 w-2 rounded-full z-0 overflow-clip pointer-events-none transform-gpu [contain:layout_style_paint]">
             {/* Ambient Background Track */}
-            <div className="absolute inset-0 w-full rounded-full bg-slate-200/90 shadow-[0_0_8px_rgba(32,181,214,0.15)]" />
+            <div className="absolute inset-0 w-full rounded-full bg-slate-200/90" />
 
-            {/* Glowing Moving Gradient Dynamic Spectrum */}
-            <div className="absolute inset-0 w-full rounded-full bg-gradient-to-b from-[#20B5D6] via-[#FE721D] via-[#20B5D6] via-[#FE721D] to-[#20B5D6] animate-spine-flow shadow-[0_0_12px_rgba(32,181,214,0.35)]" />
+            {/* Glowing Gradient Spectrum */}
+            <div className="absolute inset-0 w-full rounded-full bg-gradient-to-b from-[#20B5D6] via-[#FE721D] to-[#20B5D6] animate-spine-flow" />
 
             {/* Primary High-Speed Flowing Laser Pulse */}
-            <div className="absolute left-1/2 -translate-x-1/2 w-2.5 h-24 rounded-full bg-gradient-to-b from-transparent via-white to-transparent shadow-[0_0_16px_#20B5D6] animate-laser-travel" />
-
-            {/* Secondary Interleaved Flowing Laser Pulse */}
-            <div className="absolute left-1/2 -translate-x-1/2 w-2.5 h-28 rounded-full bg-gradient-to-b from-transparent via-orange-300 to-transparent shadow-[0_0_18px_#FE721D] animate-laser-travel-delayed" />
-
-            {/* Micro-spark particles floating along the spine */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-1/4 w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#fff] animate-particle-float-1" />
-            <div className="absolute left-1/2 -translate-x-1/2 top-1/2 w-1.5 h-1.5 rounded-full bg-cyan-200 shadow-[0_0_6px_#20B5D6] animate-particle-float-2" />
-            <div className="absolute left-1/2 -translate-x-1/2 top-3/4 w-1.5 h-1.5 rounded-full bg-orange-200 shadow-[0_0_6px_#FE721D] animate-particle-float-3" />
+            <div className="absolute left-1/2 -translate-x-1/2 w-2.5 h-24 rounded-full bg-gradient-to-b from-transparent via-white to-transparent animate-laser-travel" />
           </div>
 
           {/* Steps List */}
@@ -390,44 +382,35 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
                 >
                   {/* ── MOBILE CARD LAYOUT (Renders for ALL steps on mobile) ── */}
                   <div className="md:hidden flex flex-col relative z-10 w-full space-y-4">
-                    {/* Step Icon & Badge with Radar Pulse & Satellite Orbit */}
+                    {/* Step Icon & Badge with Focused Radar Pulse on Active Step */}
                     <div className="flex items-center gap-3">
                       <div className="relative shrink-0">
-                        {/* Outer Concentric Radar Pulse Beacon */}
-                        <div
-                          className="absolute -inset-2 rounded-full animate-pulse-beacon opacity-75 pointer-events-none"
-                          style={{ backgroundColor: step.themeColor }}
-                        />
-                        <div
-                          className="absolute -inset-4 rounded-full animate-pulse-beacon opacity-40 pointer-events-none"
-                          style={{ backgroundColor: step.themeColor, animationDelay: '1.2s' }}
-                        />
-
-                        {/* Orbiting Satellite Electron Particle */}
-                        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                          <div className="animate-satellite-orbit w-full h-full flex items-center justify-center">
+                        {isActive && (
+                          <>
                             <div
-                              className="w-2 h-2 rounded-full shadow-[0_0_8px_currentColor]"
-                              style={{ backgroundColor: step.themeColor, color: step.themeColor }}
+                              className="absolute -inset-2 rounded-full animate-pulse-beacon opacity-75 pointer-events-none"
+                              style={{ backgroundColor: step.themeColor }}
                             />
-                          </div>
-                        </div>
-
-                        {/* Ambient Glow */}
-                        <div
-                          className="absolute inset-0 rounded-full opacity-40 blur-xs pointer-events-none"
-                          style={{ backgroundColor: step.themeColor }}
-                        />
+                            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                              <div className="animate-satellite-orbit w-full h-full flex items-center justify-center">
+                                <div
+                                  className="w-2 h-2 rounded-full"
+                                  style={{ backgroundColor: step.themeColor }}
+                                />
+                              </div>
+                            </div>
+                          </>
+                        )}
 
                         {/* Step Circle Badge */}
                         <button
                           onClick={() => setActiveStepIndex(isActive ? null : idx)}
-                          className={`relative w-12 h-12 rounded-full bg-white border-4 flex flex-col items-center justify-center shadow-md animate-step-breathe transition-all duration-300 cursor-pointer ${
+                          className={`relative w-12 h-12 rounded-full bg-white border-4 flex flex-col items-center justify-center shadow-md transition-transform duration-200 cursor-pointer ${
                             isActive ? 'scale-110 ring-4 ring-offset-2' : ''
                           }`}
                           style={{
                             borderColor: step.themeColor,
-                            boxShadow: `0 4px 18px ${step.themeColor}40`,
+                            boxShadow: `0 4px 14px ${step.themeColor}35`,
                           }}
                         >
                           <span className="text-[8px] font-extrabold text-slate-400 uppercase tracking-widest">
@@ -456,9 +439,9 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
                     <div
                       id={`mobile-step-card-${idx}`}
                       onClick={() => setActiveStepIndex(isActive ? null : idx)}
-                      className={`relative overflow-hidden bg-white/95 backdrop-blur-md rounded-2xl p-4 sm:p-5 border transition-all duration-300 space-y-4 ml-6 sm:ml-8 cursor-pointer group ${
+                      className={`relative overflow-clip [contain:layout_style] bg-white rounded-2xl p-4 sm:p-5 border transition-[border-color,box-shadow,transform] duration-200 space-y-4 ml-6 sm:ml-8 cursor-pointer group ${
                         isActive
-                          ? 'border-transparent ring-2 scale-[1.01] shadow-2xl'
+                          ? 'border-transparent ring-2 scale-[1.01] shadow-xl'
                           : 'border-slate-200/90 shadow-md hover:border-slate-300'
                       }`}
                       style={
@@ -477,37 +460,27 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
 
                       {/* Animated Circuit Connector Branch from Spine into Card */}
                       <div
-                        className="absolute -left-6 top-7 w-6 h-[2px] pointer-events-none overflow-hidden"
+                        className="absolute -left-6 top-7 w-6 h-[2px] pointer-events-none overflow-clip"
                         style={{
                           background: `linear-gradient(90deg, ${step.themeColor} 0%, ${step.themeColor}99 100%)`,
                         }}
                       >
-                        <div className="absolute inset-0 w-2 h-full bg-white shadow-[0_0_8px_#fff] rounded-full animate-photon-bridge" />
+                        <div className="absolute inset-y-0 left-0 w-2 h-full bg-white rounded-full animate-photon-bridge" />
                       </div>
 
-                      {/* Left-Side Glowing Animated Energy Runner Bar (Dual-Layer Plasma Channel) */}
-                      <div className="absolute left-0 top-0 bottom-0 w-2 rounded-l-2xl overflow-hidden bg-slate-100/90 pointer-events-none">
-                        {/* Ambient Base Pulsing Glow */}
+                      {/* Left-Side Glowing Animated Energy Runner Bar (Paint Isolated) */}
+                      <div className="absolute left-0 top-0 bottom-0 w-2 rounded-l-2xl overflow-clip [contain:layout_paint] bg-slate-100/90 pointer-events-none">
+                        {/* Ambient Base Glow */}
                         <div
-                          className="absolute inset-0 opacity-30 animate-neon-border-pulse"
+                          className="absolute inset-0 opacity-25"
                           style={{ backgroundColor: step.themeColor }}
                         />
 
                         {/* Primary Laser Plasma Runner */}
                         <div
-                          className="absolute w-full h-28 rounded-full animate-plasma-travel"
+                          className="absolute w-full h-24 rounded-full animate-plasma-travel"
                           style={{
                             background: `linear-gradient(180deg, transparent 0%, #ffffff 30%, ${step.themeColor} 70%, transparent 100%)`,
-                            boxShadow: `0 0 12px ${step.themeColor}, 0 0 24px ${step.themeColor}99`,
-                          }}
-                        />
-
-                        {/* Secondary Faster Plasma Runner */}
-                        <div
-                          className="absolute w-full h-20 rounded-full animate-plasma-travel-fast"
-                          style={{
-                            background: `linear-gradient(180deg, transparent 0%, #ffffff 40%, ${step.themeColor} 80%, transparent 100%)`,
-                            boxShadow: `0 0 10px ${step.themeColor}`,
                           }}
                         />
                       </div>
@@ -674,7 +647,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
                   <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center justify-center z-20">
                     <div className="relative flex items-center justify-center">
                       <div
-                        className="absolute inset-0 rounded-full blur-3xl opacity-70 transition-all duration-300 group-hover:opacity-100 scale-140 pointer-events-none animate-water-pulse"
+                        className="absolute inset-0 rounded-full blur-3xl opacity-70 transition-all duration-300 group-hover:opacity-100 scale-140 pointer-events-none transform-gpu animate-water-pulse"
                         style={{ backgroundColor: step.themeColor }}
                       />
 
