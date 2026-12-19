@@ -28,6 +28,25 @@
   --scroll-progress: 0;
 }
 
+/* ── Typed Animatable Custom Properties (GPU-Interpolated Transitions) ──── */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --glow-alpha {
+  syntax: '<number>';
+  initial-value: 0.16;
+  inherits: false;
+}
+
+@property --beam-scale {
+  syntax: '<number>';
+  initial-value: 0.58;
+  inherits: false;
+}
+
 /* ── Base Resets & Global Typography ─────────────────────────────────────── */
 *,
 *::before,
@@ -579,6 +598,131 @@ dialog {
   transition-timing-function: var(--ease-spring-soft);
 }
 
+/* GPU-composited card top laser sweep (zero width/left layout reflow) */
+.laser-beam-sweep {
+  transform: scaleX(var(--beam-scale));
+  transform-origin: center;
+  opacity: 0.8;
+  will-change: transform, opacity;
+  transition-property: transform, opacity, --beam-scale;
+  transition-duration: 380ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.group:hover .laser-beam-sweep,
+.group\/step:hover .laser-beam-sweep,
+.group\/item:hover .laser-beam-sweep,
+.group\/box:hover .laser-beam-sweep {
+  --beam-scale: 1;
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* Animatable conic perimeter glow driven by registered @property --beam-angle */
+@keyframes conicBeamSpin {
+  from {
+    --beam-angle: 0deg;
+  }
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+.conic-beam-ring {
+  position: relative;
+}
+
+.conic-beam-ring::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    rgba(32, 181, 214, var(--glow-alpha)) 75deg,
+    rgba(254, 114, 29, var(--glow-alpha)) 145deg,
+    transparent 215deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition-property: opacity, --glow-alpha;
+  transition-duration: 320ms;
+  transition-timing-function: var(--ease-out-expo);
+}
+
+.conic-beam-ring:hover::after,
+.conic-beam-ring:focus-within::after {
+  --glow-alpha: 0.72;
+  opacity: 1;
+  animation: conicBeamSpin 4.5s linear infinite;
+}
+
+/* Real Composited Keyframe System for Drawers, Modals, Accordions & Toasts */
+@keyframes uiElementEnter {
+  from {
+    opacity: var(--enter-opacity, 1);
+    transform: translate3d(var(--enter-x, 0px), var(--enter-y, 0px), 0) scale(var(--enter-scale, 1));
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-in {
+  --enter-opacity: 1;
+  --enter-x: 0px;
+  --enter-y: 0px;
+  --enter-scale: 1;
+  animation: uiElementEnter 260ms var(--ease-out-expo) both;
+  will-change: transform, opacity;
+}
+
+.animate-in.fade-in {
+  --enter-opacity: 0;
+}
+
+.animate-in.slide-in-from-right {
+  --enter-x: 100%;
+}
+
+.animate-in.slide-in-from-left {
+  --enter-x: -100%;
+}
+
+.animate-in.slide-in-from-top-1 {
+  --enter-y: -6px;
+}
+
+.animate-in.slide-in-from-bottom-3 {
+  --enter-y: 14px;
+  --enter-scale: 0.98;
+}
+
+.animate-in.zoom-in-95 {
+  --enter-opacity: 0;
+  --enter-scale: 0.95;
+  --enter-y: 8px;
+}
+
+.animate-in.duration-200 {
+  animation-duration: 200ms;
+}
+
+.animate-in.duration-300 {
+  animation-duration: 300ms;
+}
+
+.animate-fade-in {
+  animation: pageSettleIn 200ms var(--ease-out-expo) both;
+}
+
 .scroll-snap-track {
   scroll-snap-type: x proximity;
   scroll-padding-inline: 1rem;
@@ -774,6 +918,10 @@ select:focus-visible {
   .scroll-view-depth,
   .page-settle-entrance,
   .interaction-ripple-wave,
+  .animate-in,
+  .animate-fade-in,
+  .conic-beam-ring::after,
+  .laser-beam-sweep,
   .animate-ambient-drift,
   .animate-mesh-float,
   .animate-pulse-beacon,
