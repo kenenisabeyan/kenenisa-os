@@ -215,7 +215,7 @@ Architectural guarantees enforced structurally across services and database tran
 | **Observability** | Sub-millisecond span clarity | `AsyncLocalStorage` + `hrtime.bigint()` + `Server-Timing` | [`api/src/lib/README.md`](../../apps/api/src/lib/README.md) |
 | **Resilience** | Cold-start immunity | Web `60s` timeout + Prisma `3x` exponential DB retry | [`web/src/lib/README.md`](../../apps/web/src/lib/README.md) |
 | **Access Governance** | Fail-closed multi-tenancy | `requireRole('OWNER', 'ADMIN')` + `userId` scoping | [`users/README.md`](../../apps/api/src/domain/users/README.md) |
-| **NFR &amp; Quality** | **`NFR-05`** | Strict compile parity &amp; `0` lint warnings | Composite TypeScript refs + ESLint `--max-warnings 0` + `21` API &amp; `15` Web (`59` tests) + `10` E2E specs | [`.github/workflows/README.md`](../../.github/workflows/README.md) |
+| **NFR &amp; Quality** | **`NFR-05`** | Strict compile parity &amp; `0` lint warnings | Composite TypeScript refs + ESLint `--max-warnings 0` + `21` API &amp; `16` Web (`64` tests) + `10` E2E specs | [`.github/workflows/README.md`](../../.github/workflows/README.md) |
 
 </details>
 

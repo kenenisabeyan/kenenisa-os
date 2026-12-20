@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="../../../../README.md">
-  <img src="../../../../docs/assets/design-system-palette.svg" alt="KENENISA OS 33-Screen Route Architecture" width="100%" />
+  <img src="../../../../docs/assets/design-system-palette.svg" alt="KENENISA OS 34-Screen Route Architecture" width="100%" />
 </a>
 
 <br />
@@ -14,7 +14,7 @@
 
 # 🖥️ Frontend Screen & Route Architecture (`apps/web/src/pages`)
 
-Complete catalog of all **33 React 19 page modules** spanning the public product showcase, zero-trust auth recovery flows, and the protected multi-domain OS workspace (`/app/*`).
+Complete catalog of all **34 React 19 page modules** spanning the public product showcase, zero-trust auth recovery flows, and the protected multi-domain OS workspace (`/app/*`).
 
 ---
 
@@ -33,7 +33,7 @@ Guarded by `ProtectedRoute`, code-split via [`lazyWithRetry`](../lib/lazyWithRet
 - **Command & Strategy**: `DashboardPage`, `ExecutivePage`, `WorkstreamsPage`, `GoalsPage`, `ProjectsPage`, `MilestonesPage`, `TasksPage`
 - **Time, Telemetry & Export**: `PlanningPage` (`/app/planning/*`), `ResultsPage`, `AnalyticsPage`, `ReviewsPage`
 - **ASTU & Mastery**: `GraduationPage`, `AcademicsPage`, `LearningPage`, `SkillsPage`, `EvidencePage`
-- **Career, AI & Ops**: `OpportunitiesPage`, `OpportunityDetailPage` (`:id`), `CareerPage`, `IntelligencePage`, `WorkIntelligencePage`, `IntegrationsPage`, `SettingsPage`, `NotFoundPage`
+- **Career, AI, Users & Ops**: `OpportunitiesPage`, `OpportunityDetailPage` (`:id`), `CareerPage`, `IntelligencePage`, `WorkIntelligencePage`, `IntegrationsPage`, `UsersPage` (`/app/users`, `OWNER`/`ADMIN`), `SettingsPage`, `NotFoundPage`
 
 ---
 
@@ -41,4 +41,4 @@ Guarded by `ProtectedRoute`, code-split via [`lazyWithRetry`](../lib/lazyWithRet
 
 - **Native View Transitions Across Views & Tabs**: View-mode toggles (`Board / Grid / List / Timeline / Matrix / Category`), period/horizon selectors, weekly review switches, and audit trail filters trigger `runViewTransition` paired with `.tab-panel-enter` and `.stagger-children` cascades.
 - **Zero-Lag Public Entrance vs Self-Healing Code-Split Shell**: Public pages load synchronously in the root chunk; authenticated workspaces split cleanly into independent chunks (`dist/assets/*.js`) with automatic stale-chunk reload recovery.
-- **Friendly Domain Aliases**: Top-level URLs (`/goals`, `/tasks`, `/projects`, `/workstreams`, `/planning`, `/evidence`, `/career`, `/reviews`, `/reflection`, `/dashboard`) seamlessly redirect into `/app/*`.
+- **Friendly Domain Aliases**: Top-level URLs (`/goals`, `/tasks`, `/projects`, `/workstreams`, `/planning`, `/evidence`, `/career`, `/reviews`, `/reflection`, `/users`, `/dashboard`) seamlessly redirect into `/app/*`.

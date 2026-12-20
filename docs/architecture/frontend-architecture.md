@@ -39,9 +39,9 @@ apps/web/src/
 │   ├── layout/          # AppLayout, PublicLayout, Sidebar, MobileNav, PageHeader, RouteSuspenseFallback
 │   ├── performance/     # RouteProfiler & PerformanceInspectorModal
 │   └── ui/              # Badge, Breadcrumbs, GlobalSearchModal, QuickActionModal, StateCard, Toast
-├── features/            # 19 feature API clients, auth context & Vitest domain contract suites
+├── features/            # 20 feature API clients, auth context & Vitest contract suites
 ├── lib/                 # api-client, viewTransitions, smoothScroll, useScrollSpy/Reveal, lazyWithRetry, profiler
-├── pages/               # 33 screen modules (4 static public, 3 recovery, 26 lazy /app/* views)
+├── pages/               # 34 screen modules (4 static public, 3 recovery, 27 lazy /app/* views incl. UsersPage)
 ├── services/            # Unified API service helpers (api.ts)
 └── index.css            # Design tokens, @property tokens, View Transitions & GPU keyframes
 ```

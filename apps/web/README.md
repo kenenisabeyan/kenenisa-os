@@ -11,7 +11,7 @@
 [![Vite 5](https://img.shields.io/badge/Vite-5.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![React Router 7](https://img.shields.io/badge/Router-v7.18-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Web Tests](https://img.shields.io/badge/Vitest-59/59_Passing-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--build)
+[![Web Tests](https://img.shields.io/badge/Vitest-64/64_Passing-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--build)
 
 </div>
 
@@ -50,16 +50,16 @@ flowchart LR
 
 ---
 
-## 📂 Source Layout (`19 Features • 33 Pages • 15 Lib Modules`)
+## 📂 Source Layout (`20 Features • 34 Pages • 16 Lib Files`)
 
 | Path | Responsibility | Guide |
 | :--- | :--- | :--- |
 | `src/app/` | `config/`, `providers/`, and `router/` (`PublicLayout` + `ProtectedRoute /app/*`) | [`src/app/router/index.tsx`](./src/app/router/index.tsx) |
 | `src/components/` | UI primitives, pinned layouts, `PageAiCopilot` &amp; `PerformanceInspectorModal` | [`src/components/README.md`](./src/components/README.md) |
-| `src/features/` | 19 feature API clients &amp; domain contract modules | [`src/features/README.md`](./src/features/README.md) |
+| `src/features/` | 20 feature API clients &amp; domain contract modules (incl. `users/`) | [`src/features/README.md`](./src/features/README.md) |
 | `src/lib/` | `api-client`, `viewTransitions`, `smoothScroll`, scroll hooks, `lazyWithRetry` &amp; profiler | [`src/lib/README.md`](./src/lib/README.md) |
 | `src/services/` | Centralized domain API wrapper layer ([`api.ts`](./src/services/api.ts)) | [`src/services/api.ts`](./src/services/api.ts) |
-| `src/pages/` | 33 page views (Public, Recovery, Command Center, Kanban, Planning, Analytics...) | [`src/pages/README.md`](./src/pages/README.md) |
+| `src/pages/` | 34 page views (Public, Recovery, Command Center, Kanban, Planning, Users RBAC...) | [`src/pages/README.md`](./src/pages/README.md) |
 | `e2e/` | 10 Playwright full-stack browser specs | [`e2e/README.md`](./e2e/README.md) |
 
 ---
@@ -73,7 +73,7 @@ npm run dev:web
 # Compile strict TypeScript & production Vite bundle into dist/
 npm run build --workspace=@kenenisa-os/web
 
-# Run Vitest unit suite (59 tests across 15 files) & Playwright E2E (10 specs)
+# Run Vitest unit suite (64 tests across 16 files) & Playwright E2E (10 specs)
 npm test --workspace=@kenenisa-os/web
 npm run test:e2e --workspace=@kenenisa-os/web
 ```

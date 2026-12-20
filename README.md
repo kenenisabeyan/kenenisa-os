@@ -14,7 +14,7 @@
 [![Prisma 6.19](https://img.shields.io/badge/Prisma-6.19.3-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon_16+-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Tests](https://img.shields.io/badge/Tests-21_API_%2B_15_Web_Suites-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--quality-gates)
+[![Tests](https://img.shields.io/badge/Tests-21_API_%2B_16_Web_Suites-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--quality-gates)
 
 <br />
 
@@ -37,7 +37,7 @@
 
 ## ⚡ Executive Overview
 
-Most productivity tools fail engineers because they scatter context across disconnected notes, static checklists, and unverified schedules. **KENENISA OS** solves this with a strict relational **6-tier execution hierarchy**, **zero-contradictory-state domain modeling**, and **deterministic decision scoring** across **46 Prisma models**, **21 Express domain modules**, and **33 React application screens**.
+Most productivity tools fail engineers because they scatter context across disconnected notes, static checklists, and unverified schedules. **KENENISA OS** solves this with a strict relational **6-tier execution hierarchy**, **zero-contradictory-state domain modeling**, and **deterministic decision scoring** across **46 Prisma models**, **21 Express domain modules**, and **34 React application screens**.
 
 <table>
   <tr>
@@ -397,7 +397,7 @@ curl -s http://localhost:3000/api/v1/ready
 
 ## 🧪 Testing & Quality Gates
 
-KENENISA OS enforces zero-warning TypeScript & ESLint validation in CI alongside **21 API suites (Vitest + Supertest)**, **15 Web unit suites (59 Vitest + JSDOM tests)**, and **10 Playwright E2E specs**:
+KENENISA OS enforces zero-warning TypeScript & ESLint validation in CI alongside **21 API suites (Vitest + Supertest)**, **16 Web unit suites (64 Vitest + JSDOM tests)**, and **10 Playwright E2E specs**:
 
 ```bash
 npm run typecheck                  # Strict monorepo TS project references + Web typecheck
@@ -441,11 +441,11 @@ npm run format:check               # Verifies Prettier formatting consistency
 | &nbsp;&nbsp;↳ `src/domain/integration/` | Bidirectional DAG/Rollup Cascades &amp; GitHub/Google Sync Adapters | [Integration README](./apps/api/src/domain/integration/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/automation/` | Typed `DomainEventBus` (`MAX_CASCADE_DEPTH = 3`) &amp; Rule Engine | [Automation README](./apps/api/src/domain/automation/README.md) |
 | &nbsp;&nbsp;↳ `src/__tests__/` | 21 Vitest + Supertest Integration &amp; Domain Test Suites | [Test Suite README](./apps/api/src/__tests__/README.md) |
-| **`apps/web`** | React 19 + Vite 5 + Router v7 + Tailwind v3 (33 Pages • 19 Features) | [Frontend README](./apps/web/README.md) |
+| **`apps/web`** | React 19 + Vite 5 + Router v7 + Tailwind v3 (34 Pages • 20 Features) | [Frontend README](./apps/web/README.md) |
 | &nbsp;&nbsp;↳ `src/components/` | UI Primitives • `PageAiCopilot` • `PerformanceInspectorModal` | [Components README](./apps/web/src/components/README.md) |
-| &nbsp;&nbsp;↳ `src/features/` | 19 Feature API Clients, Auth Context &amp; Contract Vitest Suites | [Features README](./apps/web/src/features/README.md) |
+| &nbsp;&nbsp;↳ `src/features/` | 20 Feature API Clients, Auth Context &amp; Contract Vitest Suites | [Features README](./apps/web/src/features/README.md) |
 | &nbsp;&nbsp;↳ `src/lib/` | 45s GET Cache • 60s Resilience • View Transitions • Smooth Scroll • `lazyWithRetry` | [Web Lib README](./apps/web/src/lib/README.md) |
-| &nbsp;&nbsp;↳ `src/pages/` | 33 Screens (4 Public • 3 Recovery • 26 Lazy `/app/*` Workspaces) | [Pages README](./apps/web/src/pages/README.md) |
+| &nbsp;&nbsp;↳ `src/pages/` | 34 Screens (4 Public • 3 Recovery • 27 Lazy `/app/*` Workspaces incl. Users RBAC) | [Pages README](./apps/web/src/pages/README.md) |
 | &nbsp;&nbsp;↳ `e2e/` | 10 Playwright Full-Stack User Flow Specs | [E2E README](./apps/web/e2e/README.md) |
 | **`packages/shared`** | Single-Source DTO Types, Zod Validation Schemas &amp; Constants | [Shared README](./packages/shared/README.md) |
 | **`.github/workflows/`** | GitHub Actions 3-Stage CI/CD (`lint` → `postgres test` → `docker`) | [CI/CD README](./.github/workflows/README.md) |
