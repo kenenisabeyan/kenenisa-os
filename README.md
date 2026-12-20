@@ -14,7 +14,7 @@
 [![Prisma 6.19](https://img.shields.io/badge/Prisma-6.19.3-2D3748?style=for-the-badge&logo=prisma&logoColor=white)](https://www.prisma.io/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon_16+-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://neon.tech/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Tests](https://img.shields.io/badge/Tests-21_API_%2B_12_Web_Suites-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--quality-gates)
+[![Tests](https://img.shields.io/badge/Tests-21_API_%2B_15_Web_Suites-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--quality-gates)
 
 <br />
 
@@ -180,6 +180,12 @@ flowchart LR
     Prisma --> PG[("🐘 PostgreSQL 16+<br/>Neon Cloud / Docker")]
     Ops --> AI["🤖 AI Provider Factory<br/>Gemini • OpenAI • Grounded Engine"]
 ```
+
+#### Frontend Motion, View Transitions & Edge Resilience Architecture
+- **Native View Transitions (`viewTransitions.ts` + `flushSync`)**: Wraps route navigation, sidebar/bottom-bar clicks, `Ctrl+K` quick jumps, workspace tabs, and Kanban/Grid/List switches inside `document.startViewTransition` while anchoring layout shells via responsive `view-transition-name` rules (`.vt-public-header`, `.vt-app-header`, `.vt-app-sidebar`, `.vt-mobile-bottom-bar`), preserving modifier-key (`Ctrl`/`Cmd`/middle-click) tab opens via `isPrimaryNavClick`.
+- **Zero-Reflow GPU Motion & Houdini Tokens (`index.css`)**: Registers typed `@property` custom properties (`--beam-angle`, `--glow-alpha`, `--beam-scale`), `scaleX` progress bar entrance sweeps (`.transition-gpu-bar`), CSS Scroll-Driven `@supports (animation-timeline: scroll()/view())` orb parallax & depth reveals, `overflow-x: clip` + desktop `scrollbar-gutter: stable`, interactive `[data-spotlight="true"]` cursor sheens, `.btn-sheen` sweeps, and full `prefers-reduced-motion: reduce` overrides.
+- **Quintic Smooth Scroll & Viewport Section Tracking**: Interruptible `requestAnimationFrame` scroll engine (`smoothScroll.ts` via `easeOutQuint`) with sticky header offset math, viewport section tracking (`useScrollSpy.ts`), and `320px`-buffered `IntersectionObserver` reveals (`useScrollReveal.ts`).
+- **Post-Deploy Stale-Chunk Self-Healing (`lazyWithRetry.ts` + `vercel.json`)**: Session-guarded chunk reload recovery protects lazy routes across deployments alongside strict `no-store` `index.html` and 1-year `immutable` `/assets/*` cache headers.
 
 - Full system architecture, state machines, sequence diagrams &amp; invariant contracts live in **[`docs/architecture/README.md`](./docs/architecture/README.md)**; formal Functional (`FR-01`–`FR-10`) &amp; ISO/IEC 25010 Non-Functional (`NFR-01`–`NFR-07`) specs live in **[`docs/requirements/README.md`](./docs/requirements/README.md)**.
 
@@ -391,7 +397,7 @@ curl -s http://localhost:3000/api/v1/ready
 
 ## 🧪 Testing & Quality Gates
 
-KENENISA OS enforces zero-warning TypeScript & ESLint validation in CI alongside **21 API suites (Vitest + Supertest)**, **12 Web unit suites (Vitest + JSDOM)**, and **10 Playwright E2E specs**:
+KENENISA OS enforces zero-warning TypeScript & ESLint validation in CI alongside **21 API suites (Vitest + Supertest)**, **15 Web unit suites (59 Vitest + JSDOM tests)**, and **10 Playwright E2E specs**:
 
 ```bash
 npm run typecheck                  # Strict monorepo TS project references + Web typecheck
@@ -428,7 +434,8 @@ npm run format:check               # Verifies Prettier formatting consistency
 | &nbsp;&nbsp;↳ `src/domain/learning/` | Learning Tracks &amp; 5-Tier Capability Matrix (`BEGINNER → EXPERT`) | [Learning README](./apps/api/src/domain/learning/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/evidence/` | 16 Proof-of-Work Artifact Types &amp; Weekly Retro Context Loop | [Evidence README](./apps/api/src/domain/evidence/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/opportunities/` | 13-Stage Career/Freelance CRM Linked to Portfolio Evidence | [Opportunities README](./apps/api/src/domain/opportunities/README.md) |
-| &nbsp;&nbsp;↳ `src/domain/graduation/` | ASTU 5th-Year Academic &amp; Individual/Group Capstone Engine | [Graduation README](./apps/api/src/domain/graduation/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/reviews/` | Weekly Structured Retrospectives &amp; Factual Sprint Telemetry | [Reviews &amp; Evidence README](./apps/api/src/domain/evidence/README.md) |
+| &nbsp;&nbsp;↳ `src/domain/skills/` | 5-Tier Capability Matrix (`BEGINNER → EXPERT`) &amp; Domain Links | [Learning &amp; Skills README](./apps/api/src/domain/learning/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/users/` | `OWNER` / `ADMIN` / `USER` RBAC • Atomic Provisioning &amp; Audit | [Users RBAC README](./apps/api/src/domain/users/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/intelligence/` | AI Context Builder • Gemini/OpenAI/Grounded • `PROPOSE → CONFIRM` | [AI Core README](./apps/api/src/domain/intelligence/README.md) |
 | &nbsp;&nbsp;↳ `src/domain/integration/` | Bidirectional DAG/Rollup Cascades &amp; GitHub/Google Sync Adapters | [Integration README](./apps/api/src/domain/integration/README.md) |
@@ -437,7 +444,7 @@ npm run format:check               # Verifies Prettier formatting consistency
 | **`apps/web`** | React 19 + Vite 5 + Router v7 + Tailwind v3 (33 Pages • 19 Features) | [Frontend README](./apps/web/README.md) |
 | &nbsp;&nbsp;↳ `src/components/` | UI Primitives • `PageAiCopilot` • `PerformanceInspectorModal` | [Components README](./apps/web/src/components/README.md) |
 | &nbsp;&nbsp;↳ `src/features/` | 19 Feature API Clients, Auth Context &amp; Contract Vitest Suites | [Features README](./apps/web/src/features/README.md) |
-| &nbsp;&nbsp;↳ `src/lib/` | 45s GET Cache • 60s Resilience • `RouteProfiler` • Scroll Reveal | [Web Lib README](./apps/web/src/lib/README.md) |
+| &nbsp;&nbsp;↳ `src/lib/` | 45s GET Cache • 60s Resilience • View Transitions • Smooth Scroll • `lazyWithRetry` | [Web Lib README](./apps/web/src/lib/README.md) |
 | &nbsp;&nbsp;↳ `src/pages/` | 33 Screens (4 Public • 3 Recovery • 26 Lazy `/app/*` Workspaces) | [Pages README](./apps/web/src/pages/README.md) |
 | &nbsp;&nbsp;↳ `e2e/` | 10 Playwright Full-Stack User Flow Specs | [E2E README](./apps/web/e2e/README.md) |
 | **`packages/shared`** | Single-Source DTO Types, Zod Validation Schemas &amp; Constants | [Shared README](./packages/shared/README.md) |

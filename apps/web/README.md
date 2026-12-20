@@ -11,7 +11,7 @@
 [![Vite 5](https://img.shields.io/badge/Vite-5.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![React Router 7](https://img.shields.io/badge/Router-v7.18-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Web Tests](https://img.shields.io/badge/Vitest-49/49_Passing-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--build)
+[![Web Tests](https://img.shields.io/badge/Vitest-59/59_Passing-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--build)
 
 </div>
 
@@ -23,12 +23,26 @@ The unified frontend experience for **KENENISA OS** — combining a public archi
 
 ## ✨ Frontend Architecture & Capabilities
 
-- **Instant Public Portal + Lazy App Shell** ([`src/app/router/index.tsx`](./src/app/router/index.tsx)): Static-bundled public pages for zero-latency entrance, with code-split lazy loading for auth screens and the authenticated operating shell.
-- **Intelligent API Client** ([`src/lib/api-client.ts`](./src/lib/api-client.ts)):
-  - **45-second in-memory GET cache** + in-flight request deduplication (`inFlightRequests`) to prevent redundant network waterfalls.
-  - **Automatic Mutation Cache Invalidation** across related routes (`/tasks`, `/dashboard`, `/projects`, `/planning`).
-  - **60-second Cold-Start Timeout & Telemetry Capture**: Parses `Server-Timing` response headers and tolerates Render free-tier wake-ups gracefully.
-- **Strict Design System** ([`docs/design-system.md`](../../docs/design-system.md)): Light canvas foundation (`#F8FAFC`), crisp card surfaces (`#FFFFFF`), Roboto typography hierarchy, high-speed GPU touch scrolling, and semantic brand palette (`#3AB1EC` Cyan, `#3B82F6` Blue, `#6366F1` Indigo, `#A855F7` Purple, `#FF5A00` Orange, `#22C55E` Green).
+- **Instant Public Portal + Resilient Lazy App Shell** ([`src/app/router/index.tsx`](./src/app/router/index.tsx) · [`src/pages/AppShellPage.tsx`](./src/pages/AppShellPage.tsx)): Static-bundled public pages eliminate initial showcase network waterfalls, while `/app/*` routes code-split via [`lazyWithRetry`](./src/lib/lazyWithRetry.ts) with session-guarded hard-reload recovery when chunk hashes rotate after Vercel deployments.
+- **Native View Transitions + Pinned Navigation Chrome** ([`src/lib/viewTransitions.ts`](./src/lib/viewTransitions.ts)): Coordinates `document.startViewTransition` with React 19 `flushSync` across route transitions, sidebar/bottom-bar navigation, command search (`Ctrl+K`), tabs, and Kanban/Grid/List switches — pinning `.vt-public-header`, `.vt-app-header`, `.vt-app-sidebar` (`>= 1024px`), and `.vt-mobile-bottom-bar` (`< 1024px`) cleanly while preserving `Ctrl`/`Cmd`/middle-click tab opens.
+- **Zero-Reflow GPU Motion & Scroll Engine** ([`src/index.css`](./src/index.css) · [`src/lib/smoothScroll.ts`](./src/lib/smoothScroll.ts)):
+  - **Typed Houdini `@property` Tokens**: Interpolates `--beam-angle`, `--glow-alpha`, and `--beam-scale` smoothly on conic perimeter beams and top laser sweeps.
+  - **Scroll-Driven & Scroll-Spy Precision**: Combines `@supports (animation-timeline: scroll()/view())` orb parallax & depth reveals, quintic ease-out [`smoothScroll`](./src/lib/smoothScroll.ts) with sticky offset compensation, [`useScrollSpy`](./src/lib/useScrollSpy.ts) section tracking, and `320px`-buffered [`useScrollReveal`](./src/lib/useScrollReveal.ts).
+  - **Touch-Safe Surface Lock**: Uses `overflow-x: clip` (never `overflow-x: hidden`), desktop `scrollbar-gutter: stable`, and `touch-action: pan-y` so fixed/sticky bars and touch-flick momentum never lock or stall.
+- **Intelligent API Client & Telemetry** ([`src/lib/api-client.ts`](./src/lib/api-client.ts)): **45s in-memory GET cache**, in-flight deduplication, mutation cache invalidation, **60s Render cold-start tolerance**, and `Server-Timing` header extraction paired with [`performance-profiler.ts`](./src/lib/performance-profiler.ts).
+- **Strict Design System** ([`docs/design-system.md`](../../docs/design-system.md)): Light canvas foundation (`#F8FAFC`), crisp card surfaces (`#FFFFFF`), `Roboto` + `JetBrains Mono` typography, `[data-spotlight="true"]` cursor sheens, `.btn-sheen` sweeps, and full `prefers-reduced-motion: reduce` support.
+
+```mermaid
+flowchart LR
+    Nav["Route / Tab / Board Click"] --> Guard{"isPrimaryNavClick()"}
+    Guard -- "Modifier / Middle" --> Browser["Native New Tab"]
+    Guard -- "Unmodified Primary" --> VT["runViewTransition + flushSync"]
+    VT --> Chrome["Pinned Shells (.vt-header / .vt-sidebar / .vt-mobile-bar)"]
+    VT --> Chunk{"lazyWithRetry()"}
+    Chunk -- "Chunk Hash Stale" --> Reload["Bounded 1x Reload Recover"]
+    Chunk -- "Loaded" --> Motion["useScrollReveal + useScrollSpy + useInteractiveMotion"]
+    Motion --> API["apiClient (45s TTL Cache • Dedup • 60s Cold-Start)"]
+```
 
 <div align="center">
   <img src="../../docs/assets/design-system-palette.svg" alt="KENENISA OS Design System Color Tokens and Typography" width="100%" />
@@ -36,32 +50,33 @@ The unified frontend experience for **KENENISA OS** — combining a public archi
 
 ---
 
-## 📂 Source Layout (`19 Features • 33 Pages`)
+## 📂 Source Layout (`19 Features • 33 Pages • 15 Lib Modules`)
 
 | Path | Responsibility | Guide |
 | :--- | :--- | :--- |
 | `src/app/` | `config/`, `providers/`, and `router/` (`PublicLayout` + `ProtectedRoute /app/*`) | [`src/app/router/index.tsx`](./src/app/router/index.tsx) |
-| `src/components/` | UI primitives, layouts, `PageAiCopilot` & `PerformanceInspectorModal` | [`src/components/README.md`](./src/components/README.md) |
-| `src/features/` | 19 feature API clients &amp; domain hooks (`tasks`, `planning`, `intelligence`...) | [`src/features/README.md`](./src/features/README.md) |
-| `src/hooks/` &amp; `src/lib/` | `api-client` (60s resilience), `webPerformanceProfiler`, motion &amp; scroll reveal | [`src/lib/README.md`](./src/lib/README.md) |
-| `src/pages/` | 33 page views (Command Center, Kanban, Planning, Graduation, Analytics...) | [`src/pages/README.md`](./src/pages/README.md) |
+| `src/components/` | UI primitives, pinned layouts, `PageAiCopilot` &amp; `PerformanceInspectorModal` | [`src/components/README.md`](./src/components/README.md) |
+| `src/features/` | 19 feature API clients &amp; domain contract modules | [`src/features/README.md`](./src/features/README.md) |
+| `src/lib/` | `api-client`, `viewTransitions`, `smoothScroll`, scroll hooks, `lazyWithRetry` &amp; profiler | [`src/lib/README.md`](./src/lib/README.md) |
+| `src/services/` | Centralized domain API wrapper layer ([`api.ts`](./src/services/api.ts)) | [`src/services/api.ts`](./src/services/api.ts) |
+| `src/pages/` | 33 page views (Public, Recovery, Command Center, Kanban, Planning, Analytics...) | [`src/pages/README.md`](./src/pages/README.md) |
 | `e2e/` | 10 Playwright full-stack browser specs | [`e2e/README.md`](./e2e/README.md) |
 
 ---
 
-## 🚀 Development & Build
+## 🚀 Development, Testing & Build
 
 ```bash
 # Start Vite dev server on http://localhost:5173 (proxies /api -> localhost:3000)
 npm run dev:web
 
-# Compile production SPA bundle into dist/
+# Compile strict TypeScript & production Vite bundle into dist/
 npm run build --workspace=@kenenisa-os/web
 
-# Run Vitest unit suite (49 tests across 12 files) & Playwright E2E
+# Run Vitest unit suite (59 tests across 15 files) & Playwright E2E (10 specs)
 npm test --workspace=@kenenisa-os/web
 npm run test:e2e --workspace=@kenenisa-os/web
 ```
 
 > [!NOTE]
-> Production deployments target Vercel (`apps/web/vercel.json` / root `vercel.json`) with SPA fallback rewrites to `/index.html` and build-time `VITE_API_URL` injection.
+> Production deployments target Vercel (`vercel.json`) with `index.html` served as `no-cache, no-store, must-revalidate`, immutable 1-year caching on hashed `/assets/*`, SPA fallback rewrites to `/index.html`, and build-time `VITE_API_URL` injection.

@@ -17,14 +17,14 @@ Feature-colocated API clients, auth context state, and Vitest domain contract te
 | Domain Group | Feature Directories | Verified Suites |
 | :--- | :--- | :--- |
 | **Auth & Session Context** | `auth/` (`AuthContext.tsx`, `useAuth.ts`) | `auth/auth.test.ts` (`2 tests`) |
-| **Strategy & Execution** | `dashboard/`, `workstreams/`, `goals/`, `projects/`, `milestones/`, `tasks/` | `domain/dashboard.test.ts`, `domain.test.ts`, `tasks.test.ts` |
-| **Planning, Analytics & Results** | `planning/`, `analytics/`, `results/`, `reviews/` | `domain/planning.test.ts`, `analytics.test.ts`, `reviews.test.ts` |
-| **ASTU, Learning & Career** | `graduation/`, `academics/`, `learning/`, `evidence/`, `opportunities/` | `domain/learning.test.ts`, `evidence.test.ts`, `opportunities.test.ts` |
-| **AI & External Sync** | `intelligence/`, `integrations/` | `domain/intelligence.test.ts` |
+| **Strategy & Execution** | `dashboard/`, `domain/`, `workstreams/`, `goals/`, `projects/`, `milestones/`, `tasks/` | `domain/dashboard.test.ts` (`1`), `domain.test.ts` (`4`), `tasks.test.ts` (`5`) |
+| **Planning, Analytics & Results** | `planning/`, `analytics/`, `results/`, `reviews/` | `domain/planning.test.ts` (`3`), `analytics.test.ts` (`9`), `reviews.test.ts` (`4`) |
+| **ASTU, Learning & Career** | `graduation/`, `academics/`, `learning/`, `evidence/`, `opportunities/` | `domain/learning.test.ts` (`4`), `evidence.test.ts` (`4`), `opportunities.test.ts` (`6`) |
+| **AI & External Sync** | `intelligence/`, `integrations/` | `domain/intelligence.test.ts` (`5`) |
 
 ---
 
 ## 🛡️ Architectural Guarantees
 
-- All API functions route cleanly through [`apiClient`](../lib/api-client.ts), inheriting automatic GET cache hits (`45s` TTL), request deduplication, `credentials: 'include'` cookie transport, and strict `@kenenisa-os/shared` DTO typing.
-- `domain/*.test.ts` + `auth/auth.test.ts` verify request construction and response parsing deterministically via Vitest (`49/49` passing web tests).
+- All API functions route cleanly through [`apiClient`](../lib/api-client.ts), inheriting automatic GET cache hits (`45s` TTL), request deduplication, `credentials: 'include'` cookie transport, `60s` Render cold-start tolerance, and strict `@kenenisa-os/shared` DTO typing.
+- Combined with `lib/*.test.ts` (`viewTransitions.test.ts`, `smoothScroll.test.ts`, `useScrollSpy.test.ts`, `dateTime.test.ts`), the frontend test suite runs **15 files / 59 deterministic Vitest assertions** with zero warnings.

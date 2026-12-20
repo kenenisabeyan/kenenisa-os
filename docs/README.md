@@ -66,6 +66,7 @@ This directory hosts the complete technical knowledge graph for **KENENISA OS** 
 ### 🎨 Design System & Frontend Experience
 | Topic | Focus | Document |
 | :--- | :--- | :--- |
+| **Frontend Architecture & Motion** | React 19 SPA, View Transitions, Scroll Choreography &amp; Stale-Chunk Recovery | [`architecture/frontend-architecture.md`](./architecture/frontend-architecture.md) · [`web/src/lib/README.md`](../apps/web/src/lib/README.md) |
 | **Design System Tokens** | Official color palette, Roboto scale & surface rules | [`design-system.md`](./design-system.md) |
 | **Public Website & UX Audits** | Public portal UX, professional pages & responsive matrix | [`public-website-design.md`](./public-website-design.md) · [`responsive-device-matrix.md`](./responsive-device-matrix.md) |
 | **UX Quality & Friction** | 25+ UX findings verified across light workspace & flows | [`ux.md`](./ux.md) · [`ux-audit-matrix.md`](./ux-audit-matrix.md) |
