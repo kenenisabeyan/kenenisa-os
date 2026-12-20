@@ -331,28 +331,38 @@ export const IntelligencePage: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs max-w-lg w-full pt-2 stagger-children">
                   <button
                     onClick={() => setInputText('What should I work on next today?')}
-                    className="p-3 bg-white border border-slate-200 hover:border-blue-300 rounded-xl text-left text-slate-700 hover:text-slate-900 scroll-box-lift hover:-translate-y-0.5 shadow-xs font-medium"
+                    className="p-3 bg-white border border-slate-200/90 hover:border-[#20B5D6]/60 rounded-xl text-left text-slate-700 hover:text-slate-900 scroll-box-lift hover:-translate-y-0.5 shadow-2xs font-medium flex items-center gap-2 transition-colors"
                   >
-                    🎯 What should I focus on next today?
+                    <svg className="w-4 h-4 text-[#20B5D6] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.9}>
+                      <circle cx="12" cy="12" r="9" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span>What should I focus on next today?</span>
                   </button>
                   <button
                     onClick={() => setInputText('Am I overloading my available capacity?')}
-                    className="p-3 bg-white border border-slate-200 hover:border-blue-300 rounded-xl text-left text-slate-700 hover:text-slate-900 scroll-box-lift hover:-translate-y-0.5 shadow-xs font-medium flex items-center gap-2"
+                    className="p-3 bg-white border border-slate-200/90 hover:border-[#20B5D6]/60 rounded-xl text-left text-slate-700 hover:text-slate-900 scroll-box-lift hover:-translate-y-0.5 shadow-2xs font-medium flex items-center gap-2 transition-colors"
                   >
                     <ZapIcon className="w-4 h-4 text-amber-500 shrink-0" />
                     <span>Am I overloading my available capacity?</span>
                   </button>
                   <button
                     onClick={() => setInputText('What opportunities am I currently pursuing?')}
-                    className="p-3 bg-white border border-slate-200 hover:border-blue-300 rounded-xl text-left text-slate-700 hover:text-slate-900 scroll-box-lift hover:-translate-y-0.5 shadow-xs font-medium"
+                    className="p-3 bg-white border border-slate-200/90 hover:border-[#20B5D6]/60 rounded-xl text-left text-slate-700 hover:text-slate-900 scroll-box-lift hover:-translate-y-0.5 shadow-2xs font-medium flex items-center gap-2 transition-colors"
                   >
-                    💼 What opportunities am I pursuing?
+                    <svg className="w-4 h-4 text-blue-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.9}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zM16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2" />
+                    </svg>
+                    <span>What opportunities am I pursuing?</span>
                   </button>
                   <button
                     onClick={() => setInputText('Create a task called Finish API Docs')}
-                    className="p-3 bg-white border border-slate-200 hover:border-blue-300 rounded-xl text-left text-slate-700 hover:text-slate-900 scroll-box-lift hover:-translate-y-0.5 shadow-xs font-medium"
+                    className="p-3 bg-white border border-slate-200/90 hover:border-[#20B5D6]/60 rounded-xl text-left text-slate-700 hover:text-slate-900 scroll-box-lift hover:-translate-y-0.5 shadow-2xs font-medium flex items-center gap-2 transition-colors"
                   >
-                    📝 Propose creating a new task...
+                    <svg className="w-4 h-4 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.9}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    <span>Propose creating a new task...</span>
                   </button>
                 </div>
               </div>
@@ -365,10 +375,10 @@ export const IntelligencePage: React.FC = () => {
                   }`}
                 >
                   <div
-                    className={`max-w-2xl rounded-2xl p-4 text-xs leading-relaxed space-y-2 shadow-xs ${
+                    className={`max-w-2xl rounded-2xl p-4 text-xs leading-relaxed space-y-2 shadow-2xs ${
                       m.role === 'USER'
-                        ? 'bg-[#3B82F6] text-white rounded-br-none shadow-md font-medium'
-                        : 'bg-white border border-slate-200/90 text-slate-900 rounded-bl-none border-l-4 border-l-[#A855F7]'
+                        ? 'bg-[#3B82F6] text-white rounded-br-none shadow-sm font-medium'
+                        : 'bg-white border border-indigo-200/90 text-slate-900 rounded-bl-none'
                     }`}
                   >
                     <div className="font-extrabold text-[10px] uppercase tracking-wider opacity-80 flex items-center justify-between gap-1.5">

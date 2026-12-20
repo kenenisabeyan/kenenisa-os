@@ -454,15 +454,21 @@ export const PlanningPage: React.FC = () => {
 
       {/* Factual Summary Banner */}
       {factualSummary && (
-        <div className="bg-gradient-to-br from-indigo-50/70 via-white to-blue-50/40 border border-indigo-200 rounded-2xl p-5 shadow-xs relative">
+        <div className="bg-white border border-[#20B5D6]/35 rounded-2xl p-5 shadow-2xs relative">
           <button
             onClick={() => setFactualSummary(null)}
-            className="absolute top-3 right-3 text-slate-400 hover:text-slate-700 cursor-pointer"
+            aria-label="Dismiss factual summary"
+            className="absolute top-3.5 right-3.5 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
           >
-            ✕
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
           </button>
-          <h3 className="text-sm font-extrabold text-indigo-900 mb-2">Generated Factual Daily Summary</h3>
-          <pre className="text-xs font-mono text-slate-700 whitespace-pre-wrap leading-relaxed">
+          <div className="flex items-center gap-2 mb-2.5 pr-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#20B5D6]" />
+            <h3 className="text-sm font-extrabold text-slate-900">Generated Factual Daily Summary</h3>
+          </div>
+          <pre className="text-xs font-mono text-slate-700 bg-slate-50/80 border border-slate-200/80 rounded-xl p-3.5 whitespace-pre-wrap leading-relaxed">
             {factualSummary}
           </pre>
         </div>

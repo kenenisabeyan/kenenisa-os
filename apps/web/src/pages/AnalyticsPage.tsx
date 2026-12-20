@@ -404,27 +404,27 @@ export const AnalyticsPage: React.FC = () => {
           {activeTab === 'overview' && (
             <div className="space-y-6 tab-panel-enter">
               {/* Deterministic Performance & Focus Index Card */}
-              <div className="bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-white border border-blue-200/90 rounded-2xl p-5 space-y-4 shadow-xs">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-100 pb-3">
+              <div className="bg-white border border-[#20B5D6]/35 rounded-2xl p-5 space-y-4 shadow-[0_10px_24px_-14px_rgba(15,23,42,0.07)]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                   <div>
                     <h3 className="text-sm font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
                       <span className="flex items-center gap-1.5">
-                        <ZapIcon className="w-4 h-4 text-blue-600" />
+                        <ZapIcon className="w-4 h-4 text-[#0284C7]" />
                         <span>Deterministic Productivity &amp; Focus Index</span>
                       </span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-800 border border-cyan-200">
                         Objective Metrics
                       </span>
                     </h3>
                     <p className="text-xs text-slate-500">Non-gamified operational velocity and capacity discipline</p>
                   </div>
-                  <span className="text-xs font-mono font-bold text-indigo-700 bg-white px-3 py-1 rounded-xl border border-blue-200">
+                  <span className="text-xs font-mono font-bold text-slate-700 bg-slate-50 px-3 py-1 rounded-xl border border-slate-200">
                     Period: {period.toUpperCase()}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-                  <div className="p-3 bg-white rounded-xl border border-blue-100 shadow-2xs space-y-1">
+                  <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200/80 space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Execution Efficiency</span>
                     <span className="text-lg font-black text-blue-600 font-mono">
                       {overview.execution.completionRate !== null ? `${overview.execution.completionRate}%` : 'N/A'}
@@ -432,7 +432,7 @@ export const AnalyticsPage: React.FC = () => {
                     <span className="text-[10px] text-slate-500 block">Done / Total Ratio</span>
                   </div>
 
-                  <div className="p-3 bg-white rounded-xl border border-blue-100 shadow-2xs space-y-1">
+                  <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200/80 space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Capacity Discipline</span>
                     <span className="text-lg font-black text-emerald-600 font-mono">
                       {capacity?.utilizationPercentage !== null ? `${capacity?.utilizationPercentage}%` : 'N/A'}
@@ -440,7 +440,7 @@ export const AnalyticsPage: React.FC = () => {
                     <span className="text-[10px] text-slate-500 block">Planned vs Available</span>
                   </div>
 
-                  <div className="p-3 bg-white rounded-xl border border-blue-100 shadow-2xs space-y-1">
+                  <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200/80 space-y-1">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Daily Output Velocity</span>
                     <span className="text-lg font-black text-purple-600 font-mono">
                       {executionTrend.length > 0

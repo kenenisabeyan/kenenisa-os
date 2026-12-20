@@ -136,43 +136,40 @@ export const ExecutivePage: React.FC = () => {
         <ErrorStateCard message={error} onRetry={() => void loadData()} />
       ) : (
         <>
-          {/* Executive Hero glassmorphic status card */}
-          <div className="relative overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 border border-blue-500/30 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl text-white">
-            <div className="absolute -top-24 -right-24 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none" />
-
+          {/* Executive Hero card */}
+          <div className="relative bg-white border border-[#20B5D6]/40 hover:border-[#20B5D6]/65 rounded-2xl p-5 sm:p-8 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] transition-[border-color,box-shadow] duration-200 text-slate-900">
             <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
               <div className="space-y-2.5 sm:space-y-3 max-w-2xl">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="px-2.5 sm:px-3 py-1 rounded-full text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider bg-white/20 text-white border border-white/30 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
+                  <span className="px-2.5 sm:px-3 py-1 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                     Strategic Operating Status
                   </span>
-                  <span className="text-[11px] sm:text-xs text-blue-100 font-mono">
+                  <span className="text-[11px] sm:text-xs text-slate-500 font-mono">
                     System Time: {new Date().toLocaleDateString()}
                   </span>
                 </div>
-                <h2 className="text-xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
+                <h2 className="text-xl sm:text-3xl font-black tracking-tight text-slate-900 leading-tight">
                   High-Level Executive Execution Dashboard
                 </h2>
-                <p className="text-blue-100 text-xs sm:text-sm leading-relaxed">
+                <p className="text-slate-600 text-xs sm:text-sm leading-relaxed font-medium">
                   Real-time visibility into strategy, active workstreams, priority blockers, and verifiable milestones. Deterministic synchronization across all domain layers.
                 </p>
               </div>
 
               {/* Health Score Gauge Tile */}
-              <div className="flex items-center gap-3.5 sm:gap-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 sm:p-5 shrink-0 self-start lg:self-auto">
+              <div className="flex items-center gap-3.5 sm:gap-4 bg-slate-50/90 border border-slate-200/90 rounded-2xl p-3.5 sm:p-5 shrink-0 self-start lg:self-auto shadow-2xs">
                 <div className="relative w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center">
                   <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
                     <path
-                      className="text-blue-900/40"
+                      className="text-slate-200"
                       strokeWidth="3.5"
                       stroke="currentColor"
                       fill="none"
                       d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                     />
                     <path
-                      className={healthScore > 75 ? "text-emerald-300" : healthScore > 40 ? "text-amber-300" : "text-rose-300"}
+                      className={healthScore > 75 ? 'text-emerald-600' : healthScore > 40 ? 'text-amber-500' : 'text-rose-600'}
                       strokeDasharray={`${healthScore}, 100`}
                       strokeWidth="3.5"
                       strokeLinecap="round"
@@ -181,14 +178,14 @@ export const ExecutivePage: React.FC = () => {
                       d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                     />
                   </svg>
-                  <span className="absolute text-sm font-extrabold text-white">{healthScore}%</span>
+                  <span className="absolute text-sm font-black text-slate-900">{healthScore}%</span>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase font-extrabold text-blue-200 tracking-wider">Executive Health</p>
-                  <p className="text-sm font-bold text-white mt-0.5">
+                  <p className="text-[10px] font-mono uppercase font-bold text-[#0284C7] tracking-wider">Executive Health</p>
+                  <p className="text-sm font-bold text-slate-900 mt-0.5">
                     {healthScore > 80 ? 'Optimal Alignment' : healthScore > 50 ? 'Moderate Blockers' : 'Attention Needed'}
                   </p>
-                  <p className="text-[11px] text-blue-100 mt-1">
+                  <p className="text-[11px] text-slate-500 mt-1 font-medium">
                     {executionEfficiency}% completion velocity
                   </p>
                 </div>
@@ -274,12 +271,12 @@ export const ExecutivePage: React.FC = () => {
           </div>
 
           {/* Strategic Flow Pipeline */}
-          <div className="bg-white border border-slate-200/90 rounded-3xl p-4 xs:p-5 sm:p-6 shadow-sm space-y-4 sm:space-y-5">
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-4 xs:p-5 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
                   <span>Strategic Execution Flow Pipeline</span>
-                  <span className="text-xs px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-200 font-bold">
+                  <span className="text-xs px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-600 border border-blue-200 font-bold">
                     7 Delivery Nodes
                   </span>
                 </h2>
@@ -292,27 +289,26 @@ export const ExecutivePage: React.FC = () => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
               {[
-                { label: 'Workstreams', count: workstreams.length, color: 'from-slate-600 to-slate-800', textColor: 'text-slate-900', bg: 'bg-slate-50' },
-                { label: 'Goals', count: goals.length, color: 'from-blue-500 to-blue-600', textColor: 'text-blue-600', bg: 'bg-blue-50/50' },
-                { label: 'Projects', count: projects.length, color: 'from-indigo-500 to-indigo-600', textColor: 'text-indigo-600', bg: 'bg-indigo-50/50' },
-                { label: 'Ready Tasks', count: readyTasks.length, color: 'from-amber-500 to-amber-600', textColor: 'text-amber-600', bg: 'bg-amber-50/50' },
-                { label: 'Tasks Done', count: completedTasks.length, color: 'from-emerald-500 to-emerald-600', textColor: 'text-emerald-600', bg: 'bg-emerald-50/50' },
-                { label: 'Evidence Vault', count: evidence.length, color: 'from-cyan-500 to-cyan-600', textColor: 'text-cyan-600', bg: 'bg-cyan-50/50' },
-                { label: 'Reviews', count: reviews.length, color: 'from-purple-500 to-purple-600', textColor: 'text-purple-600', bg: 'bg-purple-50/50' },
+                { label: 'Workstreams', count: workstreams.length, dotColor: 'bg-slate-600', textColor: 'text-slate-900', hoverBorder: 'hover:border-slate-300' },
+                { label: 'Goals', count: goals.length, dotColor: 'bg-blue-500', textColor: 'text-blue-600', hoverBorder: 'hover:border-blue-300' },
+                { label: 'Projects', count: projects.length, dotColor: 'bg-indigo-500', textColor: 'text-indigo-600', hoverBorder: 'hover:border-indigo-300' },
+                { label: 'Ready Tasks', count: readyTasks.length, dotColor: 'bg-amber-500', textColor: 'text-amber-600', hoverBorder: 'hover:border-amber-300' },
+                { label: 'Tasks Done', count: completedTasks.length, dotColor: 'bg-emerald-500', textColor: 'text-emerald-600', hoverBorder: 'hover:border-emerald-300' },
+                { label: 'Evidence Vault', count: evidence.length, dotColor: 'bg-[#20B5D6]', textColor: 'text-[#0284C7]', hoverBorder: 'hover:border-cyan-300' },
+                { label: 'Reviews', count: reviews.length, dotColor: 'bg-purple-500', textColor: 'text-purple-600', hoverBorder: 'hover:border-purple-300' },
               ].map((step, idx) => (
                 <div
                   key={step.label}
-                  className={`relative ${step.bg} border border-slate-200/90 rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center hover:border-blue-300 hover:shadow-xs scroll-box-lift flex flex-col justify-between shadow-2xs group min-w-0`}
+                  className={`bg-white border border-slate-200/90 ${step.hoverBorder} rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center shadow-2xs hover:shadow-sm scroll-box-lift flex flex-col justify-between group min-w-0`}
                 >
-                  <div className="flex items-center justify-between text-[9px] xs:text-[10px] font-black uppercase tracking-widest text-slate-400">
-                    <span>Node 0{idx + 1}</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover:bg-blue-500 transition-colors" />
+                  <div className="flex items-center justify-between text-[9px] xs:text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">
+                    <span>0{idx + 1}</span>
+                    <span className={`w-1.5 h-1.5 rounded-full ${step.dotColor}`} />
                   </div>
                   <div className="my-2 sm:my-2.5">
                     <p className={`text-xl xs:text-2xl sm:text-3xl font-black ${step.textColor} tracking-tight`}>{step.count}</p>
                     <p className="text-[11px] xs:text-xs font-bold text-slate-800 mt-0.5 truncate">{step.label}</p>
                   </div>
-                  <div className={`w-full h-1.5 bg-gradient-to-r ${step.color} rounded-full shadow-2xs`} />
                 </div>
               ))}
             </div>
@@ -322,7 +318,7 @@ export const ExecutivePage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Left 2 Cols: Critical Strategic Priorities & Concrete Evidence */}
             <div className="lg:col-span-2 space-y-6">
-              <div className="bg-white border border-slate-200/90 rounded-3xl p-4 xs:p-5 sm:p-6 shadow-sm space-y-5">
+              <div className="bg-white border border-slate-200/90 rounded-2xl p-4 xs:p-5 sm:p-6 shadow-xs space-y-5">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                   <div>
                     <h3 className="text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
@@ -375,7 +371,7 @@ export const ExecutivePage: React.FC = () => {
               </div>
 
               {/* Evidence Vault preview */}
-              <div className="bg-white border border-slate-200/90 rounded-3xl p-4 xs:p-5 sm:p-6 shadow-sm space-y-5">
+              <div className="bg-white border border-slate-200/90 rounded-2xl p-4 xs:p-5 sm:p-6 shadow-xs space-y-5">
                 <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                   <div>
                     <h3 className="text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
@@ -406,8 +402,11 @@ export const ExecutivePage: React.FC = () => {
                         className="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 space-y-2 hover:border-slate-300 scroll-box-lift"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="px-2 py-0.5 rounded text-[9px] font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300">
-                            ✓ {ev.type.replace('_', ' ')}
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-extrabold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span>{ev.type.replace('_', ' ')}</span>
                           </span>
                           <span className="text-[11px] font-mono text-slate-400">{ev.date}</span>
                         </div>
@@ -421,7 +420,7 @@ export const ExecutivePage: React.FC = () => {
 
             {/* Right Col: Executive System Health & Quick Action Matrix */}
             <div className="space-y-6">
-              <div className="bg-white border border-slate-200/90 rounded-3xl p-4 xs:p-5 sm:p-6 shadow-sm space-y-5">
+              <div className="bg-white border border-slate-200/90 rounded-2xl p-4 xs:p-5 sm:p-6 shadow-xs space-y-5">
                 <h3 className="text-base font-extrabold text-slate-900 tracking-tight">Executive System Health</h3>
 
                 <div className="space-y-3">
@@ -450,7 +449,7 @@ export const ExecutivePage: React.FC = () => {
               </div>
 
               {/* Navigation Action Matrix */}
-              <div className="bg-white border border-slate-200/90 rounded-3xl p-4 xs:p-5 sm:p-6 shadow-xs space-y-4">
+              <div className="bg-white border border-slate-200/90 rounded-2xl p-4 xs:p-5 sm:p-6 shadow-xs space-y-4">
                 <h3 className="text-base font-extrabold text-slate-900 tracking-tight">Strategic Portals</h3>
 
                 <div className="space-y-2.5">
@@ -489,13 +488,13 @@ export const ExecutivePage: React.FC = () => {
 
                   <button
                     onClick={() => navigate('/app/intelligence')}
-                    className="w-full p-3.5 rounded-2xl bg-gradient-to-r from-purple-50 via-indigo-50/50 to-blue-50 hover:from-purple-100 hover:to-indigo-100 border border-purple-200 text-left text-xs font-bold text-purple-900 flex items-center justify-between scroll-box-lift group shadow-2xs cursor-pointer"
+                    className="w-full p-3.5 rounded-2xl bg-white hover:bg-indigo-50/40 border border-indigo-200 text-left text-xs font-bold text-indigo-800 flex items-center justify-between scroll-box-lift group shadow-2xs cursor-pointer"
                   >
                     <span className="flex items-center gap-2.5">
-                      <span className="w-2.5 h-2.5 rounded-full bg-purple-600 animate-pulse" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
                       AI Advisory Mentor
                     </span>
-                    <span className="text-purple-600 group-hover:translate-x-1 transition-transform">→</span>
+                    <span className="text-indigo-600 group-hover:translate-x-1 transition-transform">→</span>
                   </button>
                 </div>
               </div>

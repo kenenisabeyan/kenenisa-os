@@ -374,10 +374,10 @@ export const DashboardPage: React.FC = () => {
       <PageAiCopilot pageType="dashboard" />
 
       {/* 7 Core Operating Questions Front-Door Overview */}
-      <div className="bg-white border border-slate-200/90 rounded-3xl p-3.5 xs:p-4 sm:p-5 shadow-xs space-y-3 sm:space-y-4" id="front-door-questions-panel">
+      <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 xs:p-4 sm:p-5 shadow-xs space-y-3 sm:space-y-4" id="front-door-questions-panel">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-3 gap-1.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse shrink-0" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#20B5D6] shrink-0" />
             <h2 className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-slate-900 truncate">
               COMMAND CENTER &bull; OPERATING CONTEXT ANSWERS
             </h2>
@@ -388,107 +388,110 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 stagger-children">
-          {/* Question 1: WHERE AM I? */}
-          <div data-spotlight="true" className="group relative bg-gradient-to-br from-blue-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-blue-100 hover:border-blue-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[9px] xs:text-[10px] font-black uppercase text-blue-600 tracking-wider flex items-center gap-1.5 truncate">
-                <svg className="w-3.5 h-3.5 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 4v1m0 10v1m-7-6h1m10 0h1m-2.93-4.07l-.71.71m-7.07 7.07l-.71.71m0-8.49l.71.71m7.07 7.07l.71.71" />
-                </svg>
-                WHERE AM I?
-              </span>
-              <span className="w-2 h-2 rounded-full bg-blue-500/80 group-hover:scale-125 transition-transform shrink-0" />
+          {[
+            {
+              eyebrow: 'WHERE AM I?',
+              title: 'Strategic Context',
+              eyebrowColor: 'text-blue-600',
+              dotColor: 'bg-blue-500',
+              hoverBorder: 'hover:border-blue-300',
+              iconPath: 'M12 2a10 10 0 100 20 10 10 0 000-20zm0 4v1m0 10v1m-7-6h1m10 0h1m-2.93-4.07l-.71.71m-7.07 7.07l-.71.71m0-8.49l.71.71m7.07 7.07l.71.71',
+              content: (
+                <>
+                  <span className="font-bold text-slate-800">{summary.activeWorkstreams}</span> Workstreams &bull;{' '}
+                  <span className="font-bold text-slate-800">{summary.activeGoals}</span> Goals
+                </>
+              ),
+            },
+            {
+              eyebrow: 'WHAT MATTERS NOW?',
+              title: 'Target Outcomes',
+              eyebrowColor: 'text-indigo-600',
+              dotColor: 'bg-indigo-500',
+              hoverBorder: 'hover:border-indigo-300',
+              iconPath: 'M13 10V3L4 14h7v7l9-11h-7z',
+              content: (
+                <>
+                  <span className="font-bold text-slate-800">{summary.activeProjects}</span> Active Projects &bull;{' '}
+                  <span className="font-bold text-slate-800">{summary.readyTasks}</span> Ready Tasks
+                </>
+              ),
+            },
+            {
+              eyebrow: 'WHAT IS HAPPENING?',
+              title: 'Execution Focus',
+              eyebrowColor: 'text-[#0284C7]',
+              dotColor: 'bg-[#20B5D6]',
+              hoverBorder: 'hover:border-[#20B5D6]/55',
+              iconPath: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+              content: (
+                <>
+                  <span className="font-bold text-slate-800">{today.inProgress.length}</span> Active Focus &bull;{' '}
+                  <span className="font-bold text-slate-800">{today.dueToday.length}</span> Scheduled
+                </>
+              ),
+            },
+            {
+              eyebrow: 'WHAT NEEDS ATTENTION?',
+              title: 'System Constraints',
+              eyebrowColor: 'text-rose-600',
+              dotColor: summary.blockedTasks > 0 ? 'bg-rose-500 animate-pulse' : 'bg-slate-300',
+              hoverBorder: summary.blockedTasks > 0 ? 'border-rose-200 hover:border-rose-300' : 'hover:border-slate-300',
+              iconPath: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z',
+              content: (
+                <>
+                  <span className={`font-bold ${summary.blockedTasks > 0 ? 'text-rose-600' : 'text-slate-800'}`}>
+                    {summary.blockedTasks > 0 ? `${summary.blockedTasks} Blocked` : 'No Blockers'}
+                  </span>
+                  &bull;
+                  <span className={`font-bold ${summary.overdueTasks > 0 ? 'text-amber-600' : 'text-slate-800'}`}>
+                    {summary.overdueTasks > 0 ? `${summary.overdueTasks} Overdue` : 'On Schedule'}
+                  </span>
+                </>
+              ),
+            },
+          ].map((q) => (
+            <div
+              key={q.eyebrow}
+              data-spotlight="true"
+              className={`group bg-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-slate-200/90 ${q.hoverBorder} shadow-2xs hover:shadow-sm hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 min-w-0`}
+            >
+              <div className="flex items-center justify-between mb-1.5">
+                <span className={`text-[9px] xs:text-[10px] font-black uppercase ${q.eyebrowColor} tracking-wider flex items-center gap-1.5 truncate`}>
+                  <svg className={`w-3.5 h-3.5 ${q.eyebrowColor} shrink-0`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={q.iconPath} />
+                  </svg>
+                  {q.eyebrow}
+                </span>
+                <span className={`w-2 h-2 rounded-full ${q.dotColor} shrink-0`} />
+              </div>
+              <div className="text-xs xs:text-sm font-black text-slate-900 truncate">{q.title}</div>
+              <div className="text-[11px] xs:text-xs text-slate-500 font-medium mt-1 flex flex-wrap items-center gap-1 break-words">
+                {q.content}
+              </div>
             </div>
-            <div className="text-xs xs:text-sm font-black text-slate-900 truncate">Strategic Context</div>
-            <div className="text-[11px] xs:text-xs text-slate-500 font-medium mt-1 flex flex-wrap items-center gap-1 break-words">
-              <span className="font-bold text-slate-800">{summary.activeWorkstreams}</span> Workstreams &bull; <span className="font-bold text-slate-800">{summary.activeGoals}</span> Goals
-            </div>
-          </div>
-
-          {/* Question 2: WHAT MATTERS NOW? */}
-          <div data-spotlight="true" className="group relative bg-gradient-to-br from-indigo-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-indigo-100 hover:border-indigo-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[9px] xs:text-[10px] font-black uppercase text-indigo-600 tracking-wider flex items-center gap-1.5 truncate">
-                <svg className="w-3.5 h-3.5 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                WHAT MATTERS NOW?
-              </span>
-              <span className="w-2 h-2 rounded-full bg-indigo-500/80 group-hover:scale-125 transition-transform shrink-0" />
-            </div>
-            <div className="text-xs xs:text-sm font-black text-slate-900 truncate">Target Outcomes</div>
-            <div className="text-[11px] xs:text-xs text-slate-500 font-medium mt-1 flex flex-wrap items-center gap-1 break-words">
-              <span className="font-bold text-slate-800">{summary.activeProjects}</span> Active Projects &bull; <span className="font-bold text-slate-800">{summary.readyTasks}</span> Ready Tasks
-            </div>
-          </div>
-
-          {/* Question 3: WHAT IS HAPPENING? */}
-          <div data-spotlight="true" className="group relative bg-gradient-to-br from-cyan-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-cyan-100 hover:border-cyan-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[9px] xs:text-[10px] font-black uppercase text-cyan-600 tracking-wider flex items-center gap-1.5 truncate">
-                <svg className="w-3.5 h-3.5 text-cyan-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                WHAT IS HAPPENING?
-              </span>
-              <span className="w-2 h-2 rounded-full bg-cyan-500/80 group-hover:scale-125 transition-transform shrink-0" />
-            </div>
-            <div className="text-xs xs:text-sm font-black text-slate-900 truncate">Execution Focus</div>
-            <div className="text-[11px] xs:text-xs text-slate-500 font-medium mt-1 flex flex-wrap items-center gap-1 break-words">
-              <span className="font-bold text-slate-800">{today.inProgress.length}</span> Active Focus &bull; <span className="font-bold text-slate-800">{today.dueToday.length}</span> Scheduled
-            </div>
-          </div>
-
-          {/* Question 4: WHAT NEEDS ATTENTION? */}
-          <div data-spotlight="true" className="group relative bg-gradient-to-br from-rose-50/50 via-white to-white rounded-2xl p-3 xs:p-3.5 sm:p-4 border border-rose-100 hover:border-rose-300 scroll-box-lift hover:-translate-y-0.5 hover:shadow-sm overflow-clip min-w-0">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="text-[9px] xs:text-[10px] font-black uppercase text-rose-600 tracking-wider flex items-center gap-1.5 truncate">
-                <svg className="w-3.5 h-3.5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-                WHAT NEEDS ATTENTION?
-              </span>
-              <span className={`w-2 h-2 rounded-full shrink-0 ${summary.blockedTasks > 0 ? 'bg-rose-500 animate-pulse' : 'bg-slate-300'}`} />
-            </div>
-            <div className="text-xs xs:text-sm font-black text-slate-900 truncate">System Constraints</div>
-            <div className="text-[11px] xs:text-xs text-slate-500 font-medium mt-1 flex flex-wrap items-center gap-1 break-words">
-              <span className={`font-bold ${summary.blockedTasks > 0 ? 'text-rose-600' : 'text-slate-800'}`}>
-                {summary.blockedTasks > 0 ? `${summary.blockedTasks} Blocked` : 'No Blockers'}
-              </span>
-              &bull;
-              <span className={`font-bold ${summary.overdueTasks > 0 ? 'text-amber-600' : 'text-slate-800'}`}>
-                {summary.overdueTasks > 0 ? `${summary.overdueTasks} Overdue` : 'On Schedule'}
-              </span>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
       {/* Hero: Next Best Action / Deterministic Recommendation */}
       <div
-        className="relative overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 text-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl border border-blue-500/30"
+        className="relative bg-white text-slate-900 rounded-2xl p-5 sm:p-8 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] border border-[#20B5D6]/40 hover:border-[#20B5D6]/65 transition-[border-color,box-shadow] duration-200"
         id="next-best-action-card"
       >
-        {/* Background Decorative Accent Mesh & Glows */}
-        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-12 w-80 h-80 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none" />
-
         <div className="relative z-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
             <div className="flex items-center gap-2.5">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-500" />
-              </span>
-              <span className="text-[11px] sm:text-xs font-black uppercase tracking-widest text-cyan-400">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#20B5D6] shrink-0" />
+              <span className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-widest text-[#0284C7]">
                 WHAT SHOULD I DO NEXT? &bull; DETERMINISTIC RECOMMENDATION
               </span>
             </div>
 
             {nextBestAction && (
-              <div className="flex items-center gap-2.5 bg-white/15 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20 shadow-xs self-start sm:self-auto">
-                <span className="text-xs text-white/80 font-medium">Execution Priority Index</span>
-                <span className="text-base font-black text-cyan-200" id="nba-score">
+              <div className="flex items-center gap-2.5 bg-cyan-50/80 px-3.5 py-1.5 rounded-xl border border-cyan-200/90 shadow-2xs self-start sm:self-auto">
+                <span className="text-xs text-slate-600 font-semibold">Execution Priority Index</span>
+                <span className="text-base font-black text-[#0284C7]" id="nba-score">
                   {nextBestAction.score}/100
                 </span>
               </div>
@@ -501,12 +504,12 @@ export const DashboardPage: React.FC = () => {
                 <span className={`px-2.5 sm:px-3 py-1 rounded-lg text-xs font-black uppercase border ${priorityBadgeStyle(nextBestAction.recommendedTask.priority)}`}>
                   {nextBestAction.recommendedTask.priority} Priority
                 </span>
-                <span className="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-extrabold uppercase bg-white/15 text-white border border-white/20">
+                <span className="px-2.5 sm:px-3 py-1 rounded-lg text-xs font-bold uppercase bg-slate-100 text-slate-700 border border-slate-200">
                   Status: {nextBestAction.recommendedTask.status}
                 </span>
                 {nextBestAction.recommendedTask.project && (
-                  <span className="text-xs text-cyan-100 bg-cyan-400/20 px-2.5 sm:px-3 py-1 rounded-lg border border-cyan-300/30 font-semibold flex items-center gap-1.5">
-                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <span className="text-xs text-cyan-800 bg-cyan-50 px-2.5 sm:px-3 py-1 rounded-lg border border-cyan-200 font-semibold flex items-center gap-1.5">
+                    <svg className="w-3.5 h-3.5 text-[#0284C7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                     </svg>
                     {nextBestAction.recommendedTask.project.name}
@@ -514,32 +517,32 @@ export const DashboardPage: React.FC = () => {
                 )}
               </div>
 
-              <h2 className="text-xl sm:text-3xl font-black text-white mb-3 tracking-tight leading-tight" id="nba-task-title">
+              <h2 className="text-xl sm:text-3xl font-black text-slate-900 mb-3 tracking-tight leading-tight" id="nba-task-title">
                 {nextBestAction.recommendedTask.title}
               </h2>
 
               {nextBestAction.recommendedTask.description && (
-                <p className="text-white/90 text-xs sm:text-sm mb-6 max-w-3xl leading-relaxed">
+                <p className="text-slate-600 text-xs sm:text-sm mb-6 max-w-3xl leading-relaxed font-medium">
                   {nextBestAction.recommendedTask.description}
                 </p>
               )}
 
               {/* Algorithm Scoring Breakdown Grid */}
-              <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 sm:p-4 mb-6">
-                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-white/80 mb-3 flex items-center gap-1.5">
-                  <svg className="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="bg-slate-50/85 border border-slate-200/90 rounded-2xl p-3.5 sm:p-4 mb-6">
+                <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-1.5">
+                  <svg className="w-3.5 h-3.5 text-[#0284C7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                   </svg>
                   Algorithm Scoring Criteria
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3">
                   {nextBestAction.reasons.map((r, idx) => (
-                    <div key={idx} className="bg-white/15 rounded-xl p-3 border border-white/15 backdrop-blur-xs flex flex-col justify-between">
+                    <div key={idx} className="bg-white rounded-xl p-3 border border-slate-200/90 shadow-2xs flex flex-col justify-between">
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="text-white font-bold">{r.category}</span>
-                        <span className="text-cyan-200 font-black">+{r.points}</span>
+                        <span className="text-slate-900 font-bold">{r.category}</span>
+                        <span className="text-[#0284C7] font-mono font-bold">+{r.points}</span>
                       </div>
-                      <p className="text-[11px] text-white/80 leading-snug line-clamp-2">{r.description}</p>
+                      <p className="text-[11px] text-slate-600 leading-snug line-clamp-2">{r.description}</p>
                     </div>
                   ))}
                 </div>
@@ -552,7 +555,7 @@ export const DashboardPage: React.FC = () => {
                     id="nba-start-btn"
                     onClick={() => { void handleStartTask(nextBestAction.recommendedTask!.id); }}
                     disabled={actionLoading === nextBestAction.recommendedTask.id}
-                    className="w-full sm:w-auto px-4 py-2 sm:px-6 sm:py-3 rounded-sm bg-white hover:bg-slate-100 text-blue-700 font-extrabold text-xs sm:text-sm shadow-md scroll-box-lift flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2 sm:px-6 sm:py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm shadow-sm scroll-box-lift flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -566,7 +569,7 @@ export const DashboardPage: React.FC = () => {
                     id="nba-complete-btn"
                     onClick={() => { void handleCompleteTask(nextBestAction.recommendedTask!.id); }}
                     disabled={actionLoading === nextBestAction.recommendedTask.id}
-                    className="w-full sm:w-auto px-4 py-2 sm:px-6 sm:py-3 rounded-sm bg-emerald-500 hover:bg-emerald-400 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-emerald-500/25 scroll-box-lift flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-2 sm:px-6 sm:py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-sm scroll-box-lift flex items-center justify-center gap-2 active:scale-95 disabled:opacity-50 cursor-pointer"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -579,7 +582,7 @@ export const DashboardPage: React.FC = () => {
                   id="nba-block-btn"
                   onClick={() => { void handleBlockTask(nextBestAction.recommendedTask!.id); }}
                   disabled={actionLoading === nextBestAction.recommendedTask.id}
-                  className="w-full sm:w-auto px-3.5 py-2 sm:px-4 sm:py-3 rounded-sm bg-white/15 hover:bg-rose-500/30 text-white border border-white/20 hover:border-rose-300/40 text-xs font-bold scroll-box-lift disabled:opacity-50 text-center cursor-pointer backdrop-blur-md"
+                  className="w-full sm:w-auto px-3.5 py-2 sm:px-4 sm:py-3 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 text-xs font-bold scroll-box-lift disabled:opacity-50 text-center cursor-pointer"
                 >
                   Flag Blocked
                 </button>
@@ -587,13 +590,13 @@ export const DashboardPage: React.FC = () => {
             </div>
           ) : (
             <div className="text-center py-10">
-              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/10">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto mb-4 shadow-2xs">
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3 className="text-xl font-extrabold text-white mb-2">Execution Queue Cleared!</h3>
-              <p className="text-slate-400 text-sm max-w-md mx-auto leading-relaxed">
+              <h3 className="text-xl font-extrabold text-slate-900 mb-2">Execution Queue Cleared!</h3>
+              <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed">
                 No active or ready tasks found in your candidate pool. All tasks are completed or blocked. Create new tasks in Projects or Milestones to populate the execution pipeline.
               </p>
             </div>
@@ -980,7 +983,7 @@ export const DashboardPage: React.FC = () => {
         {/* Right Column (1 col wide): Quick Capture, Workstreams, Active Projects & Audit Activity */}
         <div className="space-y-8">
           {/* Notion-Style Quick Capture Scratchpad & Idea Vault */}
-          <div className="bg-white border border-slate-200/90 rounded-3xl p-4 xs:p-5 sm:p-6 shadow-sm space-y-4" id="scratchpad-section">
+          <div className="bg-white border border-slate-200/90 rounded-2xl p-4 xs:p-5 sm:p-6 shadow-xs space-y-4" id="scratchpad-section">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-blue-50 border border-blue-200/80 flex items-center justify-center text-blue-600 shadow-2xs">

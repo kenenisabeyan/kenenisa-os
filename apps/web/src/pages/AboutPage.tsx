@@ -459,24 +459,22 @@ export const AboutPage: React.FC = () => {
       {/* ══════════════════════════════════════════════════════════════════════
            AI ADVISORY PIPELINE: Advanced Visual Diagram
       ══════════════════════════════════════════════════════════════════════ */}
-      <section data-offscreen-section="true" className="w-full relative bg-gradient-to-br from-purple-50/70 via-indigo-50/50 to-blue-50/60 py-16 sm:py-24 overflow-x-clip">
-        <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl pointer-events-none" />
-
+      <section data-offscreen-section="true" className="w-full relative bg-slate-50/60 py-16 sm:py-24 overflow-x-clip">
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10 relative z-10">
           <div className="flex flex-col items-center justify-center text-center space-y-3 max-w-3xl mx-auto">
-            <h2 className="text-3xl sm:text-5xl font-black text-indigo-950 tracking-tight">AI Intelligence Pipeline 🤖</h2>
-            <p className="text-slate-700 font-semibold text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+            <h2 className="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">AI Intelligence Pipeline</h2>
+            <p className="text-slate-600 font-semibold text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
               AI should increase clarity, not remove human agency. Intelligence is strictly downstream of real system data in KENENISA OS.
             </p>
-            <div className="inline-flex items-center gap-1.5 bg-purple-100/90 border-2 border-purple-300 px-4 py-1.5 rounded-full text-xs font-black text-purple-900 uppercase tracking-wider shadow-xs mt-1">
+            <div className="inline-flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 px-3.5 py-1 rounded-md text-[11px] font-mono font-bold text-indigo-800 uppercase tracking-wider mt-1">
               <span>Clear Boundary</span>
-              <ZapIcon className="w-3.5 h-3.5 text-purple-700" />
+              <ZapIcon className="w-3.5 h-3.5 text-indigo-600" />
               <span>Enforced</span>
             </div>
           </div>
 
           {/* Pipeline diagram */}
-          <div className="bg-white/95 rounded-2xl sm:rounded-3xl border-2 border-indigo-200/90 shadow-md p-4 sm:p-8">
+          <div className="bg-white rounded-2xl border border-slate-200/90 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.08)] p-4 sm:p-8">
             {/* Mobile & Tablet Vertical Flow (< lg) */}
             <div className="lg:hidden flex flex-col gap-2.5">
               {aiPipeline.map((step, i) => (

@@ -205,15 +205,21 @@ export const GraduationPage: React.FC = () => {
                 <button
                   onClick={handleSaveTargetDate}
                   disabled={savingTargetDate}
-                  className="text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700"
+                  aria-label="Save target date"
+                  className="bg-[#20B5D6] hover:bg-[#199AB8] text-white p-1.5 rounded-lg transition-colors"
                 >
-                  ✓
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
                 </button>
                 <button
                   onClick={() => setEditingTargetDate(false)}
-                  className="text-xs bg-slate-200 text-slate-700 px-2 py-1 rounded"
+                  aria-label="Cancel editing target date"
+                  className="bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 p-1.5 rounded-lg transition-colors"
                 >
-                  ✕
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
                 </button>
               </div>
             ) : (
@@ -564,20 +570,23 @@ export const GraduationPage: React.FC = () => {
 
             {/* Next Best Action Card */}
             {todayExecution.nextBestAction ? (
-              <div className="mb-4 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/80 rounded-xl">
-                <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">
+              <div className="mb-4 p-4 bg-slate-50/90 border border-[#20B5D6]/40 hover:border-[#20B5D6]/65 rounded-xl transition-colors">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#0E7490] bg-white border border-[#20B5D6]/30 px-2.5 py-0.5 rounded-full">
                     Recommended Next Best Action (Score {todayExecution.nextBestAction.score})
                   </span>
-                  <span className="text-xs font-bold text-blue-700">{todayExecution.nextBestAction.priority}</span>
+                  <span className="text-xs font-bold text-slate-700">{todayExecution.nextBestAction.priority}</span>
                 </div>
                 <h4 className="text-sm font-bold text-slate-900 break-words">{todayExecution.nextBestAction.title}</h4>
                 <div className="mt-3 flex items-center justify-end">
                   <Link
                     to="/app/tasks"
-                    className="text-xs font-semibold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+                    className="text-xs font-semibold text-[#199AB8] hover:text-[#15839E] inline-flex items-center gap-1 transition-colors"
                   >
-                    Execute Task Now →
+                    <span>Execute Task Now</span>
+                    <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
                   </Link>
                 </div>
               </div>

@@ -457,7 +457,7 @@ export const CareerPage: React.FC = () => {
                       <button
                         onClick={() => void handleRequestAiAdvice(selectedOpp)}
                         disabled={aiLoading}
-                        className="px-3 py-1.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-xs rounded-xl shadow-xs scroll-box-lift active:scale-95 disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
+                        className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-2xs scroll-box-lift active:scale-95 disabled:opacity-50 cursor-pointer inline-flex items-center gap-1.5 transition-colors"
                       >
                         {aiLoading ? (
                           <>
@@ -469,23 +469,30 @@ export const CareerPage: React.FC = () => {
                           </>
                         ) : (
                           <>
-                            <span>✨ Analyze Relevance</span>
+                            <svg className="w-3.5 h-3.5 text-[#20B5D6]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                            </svg>
+                            <span>Analyze Relevance</span>
                           </>
                         )}
                       </button>
                     </div>
 
                     {aiAnalysis && (
-                      <div className="bg-gradient-to-br from-purple-50/80 via-white to-indigo-50/40 border border-purple-200/80 rounded-2xl p-4 text-xs text-slate-800 leading-relaxed shadow-2xs space-y-2">
-                        <div className="flex items-center justify-between border-b border-purple-100 pb-2">
-                          <span className="text-[#7e22ce] font-black text-[11px] uppercase tracking-wider">
-                            ✨ AI Strategic Alignment Pitch
+                      <div className="bg-slate-50/85 border border-[#20B5D6]/35 rounded-2xl p-4 text-xs text-slate-800 leading-relaxed shadow-2xs space-y-2.5">
+                        <div className="flex items-center justify-between border-b border-slate-200/80 pb-2">
+                          <span className="inline-flex items-center gap-1.5 text-slate-900 font-black text-[11px] uppercase tracking-wider">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#20B5D6]" />
+                            AI Strategic Alignment Pitch
                           </span>
                           <button
                             onClick={handleCopyAiPitch}
-                            className="px-2.5 py-1 text-[10px] font-bold bg-white hover:bg-purple-100 text-[#7e22ce] border border-purple-200 rounded-lg shadow-2xs transition-colors cursor-pointer"
+                            className="px-2.5 py-1 text-[10px] font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/90 rounded-lg shadow-2xs transition-colors cursor-pointer inline-flex items-center gap-1"
                           >
-                            📋 Copy Pitch
+                            <svg className="w-3 h-3 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                              <path strokeLinecap="round" strokeLinejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            <span>Copy Pitch</span>
                           </button>
                         </div>
                         <div className="text-slate-700 whitespace-pre-line font-medium leading-relaxed">

@@ -407,14 +407,14 @@ export const ResultsPage: React.FC = () => {
           </div>
 
           {/* AI Advisory Panel */}
-          <div className="bg-gradient-to-br from-indigo-50/80 via-white to-blue-50/60 rounded-2xl border border-indigo-200/90 p-5 shadow-xs space-y-4">
-            <div className="flex items-center gap-2 border-b border-indigo-100 pb-3">
-              <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-              <h2 className="text-xs font-black text-blue-700 uppercase tracking-wider">
+          <div className="bg-white rounded-2xl border border-[#20B5D6]/35 p-5 shadow-2xs space-y-4">
+            <div className="flex items-center gap-2 border-b border-slate-200/80 pb-3">
+              <span className="w-2 h-2 rounded-full bg-[#20B5D6]" />
+              <h2 className="text-xs font-black text-slate-900 uppercase tracking-wider">
                 Intelligence Core Advisory
               </h2>
             </div>
-            <p className="text-slate-700 text-xs leading-relaxed font-medium">
+            <p className="text-slate-600 text-xs leading-relaxed font-medium">
               {analysis?.aiAdvisory || 'System evaluating outcome telemetries...'}
             </p>
           </div>

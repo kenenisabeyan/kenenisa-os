@@ -322,7 +322,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                   <button
                     onClick={() => void handleAiTriage()}
                     disabled={aiLoading}
-                    className="px-3.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold scroll-box-lift shadow-2xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
+                    className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold scroll-box-lift shadow-2xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto"
                   >
                     {aiLoading ? (
                       <>
@@ -331,7 +331,10 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                       </>
                     ) : (
                       <>
-                        <span>✨ AI Triage Advisor</span>
+                        <svg className="w-3.5 h-3.5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>AI Triage Advisor</span>
                       </>
                     )}
                   </button>
@@ -339,15 +342,18 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
 
                 {/* AI Advice Output Banner */}
                 {aiAnalysis && (
-                  <div className="bg-gradient-to-br from-indigo-50/70 via-white to-blue-50/40 border border-indigo-200 rounded-2xl p-4 space-y-2 relative shadow-2xs">
+                  <div className="bg-white border border-[#20B5D6]/40 rounded-2xl p-4 space-y-2 relative shadow-xs">
                     <button
                       onClick={() => setAiAnalysis(null)}
-                      className="absolute top-3 right-3 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer"
+                      aria-label="Dismiss AI analysis"
+                      className="absolute top-3 right-3 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer p-1"
                     >
-                      ✕
+                      <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
                     </button>
-                    <span className="text-[10px] font-black uppercase text-indigo-700 tracking-wider">
-                      🤖 AI Executive Triage Recommendation
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase text-[#0284C7] tracking-wider">
+                      AI Executive Triage Recommendation
                     </span>
                     <p className="text-xs text-slate-700 whitespace-pre-wrap leading-relaxed font-medium">
                       {aiAnalysis}
@@ -364,7 +370,7 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
                     {blockedTasks.map((t) => (
                       <div
                         key={t.id}
-                        className="bg-rose-50/60 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 hover:border-rose-300 scroll-box-lift shadow-2xs"
+                        className="bg-white border border-rose-200/90 hover:border-rose-300 rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 scroll-box-lift shadow-2xs"
                       >
                         <div className="space-y-1.5 min-w-0 w-full sm:w-auto">
                           <div className="flex items-center gap-2 flex-wrap">
