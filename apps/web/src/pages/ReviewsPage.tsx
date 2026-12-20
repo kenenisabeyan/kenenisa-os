@@ -14,6 +14,7 @@ import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { getCachedApiData } from '../lib/api-client.js';
 import { ZapIcon } from '../components/common/ZapIcon.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 interface RetroChecklistItem {
   id: string;
@@ -173,12 +174,14 @@ export const ReviewsPage: React.FC = () => {
   };
 
   const handleSelectReview = (rev: WeeklyReviewDto) => {
-    setActiveReview(rev);
-    setWins(rev.wins || '');
-    setChallenges(rev.challenges || '');
-    setLessons(rev.lessons || '');
-    setNextFocus(rev.nextFocus || '');
-    setNotes(rev.notes || '');
+    runViewTransition(() => {
+      setActiveReview(rev);
+      setWins(rev.wins || '');
+      setChallenges(rev.challenges || '');
+      setLessons(rev.lessons || '');
+      setNextFocus(rev.nextFocus || '');
+      setNotes(rev.notes || '');
+    });
   };
 
   const handleSaveReview = async (e: React.FormEvent) => {
@@ -306,11 +309,13 @@ export const ReviewsPage: React.FC = () => {
                   <p className="text-xs text-slate-500 mt-1">Start a weekly review to capture human reflection.</p>
                 </div>
               ) : (
-                reviews.map((rev) => (
-                  <div
-                    key={rev.id}
-                    onClick={() => handleSelectReview(rev)}
-                    className={`p-4 rounded-2xl border scroll-box-lift cursor-pointer shadow-xs ${
+                <div className="space-y-3 stagger-children">
+                  {reviews.map((rev) => (
+                    <div
+                      key={rev.id}
+                      data-spotlight="true"
+                      onClick={() => handleSelectReview(rev)}
+                      className={`p-4 rounded-2xl border scroll-box-lift cursor-pointer shadow-xs ${
                       activeReview?.id === rev.id
                         ? 'bg-blue-50/60 border-[#3B82F6] ring-2 ring-blue-500/20'
                         : 'bg-white border-slate-200/90 hover:border-slate-300'
@@ -337,14 +342,15 @@ export const ReviewsPage: React.FC = () => {
                       </p>
                     )}
                   </div>
-                ))
+                  ))}
+                </div>
               )}
             </div>
 
             {/* Right Col: Review Reflection Editor */}
             <div className="lg:col-span-2">
               {activeReview ? (
-                <form onSubmit={(e) => { void handleSaveReview(e); }} className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 space-y-5 shadow-xs">
+                <form key={activeReview.id} onSubmit={(e) => { void handleSaveReview(e); }} className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 space-y-5 shadow-xs tab-panel-enter">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                     <div>
                       <h3 className="text-base font-bold text-slate-900 tracking-tight">Structured Human Reflection</h3>

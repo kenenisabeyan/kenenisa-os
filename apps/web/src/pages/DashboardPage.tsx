@@ -10,6 +10,7 @@ import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { getCachedApiData } from '../lib/api-client.js';
 import { webPerformanceProfiler } from '../lib/performance-profiler.js';
 import { ZapIcon } from '../components/common/ZapIcon.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 export const DashboardPage: React.FC = () => {
   const { showToast } = useToast();
@@ -755,7 +756,7 @@ export const DashboardPage: React.FC = () => {
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 no-scrollbar border-b border-slate-100">
               <button
                 type="button"
-                onClick={() => setSelectedWorkstreamId('ALL')}
+                onClick={() => runViewTransition(() => setSelectedWorkstreamId('ALL'))}
                 className={`px-3 py-1 rounded-xl text-xs font-bold scroll-surface-transition whitespace-nowrap cursor-pointer ${
                   selectedWorkstreamId === 'ALL'
                     ? 'bg-blue-600 text-white shadow-xs'
@@ -773,7 +774,7 @@ export const DashboardPage: React.FC = () => {
                   <button
                     key={ws.id}
                     type="button"
-                    onClick={() => setSelectedWorkstreamId(ws.id)}
+                    onClick={() => runViewTransition(() => setSelectedWorkstreamId(ws.id))}
                     className={`px-3 py-1 rounded-xl text-xs font-bold scroll-surface-transition whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
                       selectedWorkstreamId === ws.id
                         ? 'bg-blue-600 text-white shadow-xs'
@@ -816,7 +817,7 @@ export const DashboardPage: React.FC = () => {
                     {selectedWorkstreamId !== 'ALL' && (
                       <button
                         type="button"
-                        onClick={() => setSelectedWorkstreamId('ALL')}
+                        onClick={() => runViewTransition(() => setSelectedWorkstreamId('ALL'))}
                         className="text-xs text-blue-600 font-bold hover:underline"
                       >
                         Reset category filter
@@ -827,12 +828,13 @@ export const DashboardPage: React.FC = () => {
               }
 
               return (
-                <div className="space-y-3">
+                <div key={selectedWorkstreamId} className="space-y-3 tab-panel-enter stagger-children">
                   {filteredTasks.map((task) => {
                     const ws = activeProjects.find((p) => p.id === task.projectId)?.workstream;
                     return (
                       <div
                         key={task.id}
+                        data-spotlight="true"
                         className="bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-blue-200 hover:bg-blue-50/20 scroll-box-lift shadow-xs"
                       >
                         <div className="flex-1 min-w-0">

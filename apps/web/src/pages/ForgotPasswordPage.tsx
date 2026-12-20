@@ -111,8 +111,8 @@ export const ForgotPasswordPage: React.FC = () => {
   return (
     <div className="min-h-dvh bg-[#F8FAFC] text-slate-900 flex items-center justify-center p-4 py-8 relative overflow-x-clip font-sans">
       {/* Background Subtle Accent Glows */}
-      <div className="absolute -top-40 -left-40 w-96 h-96 bg-[#3AB1EC]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-[#3B82F6]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="animate-ambient-drift absolute -top-40 -left-40 w-96 h-96 bg-[#3AB1EC]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="animate-ambient-drift absolute -bottom-40 -right-40 w-96 h-96 bg-[#3B82F6]/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-3xl p-8 shadow-xl relative z-10 animate-in zoom-in-95 duration-200 conic-beam-ring">
         {/* Top Header Navigation */}
@@ -219,7 +219,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 scroll-box-lift hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
+              className="btn-sheen w-full mt-2 py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 scroll-box-lift hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -354,7 +354,7 @@ export const ForgotPasswordPage: React.FC = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 scroll-box-lift hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
+              className="btn-sheen w-full mt-2 py-2.5 sm:py-3.5 px-4 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-sm text-xs sm:text-sm shadow-md shadow-blue-500/20 scroll-box-lift hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 active:scale-[0.99] cursor-pointer"
             >
               {isSubmitting ? (
                 <>

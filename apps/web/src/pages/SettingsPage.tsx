@@ -5,6 +5,7 @@ import type { PublicUserDto, CreateUserInput, AuthSessionDto, AuditLogDto, UserS
 import { apiClient, ApiError } from '../lib/api-client.js';
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 export const SettingsPage: React.FC = () => {
   const { showToast } = useToast();
@@ -434,20 +435,20 @@ export const SettingsPage: React.FC = () => {
   });
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 pb-12">
+    <div className="max-w-4xl mx-auto space-y-8 pb-12 route-content-enter">
       {/* Page Header */}
-      <div>
-        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">Account & Security Settings</h1>
-        <p className="text-xs text-slate-500 font-medium mt-1">
+      <div className="page-header-enter">
+        <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight text-enter-fade">Account & Security Settings</h1>
+        <p className="text-xs text-slate-500 font-medium mt-1 text-enter-fade">
           Manage your account security, credentials, active sessions, and system access for KENENISA OS
         </p>
       </div>
 
       <PageAiCopilot pageType="settings" />
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-children">
         {/* Profile Info Overview Card */}
-        <div className="md:col-span-1 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm space-y-5">
+        <div data-spotlight="true" className="md:col-span-1 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm space-y-5 scroll-box-lift">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-white font-black text-lg flex items-center justify-center shadow-md shadow-cyan-500/20">
               {(user?.displayName || 'K')[0]}
@@ -898,8 +899,8 @@ export const SettingsPage: React.FC = () => {
             ).map((filter) => (
               <button
                 key={filter.id}
-                onClick={() => setAuditLogFilter(filter.id)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
+                onClick={() => runViewTransition(() => setAuditLogFilter(filter.id))}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold scroll-surface-transition cursor-pointer border ${
                   auditLogFilter === filter.id
                     ? 'bg-[#20B5D6] text-white border-[#20B5D6] shadow-xs'
                     : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -921,7 +922,7 @@ export const SettingsPage: React.FC = () => {
                 <th className="py-2.5 px-3 text-right">Timestamp</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody key={auditLogFilter} className="divide-y divide-slate-100 tab-panel-enter">
               {isLoadingLogs ? (
                 <tr>
                   <td colSpan={4} className="py-4 text-center text-slate-400 font-medium">
@@ -1050,7 +1051,7 @@ export const SettingsPage: React.FC = () => {
                   <th className="py-3 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody key={auditLogFilter} className="divide-y divide-slate-100 tab-panel-enter">
                 {isLoadingUsers ? (
                   <tr>
                     <td colSpan={5} className="py-6 text-center text-slate-400 font-medium">
