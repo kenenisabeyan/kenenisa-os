@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { SerpentineRoadmap, RoadmapStep } from '../components/common/SerpentineRoadmap.js';
+import { WorkflowComparisonSection } from '../components/home/WorkflowComparisonSection.js';
 import { ZapIcon } from '../components/common/ZapIcon.js';
 
 export const HomePage: React.FC = () => {
@@ -406,92 +407,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* ── PROBLEM VS SOLUTION SECTION ─────────────────────────────────────────── */}
-      <section className="w-full py-16 sm:py-24 bg-gradient-to-b from-slate-50/80 via-white to-slate-50/50">
-        <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 space-y-10">
-          <div className="text-center space-y-3 max-w-3xl mx-auto scroll-reveal-blur scroll-view-depth">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-indigo-950 tracking-tight transition-gpu-text">
-              The Problem: Fragmented Execution
-            </h2>
-            <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-semibold">
-              Academic courses, software projects, skill learning, job applications, and personal goals often exist as disconnected silos.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {/* Traditional Disconnected Workflow */}
-            <div className="relative rounded-3xl bg-gradient-to-br from-rose-50/80 via-rose-100/40 to-orange-50/60 p-4 xs:p-6 sm:p-8 md:p-10 space-y-4 sm:space-y-6 overflow-clip scroll-box-lift hover:-translate-y-1 hover:shadow-xl scroll-reveal-left delay-100">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rose-200/80">
-                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-rose-500 flex items-center justify-center text-white font-black text-sm sm:text-base shadow-lg shadow-rose-500/40 shrink-0">
-                    ✕
-                  </div>
-                  <h3 className="text-lg xs:text-xl sm:text-2xl font-black text-rose-950 tracking-tight break-words">
-                    Traditional Disconnected Workflow
-                  </h3>
-                </div>
-                <span className="text-[10px] font-black text-rose-800 bg-rose-100 border border-rose-300 px-3 py-1 rounded-full uppercase tracking-widest shrink-0">
-                  Fragmented
-                </span>
-              </div>
-
-              <ul className="space-y-3 sm:space-y-4 text-sm xs:text-base sm:text-lg text-rose-950 font-semibold">
-                <li className="flex items-start gap-2.5 sm:gap-3.5 bg-white/80 p-3 sm:p-3.5 rounded-2xl border border-rose-200/80 shadow-xs group-hover:bg-white transition-colors">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✕</div>
-                  <span className="break-words">Tasks sit in one app while code pull requests sit in GitHub.</span>
-                </li>
-                <li className="flex items-start gap-2.5 sm:gap-3.5 bg-white/80 p-3 sm:p-3.5 rounded-2xl border border-rose-200/80 shadow-xs group-hover:bg-white transition-colors">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✕</div>
-                  <span className="break-words">Courses and certifications are logged separately from active engineering projects.</span>
-                </li>
-                <li className="flex items-start gap-2.5 sm:gap-3.5 bg-white/80 p-3 sm:p-3.5 rounded-2xl border border-rose-200/80 shadow-xs group-hover:bg-white transition-colors">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✕</div>
-                  <span className="break-words">Career opportunities lack observable evidence connecting them to completed work.</span>
-                </li>
-                <li className="flex items-start gap-2.5 sm:gap-3.5 bg-white/80 p-3 sm:p-3.5 rounded-2xl border border-rose-200/80 shadow-xs group-hover:bg-white transition-colors">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✕</div>
-                  <span className="break-words">Daily planning is disconnected from long-term strategic direction.</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* The KENENISA OS Operating System */}
-            <div className="relative rounded-3xl bg-gradient-to-br from-emerald-50/80 via-teal-100/40 to-cyan-50/60 p-4 xs:p-6 sm:p-8 md:p-10 space-y-4 sm:space-y-6 overflow-clip scroll-box-lift hover:-translate-y-1 hover:shadow-xl scroll-reveal-right delay-200">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-emerald-200/80">
-                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl bg-emerald-600 flex items-center justify-center text-white font-black text-sm sm:text-base shadow-lg shadow-emerald-500/40 shrink-0">
-                    ✓
-                  </div>
-                  <h3 className="text-lg xs:text-xl sm:text-2xl font-black text-emerald-950 tracking-tight break-words">
-                    The KENENISA OS Operating System
-                  </h3>
-                </div>
-                <span className="text-[10px] font-black text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-full uppercase tracking-widest shrink-0">
-                  Unified Loop
-                </span>
-              </div>
-
-              <ul className="space-y-3 sm:space-y-4 text-sm xs:text-base sm:text-lg text-emerald-950 font-semibold">
-                <li className="flex items-start gap-2.5 sm:gap-3.5 bg-white/80 p-3 sm:p-3.5 rounded-2xl border border-emerald-200/80 shadow-xs group-hover:bg-white transition-colors">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✓</div>
-                  <span className="break-words">Goals directly break down into projects, milestones, and executable tasks.</span>
-                </li>
-                <li className="flex items-start gap-2.5 sm:gap-3.5 bg-white/80 p-3 sm:p-3.5 rounded-2xl border border-emerald-200/80 shadow-xs group-hover:bg-white transition-colors">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✓</div>
-                  <span className="break-words">Task completions automatically produce observable evidence items.</span>
-                </li>
-                <li className="flex items-start gap-2.5 sm:gap-3.5 bg-white/80 p-3 sm:p-3.5 rounded-2xl border border-emerald-200/80 shadow-xs group-hover:bg-white transition-colors">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✓</div>
-                  <span className="break-words">Verified skills link directly to completed project artifacts and target opportunities.</span>
-                </li>
-                <li className="flex items-start gap-2.5 sm:gap-3.5 bg-white/80 p-3 sm:p-3.5 rounded-2xl border border-emerald-200/80 shadow-xs group-hover:bg-white transition-colors">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-black text-xs shrink-0 mt-0.5">✓</div>
-                  <span className="break-words">Deterministic Next Best Action guides daily capacity execution.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+      <WorkflowComparisonSection />
 
       {/* ── CORE ENGINEERING CONCEPT SECTION ───────────────────────────────────── */}
       <section data-offscreen-section="true" className="w-full py-16 sm:py-24 bg-white text-center">

@@ -388,8 +388,10 @@ export const ForgotPasswordPage: React.FC = () => {
         {/* STEP 3: Success Screen */}
         {step === 3 && (
           <div className="text-center space-y-6 py-2">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 text-3xl mx-auto shadow-inner">
-              ✓
+            <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 mx-auto shadow-xs">
+              <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 13l4 4L19 7" />
+              </svg>
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-800">Password Changed!</h2>

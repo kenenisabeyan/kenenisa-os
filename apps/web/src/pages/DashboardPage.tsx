@@ -587,8 +587,10 @@ export const DashboardPage: React.FC = () => {
             </div>
           ) : (
             <div className="text-center py-10">
-              <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-4 font-black text-2xl shadow-lg shadow-emerald-500/10">
-                ✓
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/10">
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 13l4 4L19 7" />
+                </svg>
               </div>
               <h3 className="text-xl font-extrabold text-white mb-2">Execution Queue Cleared!</h3>
               <p className="text-slate-400 text-sm max-w-md mx-auto leading-relaxed">

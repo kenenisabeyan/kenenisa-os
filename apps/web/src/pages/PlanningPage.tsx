@@ -323,6 +323,64 @@ export const PlanningPage: React.FC = () => {
     }
   };
 
+  const renderOutcomeQuickActions = (outcome: PlanOutcomeDto, includeQuickPrefix = false) => (
+    <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+      {includeQuickPrefix && <span className="sr-only">Quick outcome actions</span>}
+      <button
+        type="button"
+        onClick={() => void handleQuickOutcomeState(outcome.id, 'COMPLETED')}
+        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg border scroll-surface-transition cursor-pointer ${
+          outcome.outcomeState === 'COMPLETED'
+            ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+            : 'bg-white hover:bg-emerald-50/70 text-slate-700 hover:text-emerald-700 border-slate-200 hover:border-emerald-200'
+        }`}
+        title="Mark Completed"
+      >
+        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 13l4 4L19 7" />
+        </svg>
+        <span>Done</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => void handleQuickOutcomeState(outcome.id, 'PARTIALLY_COMPLETED')}
+        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg border scroll-surface-transition cursor-pointer ${
+          outcome.outcomeState === 'PARTIALLY_COMPLETED'
+            ? 'bg-amber-600 text-white border-amber-600 shadow-2xs'
+            : 'bg-white hover:bg-amber-50/70 text-slate-700 hover:text-amber-700 border-slate-200 hover:border-amber-200'
+        }`}
+        title="Mark Partially Completed"
+      >
+        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M5 12h14" />
+        </svg>
+        <span>Partial</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => void handleQuickOutcomeState(outcome.id, 'MISSED')}
+        className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg border scroll-surface-transition cursor-pointer ${
+          outcome.outcomeState === 'MISSED'
+            ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
+            : 'bg-white hover:bg-rose-50/70 text-slate-700 hover:text-rose-700 border-slate-200 hover:border-rose-200'
+        }`}
+        title="Mark Missed"
+      >
+        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        <span>Missed</span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setConfirmingOutcome(outcome)}
+        className="px-2.5 py-1 text-xs bg-white hover:bg-slate-100 text-slate-700 font-semibold rounded-lg border border-slate-200 shadow-2xs cursor-pointer ml-1"
+      >
+        Details...
+      </button>
+    </div>
+  );
+
   return (
     <div className="space-y-6 text-slate-900 font-sans" id="multi-horizon-planning">
       <PageHeader
@@ -481,48 +539,7 @@ export const PlanningPage: React.FC = () => {
                             {o.actualResult && <p className="text-xs text-emerald-700 font-semibold">Actual: {o.actualResult}</p>}
                           </div>
                           
-                          <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-                            {/* 1-Click Quick Outcome Status Buttons */}
-                            <button
-                              onClick={() => void handleQuickOutcomeState(o.id, 'COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
-                                o.outcomeState === 'COMPLETED'
-                                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                                  : 'bg-white hover:bg-emerald-50 text-emerald-700 border-emerald-200'
-                              }`}
-                              title="Mark Completed"
-                            >
-                              ✓ Done
-                            </button>
-                            <button
-                              onClick={() => void handleQuickOutcomeState(o.id, 'PARTIALLY_COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
-                                o.outcomeState === 'PARTIALLY_COMPLETED'
-                                  ? 'bg-amber-600 text-white border-amber-600 shadow-2xs'
-                                  : 'bg-white hover:bg-amber-50 text-amber-700 border-amber-200'
-                              }`}
-                              title="Mark Partially Completed"
-                            >
-                              ~ Partial
-                            </button>
-                            <button
-                              onClick={() => void handleQuickOutcomeState(o.id, 'MISSED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
-                                o.outcomeState === 'MISSED'
-                                  ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
-                                  : 'bg-white hover:bg-rose-50 text-rose-700 border-rose-200'
-                              }`}
-                              title="Mark Missed"
-                            >
-                              ✕ Missed
-                            </button>
-                            <button
-                              onClick={() => setConfirmingOutcome(o)}
-                              className="px-2.5 py-1 text-xs bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-lg border border-slate-200 shadow-2xs cursor-pointer ml-1"
-                            >
-                              Details...
-                            </button>
-                          </div>
+                          {renderOutcomeQuickActions(o, true)}
                         </div>
                       ))
                   )}
@@ -569,47 +586,7 @@ export const PlanningPage: React.FC = () => {
                             {o.actualResult && <p className="text-xs text-emerald-700 font-semibold">Actual: {o.actualResult}</p>}
                           </div>
                           
-                          <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-                            <button
-                              onClick={() => void handleQuickOutcomeState(o.id, 'COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
-                                o.outcomeState === 'COMPLETED'
-                                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                                  : 'bg-white hover:bg-emerald-50 text-emerald-700 border-emerald-200'
-                              }`}
-                              title="Mark Completed"
-                            >
-                              ✓ Done
-                            </button>
-                            <button
-                              onClick={() => void handleQuickOutcomeState(o.id, 'PARTIALLY_COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
-                                o.outcomeState === 'PARTIALLY_COMPLETED'
-                                  ? 'bg-amber-600 text-white border-amber-600 shadow-2xs'
-                                  : 'bg-white hover:bg-amber-50 text-amber-700 border-amber-200'
-                              }`}
-                              title="Mark Partially Completed"
-                            >
-                              ~ Partial
-                            </button>
-                            <button
-                              onClick={() => void handleQuickOutcomeState(o.id, 'MISSED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
-                                o.outcomeState === 'MISSED'
-                                  ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
-                                  : 'bg-white hover:bg-rose-50 text-rose-700 border-rose-200'
-                              }`}
-                              title="Mark Missed"
-                            >
-                              ✕ Missed
-                            </button>
-                            <button
-                              onClick={() => setConfirmingOutcome(o)}
-                              className="px-2.5 py-1 text-xs bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-lg border border-slate-200 shadow-2xs cursor-pointer ml-1"
-                            >
-                              Details...
-                            </button>
-                          </div>
+                          {renderOutcomeQuickActions(o)}
                         </div>
                       ))
                   )}
@@ -664,47 +641,7 @@ export const PlanningPage: React.FC = () => {
                             {o.actualResult && <p className="text-xs text-emerald-700 font-semibold">Actual: {o.actualResult}</p>}
                           </div>
                           
-                          <div className="flex items-center gap-1.5 flex-wrap shrink-0">
-                            <button
-                              onClick={() => void handleQuickOutcomeState(o.id, 'COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
-                                o.outcomeState === 'COMPLETED'
-                                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                                  : 'bg-white hover:bg-emerald-50 text-emerald-700 border-emerald-200'
-                              }`}
-                              title="Mark Completed"
-                            >
-                              ✓ Done
-                            </button>
-                            <button
-                              onClick={() => void handleQuickOutcomeState(o.id, 'PARTIALLY_COMPLETED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
-                                o.outcomeState === 'PARTIALLY_COMPLETED'
-                                  ? 'bg-amber-600 text-white border-amber-600 shadow-2xs'
-                                  : 'bg-white hover:bg-amber-50 text-amber-700 border-amber-200'
-                              }`}
-                              title="Mark Partially Completed"
-                            >
-                              ~ Partial
-                            </button>
-                            <button
-                              onClick={() => void handleQuickOutcomeState(o.id, 'MISSED')}
-                              className={`px-2.5 py-1 text-xs font-bold rounded-lg border scroll-surface-transition cursor-pointer ${
-                                o.outcomeState === 'MISSED'
-                                  ? 'bg-rose-600 text-white border-rose-600 shadow-2xs'
-                                  : 'bg-white hover:bg-rose-50 text-rose-700 border-rose-200'
-                              }`}
-                              title="Mark Missed"
-                            >
-                              ✕ Missed
-                            </button>
-                            <button
-                              onClick={() => setConfirmingOutcome(o)}
-                              className="px-2.5 py-1 text-xs bg-white hover:bg-slate-100 text-slate-700 font-bold rounded-lg border border-slate-200 shadow-2xs cursor-pointer ml-1"
-                            >
-                              Details...
-                            </button>
-                          </div>
+                          {renderOutcomeQuickActions(o)}
                         </div>
                       ))
                   )}
