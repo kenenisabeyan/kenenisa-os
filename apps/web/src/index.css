@@ -831,6 +831,84 @@ dialog {
   }
 }
 
+/* Off-thread GPU compositor scroll-driven ambient orb parallax */
+@keyframes orbScrollParallax {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -42px, 0);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-orb-parallax {
+    animation: orbScrollParallax linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 900px;
+  }
+}
+
+@media (min-width: 768px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+}
+
+/* Specular hover gleam sweep for primary action buttons */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.3) 50%, transparent 75%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 620ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+/* Native Browser View Transitions API Choreography */
+.vt-public-header {
+  view-transition-name: public-header;
+}
+
+.vt-app-header {
+  view-transition-name: app-header;
+}
+
+@keyframes vtFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; transform: translate3d(0, -4px, 0); }
+}
+
+@keyframes vtFadeIn {
+  from { opacity: 0; transform: translate3d(0, 6px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 160ms var(--ease-smooth-decel) both;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 220ms var(--ease-out-expo) both;
+}
+
+::view-transition-old(public-header),
+::view-transition-new(public-header),
+::view-transition-old(app-header),
+::view-transition-new(app-header) {
+  animation: none;
+}
+
 /* Stagger transition delays for dynamic cascading entry */
 .delay-75 { transition-delay: 75ms; }
 .delay-100 { transition-delay: 100ms; }
@@ -1075,6 +1153,8 @@ select:focus-visible {
   .stagger-children > *,
   .shimmer-skeleton::after,
   .link-underline-sweep::after,
+  .btn-sheen::after,
+  .scroll-orb-parallax,
   .interaction-ripple-wave,
   .animate-in,
   .animate-fade-in,
@@ -1092,6 +1172,12 @@ select:focus-visible {
     filter: none !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
     animation: none !important;
   }
 }
