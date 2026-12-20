@@ -15,6 +15,7 @@ const WorkIntelligencePage = lazyWithRetry(() => import('./WorkIntelligencePage.
 const IntelligencePage = lazyWithRetry(() => import('./IntelligencePage.js').then((m) => ({ default: m.IntelligencePage })));
 const AnalyticsPage = lazyWithRetry(() => import('./AnalyticsPage.js').then((m) => ({ default: m.AnalyticsPage })));
 const CareerPage = lazyWithRetry(() => import('./CareerPage.js').then((m) => ({ default: m.CareerPage })));
+const UsersPage = lazyWithRetry(() => import('./UsersPage.js').then((m) => ({ default: m.UsersPage })));
 const SettingsPage = lazyWithRetry(() => import('./SettingsPage.js').then((m) => ({ default: m.SettingsPage })));
 const OpportunitiesPage = lazyWithRetry(() => import('./OpportunitiesPage.js').then((m) => ({ default: m.OpportunitiesPage })));
 const OpportunityDetailPage = lazyWithRetry(() => import('./OpportunityDetailPage.js').then((m) => ({ default: m.OpportunityDetailPage })));
@@ -45,6 +46,7 @@ export const AppShellPage: React.FC = () => {
           <Route path="intelligence" element={<RouteProfiler id="/app/intelligence"><IntelligencePage /></RouteProfiler>} />
           <Route path="analytics" element={<RouteProfiler id="/app/analytics"><AnalyticsPage /></RouteProfiler>} />
           <Route path="career" element={<RouteProfiler id="/app/career"><CareerPage /></RouteProfiler>} />
+          <Route path="users" element={<RouteProfiler id="/app/users"><UsersPage /></RouteProfiler>} />
           <Route path="settings" element={<RouteProfiler id="/app/settings"><SettingsPage /></RouteProfiler>} />
           <Route path="opportunities" element={<RouteProfiler id="/app/opportunities"><OpportunitiesPage /></RouteProfiler>} />
           <Route path="opportunities/:id" element={<RouteProfiler id="/app/opportunities/detail"><OpportunityDetailPage /></RouteProfiler>} />

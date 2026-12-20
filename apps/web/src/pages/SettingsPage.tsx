@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../features/auth/useAuth.js';
-import { changePasswordSchema, createUserSchema } from '@kenenisa-os/shared';
-import type { PublicUserDto, CreateUserInput, AuthSessionDto, AuditLogDto, UserSettingsDto } from '@kenenisa-os/shared';
+import { changePasswordSchema } from '@kenenisa-os/shared';
+import type { AuthSessionDto, AuditLogDto, UserSettingsDto } from '@kenenisa-os/shared';
 import { apiClient, ApiError } from '../lib/api-client.js';
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
@@ -9,7 +10,9 @@ import { runViewTransition } from '../lib/viewTransitions.js';
 
 export const SettingsPage: React.FC = () => {
   const { showToast } = useToast();
+  const navigate = useNavigate();
   const { user, changePassword, updateProfile } = useAuth();
+  const isOwnerOrAdmin = user?.role === 'OWNER' || user?.role === 'ADMIN';
 
   // Profile Edit state
   const [profileFirstName, setProfileFirstName] = useState(user?.firstName || '');
@@ -60,40 +63,6 @@ export const SettingsPage: React.FC = () => {
   const [isLoadingLogs, setIsLoadingLogs] = useState(false);
   const [auditLogFilter, setAuditLogFilter] = useState<'ALL' | 'AUTH' | 'USERS' | 'SECURITY'>('ALL');
 
-  // User Management state (for OWNER / ADMIN)
-  const isOwnerOrAdmin = user?.role === 'OWNER' || user?.role === 'ADMIN';
-  const [usersList, setUsersList] = useState<PublicUserDto[]>([]);
-  const [isLoadingUsers, setIsLoadingUsers] = useState(false);
-  const [userListError, setUserListError] = useState<string | null>(null);
-  const [userSearchQuery, setUserSearchQuery] = useState('');
-  const [userRoleFilter, setUserRoleFilter] = useState<'ALL' | 'OWNER' | 'ADMIN' | 'USER'>('ALL');
-  const [userStatusFilter, setUserStatusFilter] = useState<'ALL' | 'ACTIVE' | 'INACTIVE'>('ALL');
-
-  // Edit User Modal state
-  const [editingUser, setEditingUser] = useState<PublicUserDto | null>(null);
-  const [editFirstName, setEditFirstName] = useState('');
-  const [editLastName, setEditLastName] = useState('');
-  const [editDisplayName, setEditDisplayName] = useState('');
-  const [editRole, setEditRole] = useState<'USER' | 'ADMIN' | 'OWNER'>('USER');
-  const [isUpdatingUser, setIsUpdatingUser] = useState(false);
-
-  // Create User Modal state
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [newFirstName, setNewFirstName] = useState('');
-  const [newLastName, setNewLastName] = useState('');
-  const [newEmail, setNewEmail] = useState('');
-  const [newUserPassword, setNewUserPassword] = useState('');
-  const [newRole, setNewRole] = useState<'USER' | 'ADMIN' | 'OWNER'>('USER');
-
-  const [isCreatingUser, setIsCreatingUser] = useState(false);
-  const [createModalError, setCreateModalError] = useState<string | null>(null);
-  const [createModalFieldErrors, setCreateModalFieldErrors] = useState<{
-    email?: string;
-    password?: string;
-    firstName?: string;
-    lastName?: string;
-  }>({});
-
   // Fetch Active Sessions
   const fetchSessions = useCallback(async () => {
     setIsLoadingSessions(true);
@@ -120,25 +89,6 @@ export const SettingsPage: React.FC = () => {
       setIsLoadingLogs(false);
     }
   }, []);
-
-  // Fetch System Users
-  const fetchUsers = useCallback(async () => {
-    if (!isOwnerOrAdmin) return;
-    setIsLoadingUsers(true);
-    setUserListError(null);
-    try {
-      const data = await apiClient<{ users: PublicUserDto[] }>('/api/v1/users');
-      setUsersList(data.users);
-    } catch (err) {
-      if (err instanceof ApiError) {
-        setUserListError(err.message);
-      } else {
-        setUserListError('Failed to load system users list.');
-      }
-    } finally {
-      setIsLoadingUsers(false);
-    }
-  }, [isOwnerOrAdmin]);
 
   // Fetch User Settings & Preferences
   const fetchSettings = useCallback(async () => {
@@ -205,9 +155,8 @@ export const SettingsPage: React.FC = () => {
   useEffect(() => {
     void fetchSessions();
     void fetchAuditLogs();
-    void fetchUsers();
     void fetchSettings();
-  }, [fetchSessions, fetchAuditLogs, fetchSettings, fetchUsers]);
+  }, [fetchSessions, fetchAuditLogs, fetchSettings]);
 
   const handleSubmitPasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -287,144 +236,6 @@ export const SettingsPage: React.FC = () => {
     void fetchSessions();
     void fetchAuditLogs();
   };
-
-  const handleCreateUserSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setCreateModalError(null);
-    setCreateModalFieldErrors({});
-
-    const payload: CreateUserInput = {
-      firstName: newFirstName,
-      lastName: newLastName,
-      email: newEmail,
-      password: newUserPassword,
-      role: newRole,
-    };
-
-    const validation = createUserSchema.safeParse(payload);
-    if (!validation.success) {
-      const formatted = validation.error.format();
-      setCreateModalFieldErrors({
-        email: formatted.email?._errors[0],
-        password: formatted.password?._errors[0],
-        firstName: formatted.firstName?._errors[0],
-        lastName: formatted.lastName?._errors[0],
-      });
-      return;
-    }
-
-    setIsCreatingUser(true);
-    try {
-      await apiClient<{ user: PublicUserDto }>('/api/v1/users', {
-        method: 'POST',
-        body: JSON.stringify(validation.data),
-      });
-
-      showToast('User account provisioned successfully', 'success');
-      setIsCreateModalOpen(false);
-      setNewFirstName('');
-      setNewLastName('');
-      setNewEmail('');
-      setNewUserPassword('');
-      setNewRole('USER');
-      void fetchUsers();
-      void fetchAuditLogs();
-    } catch (err) {
-      if (err instanceof ApiError) {
-        setCreateModalError(err.message);
-        showToast(err.message, 'error');
-      } else {
-        setCreateModalError('Failed to provision new user account.');
-        showToast('Failed to provision new user account', 'error');
-      }
-    } finally {
-      setIsCreatingUser(false);
-    }
-  };
-
-  const handleToggleUserStatus = async (targetUser: PublicUserDto) => {
-    try {
-      await apiClient<{ user: PublicUserDto }>(`/api/v1/users/${targetUser.id}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ isActive: !targetUser.isActive }),
-      });
-      showToast(`User ${targetUser.displayName} ${!targetUser.isActive ? 'activated' : 'deactivated'}`, 'info');
-      void fetchUsers();
-      void fetchAuditLogs();
-    } catch (err) {
-      if (err instanceof ApiError) {
-        showToast(err.message, 'error');
-      } else {
-        showToast('Failed to update user status', 'error');
-      }
-    }
-  };
-
-  const handleOpenEditUser = (usr: PublicUserDto) => {
-    setEditingUser(usr);
-    setEditFirstName(usr.firstName);
-    setEditLastName(usr.lastName);
-    setEditDisplayName(usr.displayName);
-    setEditRole(usr.role);
-  };
-
-  const handleUpdateUserSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingUser) return;
-    setIsUpdatingUser(true);
-    try {
-      await apiClient<{ user: PublicUserDto }>(`/api/v1/users/${editingUser.id}`, {
-        method: 'PATCH',
-        body: JSON.stringify({
-          firstName: editFirstName.trim(),
-          lastName: editLastName.trim(),
-          displayName: editDisplayName.trim(),
-          role: editRole,
-        }),
-      });
-      showToast(`User ${editDisplayName} updated successfully`, 'success');
-      setEditingUser(null);
-      void fetchUsers();
-      void fetchAuditLogs();
-    } catch (err: unknown) {
-      showToast(err instanceof Error ? err.message : 'Failed to update user', 'error');
-    } finally {
-      setIsUpdatingUser(false);
-    }
-  };
-
-  const handleDeleteUser = async (targetUser: PublicUserDto) => {
-    if (!confirm(`Are you sure you want to delete account for ${targetUser.displayName}?`)) {
-      return;
-    }
-    try {
-      await apiClient(`/api/v1/users/${targetUser.id}`, { method: 'DELETE' });
-      showToast(`User ${targetUser.displayName} deleted`, 'info');
-      void fetchUsers();
-      void fetchAuditLogs();
-    } catch (err) {
-      if (err instanceof ApiError) {
-        showToast(err.message, 'error');
-      } else {
-        showToast('Failed to delete user', 'error');
-      }
-    }
-  };
-
-  const filteredUsers = usersList.filter((u) => {
-    const query = userSearchQuery.trim().toLowerCase();
-    const matchesSearch =
-      !query ||
-      u.displayName.toLowerCase().includes(query) ||
-      u.email.toLowerCase().includes(query) ||
-      u.role.toLowerCase().includes(query);
-    const matchesRole = userRoleFilter === 'ALL' || u.role === userRoleFilter;
-    const matchesStatus =
-      userStatusFilter === 'ALL' ||
-      (userStatusFilter === 'ACTIVE' && u.isActive) ||
-      (userStatusFilter === 'INACTIVE' && !u.isActive);
-    return matchesSearch && matchesRole && matchesStatus;
-  });
 
   const filteredAuditLogs = auditLogsList.filter((log) => {
     if (auditLogFilter === 'ALL') return true;
@@ -966,430 +777,30 @@ export const SettingsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* User Management Section (Owner & Admin Only) */}
+      {/* Dedicated Independent Users Directory Entry (Owner & Admin Only) */}
       {isOwnerOrAdmin && (
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
-            <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-900">User Management & System Access</h2>
-                <span className="px-2 py-0.5 bg-cyan-50 text-[#20B5D6] border border-cyan-200 font-extrabold text-[10px] rounded uppercase">
-                  Owner Provisioning
-                </span>
-              </div>
-              <p className="text-xs text-slate-500 mt-0.5">
-                Public signups are disabled. Provision new team members and manage active system accounts directly.
-              </p>
+        <div
+          data-spotlight="true"
+          className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 scroll-box-lift"
+        >
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-base font-bold text-slate-900">Users &amp; Access Directory</h2>
+              <span className="px-2 py-0.5 bg-cyan-50 text-[#20B5D6] border border-cyan-200 font-extrabold text-[10px] rounded uppercase">
+                Independent Menu
+              </span>
             </div>
-            <button
-              onClick={() => setIsCreateModalOpen(true)}
-              className="py-2.5 px-4 bg-[#FE721D] hover:bg-[#e56315] text-white font-bold rounded-xl text-xs shadow-md shadow-orange-500/20 scroll-box-lift flex items-center justify-center gap-2 shrink-0 cursor-pointer"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
-              <span>Provision New User</span>
-            </button>
+            <p className="text-xs text-slate-500 mt-1">
+              Provision team accounts, assign RBAC roles, suspend access, and inspect user profiles in the dedicated Users workspace.
+            </p>
           </div>
-
-          {userListError && (
-            <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
-              {userListError}
-            </div>
-          )}
-
-          {/* Dynamic Search & Filter Controls */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3 bg-slate-50 border border-slate-200/80 rounded-xl">
-            {/* Search Input */}
-            <div className="relative flex-1 max-w-sm">
-              <svg className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-              <input
-                type="text"
-                value={userSearchQuery}
-                onChange={(e) => setUserSearchQuery(e.target.value)}
-                placeholder="Search users by name or email..."
-                className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
-              />
-            </div>
-
-            {/* Role & Status Filter Badges */}
-            <div className="flex items-center gap-2 flex-wrap">
-              <select
-                value={userRoleFilter}
-                onChange={(e) => setUserRoleFilter(e.target.value as any)}
-                className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 cursor-pointer hover:border-slate-300"
-              >
-                <option value="ALL">All Roles</option>
-                <option value="OWNER">Owner</option>
-                <option value="ADMIN">Admin</option>
-                <option value="USER">Standard User</option>
-              </select>
-
-              <select
-                value={userStatusFilter}
-                onChange={(e) => setUserStatusFilter(e.target.value as any)}
-                className="px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 cursor-pointer hover:border-slate-300"
-              >
-                <option value="ALL">All Status</option>
-                <option value="ACTIVE">Active Only</option>
-                <option value="INACTIVE">Suspended Only</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Users Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs table-smooth-rows">
-              <thead>
-                <tr className="border-b border-slate-200 text-slate-400 uppercase text-[10px] tracking-wider font-bold">
-                  <th className="py-3 px-3">User</th>
-                  <th className="py-3 px-3">Email Address</th>
-                  <th className="py-3 px-3">Role</th>
-                  <th className="py-3 px-3">Status</th>
-                  <th className="py-3 px-3 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody key={auditLogFilter} className="divide-y divide-slate-100 tab-panel-enter">
-                {isLoadingUsers ? (
-                  <tr>
-                    <td colSpan={5} className="py-6 text-center text-slate-400 font-medium">
-                      Loading user accounts...
-                    </td>
-                  </tr>
-                ) : filteredUsers.length === 0 ? (
-                  <tr>
-                    <td colSpan={5} className="py-6 text-center text-slate-400 font-medium">
-                      No users matched your search criteria.
-                    </td>
-                  </tr>
-                ) : (
-                  filteredUsers.map((usr) => (
-                    <tr key={usr.id} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-3 px-3">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-full bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center">
-                            {usr.displayName[0]}
-                          </div>
-                          <span className="font-semibold text-slate-900">{usr.displayName}</span>
-                        </div>
-                      </td>
-                      <td className="py-3 px-3 font-medium text-slate-600">{usr.email}</td>
-                      <td className="py-3 px-3">
-                        <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
-                            usr.role === 'OWNER'
-                              ? 'bg-purple-50 text-purple-700 border border-purple-200'
-                              : usr.role === 'ADMIN'
-                              ? 'bg-blue-50 text-blue-700 border border-blue-200'
-                              : 'bg-slate-100 text-slate-700 border border-slate-200'
-                          }`}
-                        >
-                          {usr.role}
-                        </span>
-                      </td>
-                      <td className="py-3 px-3">
-                        {usr.isActive ? (
-                          <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 text-[11px]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                            Active
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1 font-semibold text-rose-500 text-[11px]">
-                            <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
-                            Inactive
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-3 px-3 text-right">
-                        {usr.id !== user?.id && (
-                          <div className="flex items-center justify-end gap-2">
-                            <button
-                              onClick={() => handleOpenEditUser(usr)}
-                              className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-colors cursor-pointer"
-                            >
-                              Edit
-                            </button>
-                            <button
-                              onClick={() => void handleToggleUserStatus(usr)}
-                              className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors"
-                            >
-                              {usr.isActive ? 'Deactivate' : 'Activate'}
-                            </button>
-                            <button
-                              onClick={() => void handleDeleteUser(usr)}
-                              className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 transition-colors"
-                            >
-                              Delete
-                            </button>
-                          </div>
-                        )}
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      {/* Provision New User Modal */}
-      {isCreateModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 w-full max-w-md shadow-2xl relative animate-in zoom-in-95 duration-200">
-            <div className="flex justify-between items-center pb-4 border-b border-slate-100 mb-5">
-              <div>
-                <h3 className="text-base font-bold text-slate-900">Provision New User Account</h3>
-                <p className="text-xs text-slate-500">Add a new authenticated user to KENENISA OS</p>
-              </div>
-              <button
-                onClick={() => setIsCreateModalOpen(false)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-
-            {createModalError && (
-              <div className="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
-                {createModalError}
-              </div>
-            )}
-
-            <form onSubmit={(e) => void handleCreateUserSubmit(e)} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    First Name
-                  </label>
-                  <input
-                    type="text"
-                    value={newFirstName}
-                    onChange={(e) => setNewFirstName(e.target.value)}
-                    placeholder="First Name"
-                    disabled={isCreatingUser}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                  {createModalFieldErrors.firstName && (
-                    <p className="text-rose-600 text-[10px] mt-0.5">{createModalFieldErrors.firstName}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Last Name
-                  </label>
-                  <input
-                    type="text"
-                    value={newLastName}
-                    onChange={(e) => setNewLastName(e.target.value)}
-                    placeholder="Last Name"
-                    disabled={isCreatingUser}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                  {createModalFieldErrors.lastName && (
-                    <p className="text-rose-600 text-[10px] mt-0.5">{createModalFieldErrors.lastName}</p>
-                  )}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Email Address
-                </label>
-                <input
-                  type="email"
-                  value={newEmail}
-                  onChange={(e) => setNewEmail(e.target.value)}
-                  placeholder="user@domain.com"
-                  disabled={isCreatingUser}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                {createModalFieldErrors.email && (
-                  <p className="text-rose-600 text-[10px] mt-0.5">{createModalFieldErrors.email}</p>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Initial Password
-                </label>
-                <input
-                  type="password"
-                  value={newUserPassword}
-                  onChange={(e) => setNewUserPassword(e.target.value)}
-                  placeholder="Min. 12 characters"
-                  disabled={isCreatingUser}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-                {createModalFieldErrors.password && (
-                  <p className="text-rose-600 text-[10px] mt-0.5">{createModalFieldErrors.password}</p>
-                )}
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  System Role
-                </label>
-                <select
-                  value={newRole}
-                  onChange={(e) => setNewRole(e.target.value as 'USER' | 'ADMIN' | 'OWNER')}
-                  disabled={isCreatingUser}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  <option value="USER">USER (Standard Access)</option>
-                  <option value="ADMIN">ADMIN (Administrative Access)</option>
-                  <option value="OWNER">OWNER (Full System Privilege)</option>
-                </select>
-              </div>
-
-              <div className="pt-3 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsCreateModalOpen(false)}
-                  disabled={isCreatingUser}
-                  className="py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isCreatingUser}
-                  className="py-2 px-5 bg-[#FE721D] hover:bg-[#e56315] text-white font-bold rounded-xl text-xs shadow-md shadow-orange-500/20 scroll-box-lift flex items-center gap-2"
-                >
-                  {isCreatingUser ? (
-                    <>
-                      <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span>Creating Account...</span>
-                    </>
-                  ) : (
-                    <span>Create User</span>
-                  )}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* Edit User Modal */}
-      {editingUser && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
-          <div className="w-full max-w-md bg-white border border-slate-200/80 rounded-2xl shadow-2xl p-6 text-slate-900 animate-in zoom-in-95 duration-200">
-            <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm">
-                  {editingUser.firstName[0]}
-                  {editingUser.lastName[0]}
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 text-base">Edit User Account</h3>
-                  <p className="text-xs text-slate-500">{editingUser.email}</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setEditingUser(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
-
-            <form onSubmit={(e) => void handleUpdateUserSubmit(e)} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    First Name
-                  </label>
-                  <input
-                    type="text"
-                    value={editFirstName}
-                    onChange={(e) => setEditFirstName(e.target.value)}
-                    required
-                    disabled={isUpdatingUser}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                    Last Name
-                  </label>
-                  <input
-                    type="text"
-                    value={editLastName}
-                    onChange={(e) => setEditLastName(e.target.value)}
-                    required
-                    disabled={isUpdatingUser}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  Display Name
-                </label>
-                <input
-                  type="text"
-                  value={editDisplayName}
-                  onChange={(e) => setEditDisplayName(e.target.value)}
-                  required
-                  disabled={isUpdatingUser}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
-                  System Role
-                </label>
-                <select
-                  value={editRole}
-                  onChange={(e) => setEditRole(e.target.value as 'USER' | 'ADMIN' | 'OWNER')}
-                  disabled={isUpdatingUser || editingUser.id === user?.id}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                >
-                  <option value="USER">USER (Standard Access)</option>
-                  <option value="ADMIN">ADMIN (Administrative Access)</option>
-                  <option value="OWNER">OWNER (Full System Privilege)</option>
-                </select>
-                {editingUser.id === user?.id && (
-                  <p className="text-[11px] text-amber-600 mt-1">You cannot modify your own role.</p>
-                )}
-              </div>
-
-              <div className="pt-3 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingUser(null)}
-                  disabled={isUpdatingUser}
-                  className="py-2 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-xs transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isUpdatingUser}
-                  className="py-2 px-5 bg-[#20B5D6] hover:bg-[#1aa3c2] text-white font-bold rounded-xl text-xs shadow-md shadow-cyan-500/20 scroll-box-lift flex items-center gap-2"
-                >
-                  {isUpdatingUser ? (
-                    <>
-                      <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                      <span>Saving Changes...</span>
-                    </>
-                  ) : (
-                    <span>Save Changes</span>
-                  )}
-                </button>
-              </div>
-            </form>
-          </div>
+          <button
+            type="button"
+            onClick={() => runViewTransition(() => navigate('/app/users'))}
+            className="btn-sheen px-4 py-2.5 bg-[#20B5D6] hover:bg-[#1aa3c2] text-white font-bold rounded-xl text-xs shadow-sm scroll-box-lift shrink-0 cursor-pointer"
+          >
+            Open Users Directory →
+          </button>
         </div>
       )}
     </div>

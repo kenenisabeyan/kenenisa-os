@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../features/auth/useAuth.js';
 import { runViewTransition } from '../../lib/viewTransitions.js';
 
 interface GlobalSearchModalProps {
@@ -9,7 +10,7 @@ interface GlobalSearchModalProps {
 
 interface SearchItem {
   id: string;
-  category: 'Command Center' | 'Execution' | 'Planning' | 'Evidence' | 'Learning' | 'Opportunities' | 'Intelligence';
+  category: 'Command Center' | 'Execution' | 'Planning' | 'Evidence' | 'Learning' | 'Opportunities' | 'Intelligence' | 'Account';
   title: string;
   subtitle: string;
   path: string;
@@ -29,15 +30,31 @@ const SEARCH_ITEMS: SearchItem[] = [
   { id: '11', category: 'Learning', title: 'Skill Matrix', subtitle: 'Technical skill tracking, proficiency levels, domain mastery', path: '/app/skills' },
   { id: '12', category: 'Opportunities', title: 'Opportunities', subtitle: 'Career targets, high-impact roles, engineering opportunities', path: '/app/opportunities' },
   { id: '13', category: 'Intelligence', title: 'Intelligence Core', subtitle: 'Deterministic domain intelligence context and safe advisory', path: '/app/intelligence' },
+  { id: '14', category: 'Account', title: 'Settings & Security', subtitle: 'Profile, password security, capacity preferences & sessions', path: '/app/settings' },
 ];
 
 export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, onClose }) => {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const isOwnerOrAdmin = user?.role === 'OWNER' || user?.role === 'ADMIN';
 
   if (!isOpen) return null;
 
-  const filtered = SEARCH_ITEMS.filter((item) =>
+  const availableItems: SearchItem[] = isOwnerOrAdmin
+    ? [
+        ...SEARCH_ITEMS,
+        {
+          id: '15',
+          category: 'Account',
+          title: 'Users Directory',
+          subtitle: 'Provision accounts, manage RBAC roles & inspect active system users',
+          path: '/app/users',
+        },
+      ]
+    : SEARCH_ITEMS;
+
+  const filtered = availableItems.filter((item) =>
     item.title.toLowerCase().includes(query.toLowerCase()) ||
     item.subtitle.toLowerCase().includes(query.toLowerCase()) ||
     item.category.toLowerCase().includes(query.toLowerCase())

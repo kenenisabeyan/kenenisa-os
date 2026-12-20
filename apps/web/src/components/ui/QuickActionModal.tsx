@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../features/auth/useAuth.js';
 import { runViewTransition } from '../../lib/viewTransitions.js';
 
 interface QuickActionModalProps {
@@ -9,6 +10,8 @@ interface QuickActionModalProps {
 
 export const QuickActionModal: React.FC<QuickActionModalProps> = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const isOwnerOrAdmin = user?.role === 'OWNER' || user?.role === 'ADMIN';
 
   if (!isOpen) return null;
 
@@ -101,6 +104,21 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({ isOpen, onCl
       bg: 'bg-teal-50 border-teal-200 hover:border-teal-400',
       path: '/app/results',
     },
+    ...(isOwnerOrAdmin
+      ? [
+          {
+            title: 'User Account',
+            subtitle: 'Provision a new team account or manage RBAC roles cleanly',
+            icon: (
+              <svg className="w-5 h-5 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            ),
+            bg: 'bg-cyan-50 border-cyan-200 hover:border-cyan-400',
+            path: '/app/users',
+          },
+        ]
+      : []),
   ];
 
   const handleSelect = (path: string) => {

@@ -45,6 +45,7 @@ export const AppRouter: React.FC = () => {
           <Route path="/career" element={<Navigate to="/app/career" replace />} />
           <Route path="/reflection" element={<Navigate to="/app/reviews" replace />} />
           <Route path="/reviews" element={<Navigate to="/app/reviews" replace />} />
+          <Route path="/users" element={<Navigate to="/app/users" replace />} />
           <Route path="/dashboard" element={<Navigate to="/app/dashboard" replace />} />
 
           {/* Authentication & Private Operating App Routes */}
