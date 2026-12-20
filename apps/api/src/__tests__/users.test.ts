@@ -4,7 +4,11 @@ import { createApp } from '../app.js';
 import { prisma } from '../lib/prisma.js';
 import { generateSessionToken } from '../domain/auth/session.service.js';
 import { UserRole } from '@prisma/client';
-import type { ApiSuccessResponse, PublicUserDto } from '@kenenisa-os/shared';
+import type {
+  ApiSuccessResponse,
+  PublicUserDto,
+  UserSecuritySummaryDto,
+} from '@kenenisa-os/shared';
 
 interface MockPrismaUser {
   findMany: ReturnType<typeof vi.fn>;
@@ -17,6 +21,13 @@ interface MockPrismaUser {
 interface MockPrismaSession {
   findUnique: ReturnType<typeof vi.fn>;
   updateMany: ReturnType<typeof vi.fn>;
+  count: ReturnType<typeof vi.fn>;
+  deleteMany: ReturnType<typeof vi.fn>;
+}
+
+interface MockPrismaAuditLog {
+  create: ReturnType<typeof vi.fn>;
+  findMany: ReturnType<typeof vi.fn>;
 }
 
 vi.mock('../lib/prisma.js', () => {
@@ -31,9 +42,12 @@ vi.mock('../lib/prisma.js', () => {
     session: {
       findUnique: vi.fn(),
       updateMany: vi.fn(),
+      count: vi.fn(),
+      deleteMany: vi.fn(),
     },
     auditLog: {
       create: vi.fn(),
+      findMany: vi.fn(),
     },
     userSettings: {
       create: vi.fn(),
@@ -47,7 +61,7 @@ vi.mock('../lib/prisma.js', () => {
 
 const app = createApp();
 
-describe('User Management API Test Suite (Owner / Admin Access)', () => {
+describe('User Management API Test Suite (Owner / Admin Hierarchical RBAC)', () => {
   const mockOwner = {
     id: '11111111-1111-1111-1111-111111111111',
     email: 'beyankenenisa@gmail.com',
@@ -59,6 +73,19 @@ describe('User Management API Test Suite (Owner / Admin Access)', () => {
     isActive: true,
     createdAt: new Date('2026-09-15T00:00:00Z'),
     updatedAt: new Date('2026-09-15T00:00:00Z'),
+  };
+
+  const mockAdmin = {
+    id: '33333333-3333-3333-3333-333333333333',
+    email: 'admin@kenenisa.com',
+    passwordHash: 'hash',
+    firstName: 'System',
+    lastName: 'Admin',
+    displayName: 'System Admin',
+    role: UserRole.ADMIN,
+    isActive: true,
+    createdAt: new Date('2026-09-16T00:00:00Z'),
+    updatedAt: new Date('2026-09-16T00:00:00Z'),
   };
 
   const mockStandardUser = {
@@ -76,21 +103,24 @@ describe('User Management API Test Suite (Owner / Admin Access)', () => {
 
   let ownerToken: string;
 
-  beforeEach(() => {
-    vi.clearAllMocks();
+  const mockSessionFor = (targetUser: typeof mockOwner) => {
     const { rawToken, tokenHash } = generateSessionToken();
-    ownerToken = rawToken;
-
     const mockSessionRepo = prisma.session as unknown as MockPrismaSession;
     mockSessionRepo.findUnique.mockResolvedValue({
-      id: 'session-owner',
-      userId: mockOwner.id,
+      id: `session-${targetUser.id}`,
+      userId: targetUser.id,
       tokenHash,
       expiresAt: new Date(Date.now() + 86400000),
       lastUsedAt: new Date(),
       revokedAt: null,
-      user: mockOwner,
+      user: targetUser,
     });
+    return rawToken;
+  };
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    ownerToken = mockSessionFor(mockOwner);
   });
 
   it('1. GET /api/v1/users returns all system users for Owner', async () => {
@@ -169,23 +199,139 @@ describe('User Management API Test Suite (Owner / Admin Access)', () => {
   });
 
   it('5. GET /api/v1/users fails with 403 for unauthorized non-admin user', async () => {
-    const { rawToken, tokenHash } = generateSessionToken();
-    const mockSessionRepo = prisma.session as unknown as MockPrismaSession;
-    mockSessionRepo.findUnique.mockResolvedValue({
-      id: 'session-standard',
-      userId: mockStandardUser.id,
-      tokenHash,
-      expiresAt: new Date(Date.now() + 86400000),
-      lastUsedAt: new Date(),
-      revokedAt: null,
-      user: mockStandardUser,
-    });
+    const standardToken = mockSessionFor(mockStandardUser);
 
     const res = await request(app)
       .get('/api/v1/users')
-      .set('Cookie', [`auth_session=${rawToken}`]);
+      .set('Cookie', [`auth_session=${standardToken}`]);
 
     expect(res.status).toBe(403);
     expect(res.body.success).toBe(false);
+  });
+
+  it('6. Prevents ADMIN from creating or modifying an OWNER account (403 Forbidden)', async () => {
+    const adminToken = mockSessionFor(mockAdmin);
+    const mockUserRepo = prisma.user as unknown as MockPrismaUser;
+
+    const createOwnerRes = await request(app)
+      .post('/api/v1/users')
+      .set('Cookie', [`auth_session=${adminToken}`])
+      .send({
+        email: 'rogue.owner@kenenisa.com',
+        password: 'SecureUserPassword#2026!',
+        firstName: 'Rogue',
+        lastName: 'Owner',
+        role: 'OWNER',
+      });
+
+    expect(createOwnerRes.status).toBe(403);
+
+    mockUserRepo.findUnique.mockResolvedValue(mockOwner);
+    const suspendOwnerRes = await request(app)
+      .patch(`/api/v1/users/${mockOwner.id}`)
+      .set('Cookie', [`auth_session=${adminToken}`])
+      .send({ isActive: false });
+
+    expect(suspendOwnerRes.status).toBe(403);
+  });
+
+  it('7. Prevents actor from downgrading own active role or deactivating self', async () => {
+    const mockUserRepo = prisma.user as unknown as MockPrismaUser;
+    mockUserRepo.findUnique.mockResolvedValue(mockOwner);
+
+    const roleRes = await request(app)
+      .patch(`/api/v1/users/${mockOwner.id}`)
+      .set('Cookie', [`auth_session=${ownerToken}`])
+      .send({ role: 'USER' });
+
+    expect(roleRes.status).toBe(400);
+
+    const deactivateRes = await request(app)
+      .patch(`/api/v1/users/${mockOwner.id}`)
+      .set('Cookie', [`auth_session=${ownerToken}`])
+      .send({ isActive: false });
+
+    expect(deactivateRes.status).toBe(400);
+  });
+
+  it('8. POST /api/v1/users/:id/revoke-sessions revokes all active sessions', async () => {
+    const mockUserRepo = prisma.user as unknown as MockPrismaUser;
+    const mockSessionRepo = prisma.session as unknown as MockPrismaSession;
+    mockUserRepo.findUnique.mockResolvedValue(mockStandardUser);
+    mockSessionRepo.updateMany.mockResolvedValue({ count: 3 });
+
+    const res = await request(app)
+      .post(`/api/v1/users/${mockStandardUser.id}/revoke-sessions`)
+      .set('Cookie', [`auth_session=${ownerToken}`]);
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.revokedCount).toBe(3);
+  });
+
+  it('9. POST /api/v1/users/:id/reset-password validates strength, updates hash, and revokes sessions', async () => {
+    const mockUserRepo = prisma.user as unknown as MockPrismaUser;
+    const mockSessionRepo = prisma.session as unknown as MockPrismaSession;
+
+    const weakRes = await request(app)
+      .post(`/api/v1/users/${mockStandardUser.id}/reset-password`)
+      .set('Cookie', [`auth_session=${ownerToken}`])
+      .send({ newPassword: 'short' });
+
+    expect(weakRes.status).toBe(400);
+
+    mockUserRepo.findUnique.mockResolvedValue(mockStandardUser);
+    mockUserRepo.update.mockResolvedValue(mockStandardUser);
+    mockSessionRepo.updateMany.mockResolvedValue({ count: 2 });
+
+    const resetRes = await request(app)
+      .post(`/api/v1/users/${mockStandardUser.id}/reset-password`)
+      .set('Cookie', [`auth_session=${ownerToken}`])
+      .send({ newPassword: 'NewStrongPassword#2026!' });
+
+    expect(resetRes.status).toBe(200);
+    expect(resetRes.body.data.passwordReset).toBe(true);
+    expect(mockUserRepo.update).toHaveBeenCalledTimes(1);
+    expect(mockSessionRepo.updateMany).toHaveBeenCalledTimes(1);
+  });
+
+  it('10. GET /api/v1/users/:id/security returns session count and recent audit logs', async () => {
+    const mockUserRepo = prisma.user as unknown as MockPrismaUser;
+    const mockSessionRepo = prisma.session as unknown as MockPrismaSession;
+    const mockAuditRepo = prisma.auditLog as unknown as MockPrismaAuditLog;
+
+    mockUserRepo.findUnique.mockResolvedValue(mockStandardUser);
+    mockSessionRepo.count.mockResolvedValue(2);
+    mockAuditRepo.findMany.mockResolvedValue([
+      {
+        id: 'audit-1',
+        entityType: 'User',
+        entityId: mockStandardUser.id,
+        action: 'USER_UPDATED',
+        metadata: { role: 'USER' },
+        createdAt: new Date('2026-09-17T00:00:00Z'),
+      },
+    ]);
+
+    const res = await request(app)
+      .get(`/api/v1/users/${mockStandardUser.id}/security`)
+      .set('Cookie', [`auth_session=${ownerToken}`]);
+
+    expect(res.status).toBe(200);
+    const body = res.body as ApiSuccessResponse<UserSecuritySummaryDto>;
+    expect(body.data.activeSessionCount).toBe(2);
+    expect(body.data.recentAuditLogs).toHaveLength(1);
+    expect(body.data.recentAuditLogs[0].action).toBe('USER_UPDATED');
+  });
+
+  it('11. POST /api/v1/users/maintenance/cleanup-sessions purges stale sessions', async () => {
+    const mockSessionRepo = prisma.session as unknown as MockPrismaSession;
+    mockSessionRepo.deleteMany.mockResolvedValue({ count: 7 });
+
+    const res = await request(app)
+      .post('/api/v1/users/maintenance/cleanup-sessions')
+      .set('Cookie', [`auth_session=${ownerToken}`]);
+
+    expect(res.status).toBe(200);
+    expect(res.body.data.deletedCount).toBe(7);
   });
 });

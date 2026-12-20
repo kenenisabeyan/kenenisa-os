@@ -117,6 +117,26 @@ export const updateUserSchema = z.object({
 export type UpdateUserInput = z.infer<typeof updateUserSchema>;
 
 /**
+ * Query filter schema for listing users (Owner / Admin).
+ */
+export const usersQuerySchema = z.object({
+  search: z.string().trim().optional(),
+  role: z.enum(['OWNER', 'ADMIN', 'USER']).optional(),
+  status: z.enum(['ACTIVE', 'INACTIVE']).optional(),
+});
+
+export type UsersQueryInput = z.infer<typeof usersQuerySchema>;
+
+/**
+ * Admin / Owner password reset payload schema for another user account.
+ */
+export const adminResetUserPasswordSchema = z.object({
+  newPassword: passwordSchema,
+});
+
+export type AdminResetUserPasswordInput = z.infer<typeof adminResetUserPasswordSchema>;
+
+/**
  * Self profile update schema.
  */
 export const updateProfileSchema = z.object({

@@ -40,6 +40,12 @@ export interface AuthResponseData {
   user: PublicUserDto;
 }
 
+export interface UserSecuritySummaryDto {
+  user: PublicUserDto;
+  activeSessionCount: number;
+  recentAuditLogs: AuditLogDto[];
+}
+
 export interface RecoveredAccountDto {
   email: string;
   maskedEmail: string;

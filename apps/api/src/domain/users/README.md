@@ -12,15 +12,15 @@
 
 </div>
 
-# 👥 Users & RBAC Governance (`apps/api/src/domain/users`)
+# 👥 Users & Hierarchical RBAC Governance (`apps/api/src/domain/users`)
 
-Privileged identity administration slice managing multi-user onboarding, role grants (`OWNER`, `ADMIN`, `USER`), and fail-closed session revocation.
+Privileged identity administration slice managing multi-user onboarding, hierarchical role grants (`OWNER > ADMIN > USER`), per-user session revocation, admin password resets, and expired session hygiene.
 
 ---
 
-## 🔒 Authorization Gate (`user.routes.ts`)
+## 🔒 Authorization & Hierarchy Gate (`user.routes.ts` & `user.service.ts`)
 
-Every endpoint inside this module enforces an unbypassable two-stage middleware barrier before touching controllers:
+Every endpoint enforces unbypassable middleware plus strict **Owner-vs-Admin hierarchy guards**:
 
 ```typescript
 userRouter.use(requireAuth, requireRole('OWNER', 'ADMIN'));
@@ -28,16 +28,24 @@ userRouter.use(requireAuth, requireRole('OWNER', 'ADMIN'));
 
 - Unauthenticated requests &rarr; **`401 Unauthorized`**
 - Authenticated `USER` role accounts &rarr; **`403 Forbidden`**
-- Sanitized DTO projection via `toPublicUser()` guarantees `passwordHash` and token hashes are never serialized in responses.
+- `ADMIN` attempting to provision, escalate to, modify, reset password on, revoke sessions for, suspend, or delete an `OWNER` &rarr; **`403 Forbidden`** (`AuthorizationError`)
+- Self-role downgrade, self-deactivation, or self-deletion &rarr; **`400 Bad Request`** (`ValidationError`)
+- Sanitized DTO projection via `toPublicUser()` guarantees `passwordHash` and token hashes never leave the server.
 
 ---
 
-## ⚙️ Transactional Provisioning Flow (`user.service.ts`)
+## ⚙️ Endpoint & Maintenance Matrix (`9 Endpoints`)
 
-| Operation | Atomic Behavior &amp; Invariants |
+| Endpoint | Responsibility &amp; Invariants |
 | :--- | :--- |
-| **`POST /api/v1/users`** | Normalizes email, rejects duplicates (`409 Conflict`), hashes via **Argon2id**, atomically creates `User` + default `UserSettings` (`Africa/Addis_Ababa`, `480m` daily / `2,400m` weekly capacity) in `$transaction`, logs audit event |
-| **`PATCH /api/v1/users/:id`** | Updates role / activation state; automatically revokes active user sessions when deactivated |
-| **`GET /api/v1/users`** | Returns full sanitized directory ordered cleanly by `createdAt` |
+| **`GET /api/v1/users`** | Lists sanitized user directory with optional `search`, `role`, and `status` filtering (`usersQuerySchema`) |
+| **`GET /api/v1/users/:id`** | Returns single sanitized user DTO |
+| **`GET /api/v1/users/:id/security`** | Returns sanitized profile, live `activeSessionCount`, and last 10 `AuditLog` events |
+| **`POST /api/v1/users`** | Validates duplicates (`409`), enforces role hierarchy, hashes via **Argon2id**, atomically creates `User` + default `UserSettings` inside `$transaction` |
+| **`PATCH /api/v1/users/:id`** | Updates profile, role, or `isActive`; auto-revokes all active sessions upon deactivation |
+| **`POST /api/v1/users/:id/revoke-sessions`** | Force-revokes all active sessions (`revokeAllSessionsForUser`) and records `USER_SESSIONS_REVOKED` audit event |
+| **`POST /api/v1/users/:id/reset-password`** | Validates `min 12` char policy, hashes new Argon2id secret, revokes all active sessions, logs `USER_PASSWORD_RESET` |
+| **`POST /api/v1/users/maintenance/cleanup-sessions`** | Purges expired/revoked PostgreSQL session rows (`cleanupExpiredSessions()`) and emits `SESSIONS_CLEANUP` audit event |
+| **`DELETE /api/v1/users/:id`** | Prevents self-deletion and `ADMIN`-on-`OWNER` deletion, revokes active sessions, deletes account |
 
-Verified end-to-end by [`apps/api/src/__tests__/users.test.ts`](../../__tests__/users.test.ts).
+Verified end-to-end by [`apps/api/src/__tests__/users.test.ts`](../../__tests__/users.test.ts) (`11/11` assertions) and [`apps/web/src/features/users/users.test.ts`](../../../../apps/web/src/features/users/users.test.ts) (`7/7` client assertions).
