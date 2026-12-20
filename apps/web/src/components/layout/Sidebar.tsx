@@ -225,9 +225,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           <div className="relative shrink-0 w-9 h-9">
             <div className="w-full h-full rounded-full overflow-hidden shadow-md shadow-blue-500/20 hover:scale-105 transition-transform duration-200">
               <img
-                src="/logo-icon.jpg"
+                src="/kenenisa-avatar.jpg"
                 alt="KENENISA OS"
+                width={36}
+                height={36}
+                decoding="async"
                 className="w-full h-full object-cover aspect-square rounded-full"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/logo-icon.jpg';
+                }}
               />
             </div>
             <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse" />

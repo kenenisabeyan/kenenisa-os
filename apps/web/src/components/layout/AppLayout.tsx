@@ -134,15 +134,21 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </svg>
             </button>
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 shrink-0 rounded-full overflow-hidden shadow-xs ring-1 ring-cyan-400/40">
-                <img
-                  src="/logo-icon.jpg"
-                  alt="KENENISA OS"
-                  width={28}
-                  height={28}
-                  decoding="async"
-                  className="w-full h-full object-cover aspect-square rounded-full"
-                />
+              <div className="relative w-7 h-7 shrink-0">
+                <div className="w-full h-full rounded-full overflow-hidden shadow-xs ring-1 ring-cyan-400/40">
+                  <img
+                    src="/kenenisa-avatar.jpg"
+                    alt="KENENISA OS"
+                    width={28}
+                    height={28}
+                    decoding="async"
+                    className="w-full h-full object-cover aspect-square rounded-full"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/logo-icon.jpg';
+                    }}
+                  />
+                </div>
+                <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" />
               </div>
               <span className="font-black text-xs text-slate-900 tracking-tight">KENENISA OS</span>
             </div>
