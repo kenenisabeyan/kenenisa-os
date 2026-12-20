@@ -11,6 +11,7 @@ import {
   smoothScrollToTop,
   cancelActiveSmoothScroll,
 } from '../../lib/smoothScroll.js';
+import { runViewTransition } from '../../lib/viewTransitions.js';
 
 const ROUTE_SECTIONS: Record<string, readonly ScrollSpySection[]> = {
   '/': [
@@ -199,7 +200,9 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
     }
 
     // Navigating to a different page: let route effect position cleanly
-    navigate(targetPathWithHash);
+    runViewTransition(() => {
+      navigate(targetPathWithHash);
+    });
   };
 
   // Close drawer/modals on Escape and support Alt+ArrowUp/Down section-to-section smooth stepping
@@ -366,7 +369,7 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
       />
 
       <header
-        className="fixed top-0 inset-x-0 z-40 h-16 sm:h-20 flex items-center px-4 sm:px-8 lg:px-14 justify-between transition-[background-color,border-color,box-shadow] duration-200 transform-gpu bg-transparent border-b border-transparent shadow-none group-data-[scrolled=true]/scroll:bg-white/95 group-data-[scrolled=true]/scroll:border-slate-100 group-data-[scrolled=true]/scroll:backdrop-blur-md group-data-[scrolled=true]/scroll:shadow-xs"
+        className="vt-public-header fixed top-0 inset-x-0 z-40 h-16 sm:h-20 flex items-center px-4 sm:px-8 lg:px-14 justify-between transition-[background-color,border-color,box-shadow] duration-200 transform-gpu bg-transparent border-b border-transparent shadow-none group-data-[scrolled=true]/scroll:bg-white/95 group-data-[scrolled=true]/scroll:border-slate-100 group-data-[scrolled=true]/scroll:backdrop-blur-md group-data-[scrolled=true]/scroll:shadow-xs"
       >
         {/* Horizontal Scroll Progress Bar Indicator: Tracks body scroll progress along header top */}
         <div

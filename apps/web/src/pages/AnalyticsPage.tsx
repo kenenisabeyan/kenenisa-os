@@ -36,6 +36,7 @@ import {
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { getCachedApiData } from '../lib/api-client.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 export const AnalyticsPage: React.FC = () => {
   const { showToast } = useToast();
@@ -217,7 +218,7 @@ export const AnalyticsPage: React.FC = () => {
               <button
                 key={p}
                 id={`period-btn-${p}`}
-                onClick={() => setPeriod(p)}
+                onClick={() => runViewTransition(() => setPeriod(p))}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize scroll-surface-transition cursor-pointer ${
                   period === p
                     ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
@@ -229,7 +230,7 @@ export const AnalyticsPage: React.FC = () => {
             ))}
             <button
               id="period-btn-custom"
-              onClick={() => setPeriod('custom')}
+              onClick={() => runViewTransition(() => setPeriod('custom'))}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold capitalize scroll-surface-transition cursor-pointer ${
                 period === 'custom'
                   ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
@@ -408,7 +409,7 @@ export const AnalyticsPage: React.FC = () => {
               <button
                 key={tab.id}
                 id={`tab-${tab.id}`}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => runViewTransition(() => setActiveTab(tab.id))}
                 className={`px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap shrink-0 scroll-surface-transition cursor-pointer ${
                   activeTab === tab.id
                     ? 'bg-blue-600 text-white shadow-xs font-bold'

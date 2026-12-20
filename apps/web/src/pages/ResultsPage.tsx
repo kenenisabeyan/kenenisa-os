@@ -25,6 +25,7 @@ import {
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { getCachedApiData } from '../lib/api-client.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 export const ResultsPage: React.FC = () => {
   const { showToast } = useToast();
@@ -239,7 +240,7 @@ export const ResultsPage: React.FC = () => {
           {(['overview', 'timeline', 'analysis', 'recommendations', 'reports'] as const).map((tab) => (
             <button
               key={tab}
-              onClick={() => setActiveTab(tab)}
+              onClick={() => runViewTransition(() => setActiveTab(tab))}
               className={`px-3 sm:px-4 py-2 text-xs font-extrabold capitalize whitespace-nowrap scroll-surface-transition border-b-2 -mb-[9px] ${
                 activeTab === tab
                   ? 'border-[#3AB1EC] text-[#0284c7]'
@@ -256,7 +257,7 @@ export const ResultsPage: React.FC = () => {
           {(['today', 'week', 'month', 'year', 'custom'] as const).map((p) => (
             <button
               key={p}
-              onClick={() => setPeriod(p)}
+              onClick={() => runViewTransition(() => setPeriod(p))}
               className={`px-2.5 sm:px-3 py-1 text-xs font-bold rounded-lg capitalize whitespace-nowrap scroll-surface-transition ${
                 period === p
                   ? 'bg-white text-slate-900 shadow-sm border border-slate-200'

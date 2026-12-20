@@ -1,3 +1,5 @@
+import { flushSync } from 'react-dom';
+
 export interface ViewTransitionLike {
   finished?: Promise<unknown>;
   ready?: Promise<unknown>;
@@ -48,7 +50,9 @@ export function runViewTransition(
 
   try {
     doc.startViewTransition(() => {
-      update();
+      flushSync(() => {
+        update();
+      });
     });
     return true;
   } catch {
