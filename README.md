@@ -23,11 +23,13 @@
 <p>
   <a href="#-operating-loop--hierarchy">Operating Loop</a> &nbsp;•&nbsp;
   <a href="#-system-architecture">Architecture</a> &nbsp;•&nbsp;
+  <a href="#️-complete-technology--logical-architecture">Tech &amp; Logic Stack</a> &nbsp;•&nbsp;
   <a href="#-the-7-strategic-workstreams">Workstreams</a> &nbsp;•&nbsp;
   <a href="#-core-execution-engines">Core Engines</a> &nbsp;•&nbsp;
   <a href="#-ai-intelligence--safety-core">AI Core</a> &nbsp;•&nbsp;
   <a href="#-security--auth-architecture">Security</a> &nbsp;•&nbsp;
   <a href="#-quick-start--deployment">Quick Start</a> &nbsp;•&nbsp;
+  <a href="#-system-maintenance--operations">Maintenance</a> &nbsp;•&nbsp;
   <a href="./docs/README.md">Docs Portal</a>
 </p>
 
@@ -407,6 +409,36 @@ npm run test:e2e --workspace=apps/web  # Runs 10 Playwright end-to-end browser s
 npm run build                      # Builds shared -> api -> web production artifacts
 npm run format:check               # Verifies Prettier formatting consistency
 ```
+
+---
+
+## 🛠️ Complete Technology & Logical Architecture
+
+| Layer | Technology Stack (Verified) | Logical Responsibility &amp; Guarantees |
+| :--- | :--- | :--- |
+| **Web Presentation &amp; Routing** | `React 19.0`, `TypeScript 5.5+`, `Vite 5.4`, `React Router DOM 7.18.4`, `Tailwind CSS 3.4`, `clsx 2.1`, `tailwind-merge 3.7` | 4 eager public pages (`PublicLayout`), 3 lazy recovery views, 27 lazy `/app/*` workspaces (incl. RBAC `/app/users`), `runViewTransition` + `flushSync`, Houdini `@property`, `@supports (animation-timeline)` &amp; `lazyWithRetry` |
+| **Client State &amp; Transport** | Fetch API, `PerformanceObserver` / React `Profiler`, `sessionStorage` | `45s` in-memory GET TTL cache, `inFlightRequests` deduplication, prefix mutation purge, `60s` cold-start wait &amp; `wakeBackend()` ping |
+| **API Gateway &amp; Security** | `Node.js >= 20`, `Express 4.21`, `Helmet 8.3`, `CORS 2.8.5`, `express-rate-limit 8.7`, `cookie-parser 1.4.7`, `Argon2 0.45.1` (`Argon2id`) | `trust proxy: 1`, 3-tier rate limits (`100`/`20`/`30`), `HttpOnly`/`SameSite` `SHA-256` sessions, `AES-256-GCM` integration vault &amp; strict `requireRole` RBAC |
+| **Domain &amp; Validation Core** | `Zod 3.23`, `@kenenisa-os/shared`, `ExcelJS 4.4`, `OpenAI SDK 7.47`, Gemini Adapter, `GroundedReasoningEngine` | Compile-time/runtime contract parity, 21 modular domain slices, 100-pt NBA, cycle-safe DAG, `TimeBlock` overlap check, `DomainEventBus` (depth `<= 3`) &amp; `PROPOSE → CONFIRM` AI guard |
+| **Persistence &amp; Observability** | `PostgreSQL 16` (`Neon` / `Docker`), `Prisma ORM 6.19.3`, `Pino 10.3.1`, `AsyncLocalStorage`, `process.hrtime.bigint()` | `46` models / `30` enums, `userId` Anti-IDOR scoping, ACID `$transaction`, `3x` Neon cold-start retries, `Server-Timing` SQL telemetry &amp; slow-query warnings (`> 150ms`) |
+| **Testing &amp; Delivery** | `Vitest 2.1`, `Supertest 7.0`, `jsdom 29.1.1`, `Playwright 1.47`, `ESLint 9`, `Prettier 3.3`, `tsx 4.19`, `Docker` + `Nginx`, `Vercel`, `Render`, `GitHub Actions` | 3-stage CI (`lint` → `postgres test` → `docker`), immutable asset headers &amp; zero-warning merge gate |
+
+> [!TIP]
+> See **[`docs/architecture/system-overview.md`](./docs/architecture/system-overview.md)** for the full end-to-end technology and 5-layer logical architecture diagram &amp; invariants.
+
+---
+
+## 🔧 System Maintenance & Operations
+
+| Workflow | Command / Endpoint | Operational Purpose |
+| :--- | :--- | :--- |
+| **Health &amp; Readiness** | `GET /api/v1/health` · `GET /api/v1/ready` | Verify Express liveness &amp; live PostgreSQL connectivity (`2s` query timeout) |
+| **Session Hygiene** | `npm run db:cleanup-sessions --workspace=apps/api` | Purge expired &amp; revoked PostgreSQL sessions via `cleanupExpiredSessions()` |
+| **Migration Lifecycle** | `npx prisma migrate status` → `npx prisma migrate deploy` | Apply additive production migrations safely (never use `migrate reset` on prod DBs) |
+| **Schema Diagnostics** | `npx tsx apps/api/src/scripts/check-db.ts` | Inspect live `information_schema.tables` &amp; `_prisma_migrations` |
+| **Owner Provisioning** | `npm run db:create-owner --workspace=apps/api` | Idempotently upsert Owner account + default `UserSettings` (`maxWait: 15s, timeout: 45s`) |
+| **SQL Telemetry Audit** | `PerformanceInspectorModal` · Pino `durationUs` logs | Track client render, cache hit rates &amp; backend slow queries (`> 150ms`) |
+| **Incident &amp; Rollback** | **[`docs/maintenance.md`](./docs/maintenance.md)** · **[`docs/production-runbook.md`](./docs/production-runbook.md)** | Failure isolation playbooks, Render/Neon cold-start recovery, AI fallback &amp; rollback steps |
 
 ---
 

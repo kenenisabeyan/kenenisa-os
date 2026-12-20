@@ -77,7 +77,7 @@ This directory hosts the complete technical knowledge graph for **KENENISA OS** 
 
 - **Deployment & Release**: [`deployment.md`](./deployment.md) · [`production-deployment-runbook.md`](./production-deployment-runbook.md) · [`production-release.md`](./production-release.md) · [`production-launch-decision.md`](./production-launch-decision.md)
 - **Reliability & Telemetry**: [`production-monitoring.md`](./production-monitoring.md) · [`observability.md`](./observability.md) · [`production-health-matrix.md`](./production-health-matrix.md) · [`production-stabilization.md`](./production-stabilization.md)
-- **Incident & Rollback SOPs**: [`production-runbook.md`](./production-runbook.md) · [`runbook.md`](./runbook.md) · [`incident-response.md`](./incident-response.md) · [`hotfix-runbook.md`](./hotfix-runbook.md) · [`rollback.md`](./rollback.md)
+- **Maintenance, Incident & Rollback SOPs**: [`maintenance.md`](./maintenance.md) · [`production-runbook.md`](./production-runbook.md) · [`runbook.md`](./runbook.md) · [`incident-response.md`](./incident-response.md) · [`hotfix-runbook.md`](./hotfix-runbook.md) · [`rollback.md`](./rollback.md)
 - **Maturity & Evolution Governance**: [`system-qa.md`](./system-qa.md) · [`system-maturity-summary.md`](./system-maturity-summary.md) · [`product-evolution.md`](./product-evolution.md) · [`engineering-conclusion.md`](./engineering-conclusion.md)
 
 </details>

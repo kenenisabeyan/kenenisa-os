@@ -8,8 +8,8 @@ This document provides operational guidance for monitoring, diagnosing, and reso
 
 | Endpoint | Method | Expected Output | Purpose |
 | :--- | :--- | :--- | :--- |
-| `/health` | GET | `HTTP 200` `{"status":"ok"}` | Liveness probe (process active) |
-| `/ready` | GET | `HTTP 200` `{"status":"ok","database":"connected"}` | Readiness probe (database active) |
+| `/api/v1/health` *(or `/api/health`)* | GET | `HTTP 200` `{"success":true,"data":{"status":"ok",...}}` | Liveness probe (Render `healthCheckPath`) |
+| `/api/v1/ready` | GET | `HTTP 200` `{"success":true,"data":{"status":"ok","database":"connected"}}` | Readiness probe (`SELECT 1` with `2s` DB timeout) |
 
 ---
 
@@ -42,12 +42,12 @@ All Express API request logs are structured as JSON via Pino and tagged with a u
 ## 3. Incident Scenarios & Standard Operating Procedures (SOP)
 
 ### Incident 3.1: PostgreSQL Connection Disconnection (`P1001` / `503`)
-* **Symptom**: `/ready` returns HTTP 503; logs report `PrismaClientInitializationError` or `Connection refused`.
+* **Symptom**: `/api/v1/ready` returns HTTP 503; logs report `PrismaClientInitializationError` or Neon cold-start retry warnings (`P1001`, `P1002`, `P1008`, `P1017`, `57P01`).
 * **Action Steps**:
-  1. Test PostgreSQL process status: `pg_isready -h <DB_HOST> -p 5432`.
-  2. Verify connection string format and credentials in `DATABASE_URL`.
-  3. Inspect PostgreSQL active connection count: `SELECT count(*) FROM pg_stat_activity;`.
-  4. Restart PostgreSQL daemon if unresponsive, then restart Express API server.
+  1. Note that [`apps/api/src/lib/prisma.ts`](../apps/api/src/lib/prisma.ts) automatically retries transient DB failures up to `3` attempts (`1.2s`/`2.4s` backoff) during serverless wake-ups.
+  2. Test PostgreSQL reachability (`pg_isready` locally or verify `DATABASE_URL` SSL/pooler settings on Neon).
+  3. Inspect schema &amp; active migration tables: `npx tsx apps/api/src/scripts/check-db.ts`.
+  4. Verify active connections (`SELECT count(*) FROM pg_stat_activity;`) and restart the container/service if deadlocked.
 
 ### Incident 3.2: Database Migration Failure During Release
 * **Symptom**: API startup fails during deployment with migration application error.
@@ -70,11 +70,11 @@ All Express API request logs are structured as JSON via Pino and tagged with a u
   3. Restart API server to apply updated threshold.
 
 ### Incident 3.4: LLM Provider Timeout or Outage
-* **Symptom**: `/api/v1/intelligence/chat` returns fallback responses or logs provider timeout.
+* **Symptom**: `/api/v1/intelligence/chat` falls back to local synthesis or logs external provider timeout.
 * **Action Steps**:
-  1. Verify `AI_API_KEY` and `AI_BASE_URL` settings.
-  2. Confirm automatic fallback is active: `KENENISA OS` delegates to internal `MockAIProvider` when external LLM requests exceed `15000` ms timeout.
-  3. Core modules (Command Center, Tasks, Planning, Analytics) remain 100% operational during LLM outages.
+  1. Verify `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY`, and `AI_BASE_URL` settings.
+  2. Confirm automatic fallback is active: `AIProviderFactory` delegates cleanly to internal `GroundedReasoningEngine` when live LLM requests exceed `AI_TIMEOUT_MS` (`20000` ms default in `render.yaml`).
+  3. Core modules (Command Center, Tasks, Planning, Analytics, Users) remain 100% operational during external AI outages.
 
 ---
 

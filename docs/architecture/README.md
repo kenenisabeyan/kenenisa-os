@@ -208,7 +208,7 @@ Architectural guarantees enforced structurally across services and database tran
 | **Functional Specs** | Full `FR-01`–`FR-10` coverage | 21 domain slices &amp; 33 UI screens traced end-to-end | [`requirements/README.md`](../requirements/README.md) |
 | **CI/CD Automation** | Zero-warning build &amp; DB tests | 3-stage GitHub Actions (`lint` → `postgres` → `docker`) | [`.github/workflows/README.md`](../../.github/workflows/README.md) |
 | **Crypto &amp; Vault** | Zero plaintext credentials/tokens | `Argon2id` + `SHA-256` sessions + `AES-256-GCM` integration vault | [`apps/api/src/utils/README.md`](../../apps/api/src/utils/README.md) |
-| **SRE &amp; Operations** | Bounded shutdown &amp; fail-fast config | Zod env checks, `/ready` 2s probe, CLI tools &amp; 10s `SIGTERM` drain | [`config/README.md`](../../apps/api/src/config/README.md), [`scripts/README.md`](../../apps/api/src/scripts/README.md) |
+| **SRE &amp; Maintenance** | Bounded shutdown, cold-start &amp; hygiene | Zod env checks, `/api/v1/ready` 2s probe, CLI tools &amp; 10s `SIGTERM` drain | [`docs/maintenance.md`](../maintenance.md), [`scripts/README.md`](../../apps/api/src/scripts/README.md) |
 | **Determinism** | Zero opaque prioritization | 5-axis 100-point NBA scorer + 6-key tie-breaker | [`dashboard/README.md`](../../apps/api/src/domain/dashboard/README.md) |
 | **Graph Safety** | Zero circular task locks | DFS/BFS reachability + 5-level subtask depth guard | [`tasks/README.md`](../../apps/api/src/domain/tasks/README.md) |
 | **Time &amp; Capacity** | Conflict-free multi-horizon plans | Non-overlapping `TimeBlock` checks &amp; Excel `.xlsx` exports | [`planning/README.md`](../../apps/api/src/domain/planning/README.md), [`results/README.md`](../../apps/api/src/domain/results/README.md) |
@@ -226,7 +226,7 @@ Architectural guarantees enforced structurally across services and database tran
 ### Core Platform & Layer Architecture
 | Specification | Architectural Scope | Document |
 | :--- | :--- | :--- |
-| **System Overview** | Structural hierarchy (`Workstream → Goal → Project → Milestone`) & stack overview | [`system-overview.md`](./system-overview.md) |
+| **System, Tech &amp; Logical Overview** | Complete tech stack, 5-layer logical architecture &amp; 6-tier hierarchy | [`system-overview.md`](./system-overview.md) |
 | **Frontend Architecture** | React 19 SPA modules, routes, context providers, client cache & Tailwind tokens | [`frontend-architecture.md`](./frontend-architecture.md) |
 | **Backend Architecture** | Express middleware chain, rate limiters, tracing & domain slicing | [`backend-architecture.md`](./backend-architecture.md) |
 | **Domain Boundaries** | Strict module responsibilities across all domain pillars | [`domain-boundaries.md`](./domain-boundaries.md) |

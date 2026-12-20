@@ -58,9 +58,9 @@ This runbook provides step-by-step troubleshooting procedures for operating and 
 ## Incident 4: AI Provider Timeout or Outage
 
 ### Symptoms
-* `/api/v1/intelligence/chat` returns fallback responses or logs `OpenAIProvider error`.
+* `/api/v1/intelligence/chat` returns grounded fallback responses or logs `OpenAIProvider error`.
 
 ### Recovery Steps
-1. Verify `AI_API_KEY` and `AI_BASE_URL` in `.env`.
-2. Verify system fallback mode: `KENENISA OS` automatically delegates to `MockAIProvider` if AI provider fails or times out (15s).
-3. Confirm core features (Command Center, Tasks, Planning, Analytics) remain 100% operational during AI outages.
+1. Verify `AI_PROVIDER`, `AI_MODEL`, `AI_API_KEY`, and `AI_BASE_URL` in `.env`.
+2. Verify system fallback mode: `AIProviderFactory` automatically delegates to internal `GroundedReasoningEngine` when external AI calls fail or exceed `AI_TIMEOUT_MS` (`20000` ms default).
+3. Confirm core features (Command Center, Tasks, Planning, Analytics, Users) remain 100% operational during AI outages.
