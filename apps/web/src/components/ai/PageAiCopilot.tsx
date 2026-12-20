@@ -468,7 +468,7 @@ export const PageAiCopilot: React.FC<PageAiCopilotProps> = ({
             {/* Backdrop overlay for Copilot drawer */}
             {isOpen && (
               <div
-                className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity duration-200"
+                className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs animate-fade-in"
                 style={{ zIndex: 9998, position: 'fixed' }}
                 onClick={() => setIsOpen(false)}
                 aria-hidden="true"

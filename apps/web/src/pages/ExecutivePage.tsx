@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ZapIcon } from '../components/common/ZapIcon.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 import { fetchWorkstreams } from '../features/workstreams/api.js';
 import { fetchGoals } from '../features/goals/api.js';
 import { fetchProjects } from '../features/projects/api.js';
@@ -224,7 +225,7 @@ export const ExecutivePage: React.FC = () => {
                 return (
                   <div
                     key={ws.id}
-                    onClick={() => navigate('/app/workstreams')}
+                    onClick={() => runViewTransition(() => navigate('/app/workstreams'))}
                     data-spotlight="true"
                 className="relative group p-[2px] rounded-3xl bg-gradient-to-b from-blue-500 via-indigo-400/40 to-slate-200/60 shadow-xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring cursor-pointer overflow-clip"
                   >

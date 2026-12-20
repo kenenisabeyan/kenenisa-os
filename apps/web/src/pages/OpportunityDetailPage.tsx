@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { runViewTransition } from '../lib/viewTransitions.js';
 import type {
   OpportunityDetailDto,
   ProjectDto,
@@ -212,7 +213,7 @@ export const OpportunityDetailPage: React.FC = () => {
     return (
       <div className="space-y-4">
         <button
-          onClick={() => { void navigate('/app/opportunities'); }}
+          onClick={() => runViewTransition(() => { void navigate('/app/opportunities'); })}
           className="text-xs text-cyan-400 font-semibold flex items-center gap-1 hover:underline"
         >
           ← Back to Opportunities
@@ -225,11 +226,11 @@ export const OpportunityDetailPage: React.FC = () => {
   }
 
   return (
-    <div id="opportunity-detail-page" className="space-y-6">
+    <div id="opportunity-detail-page" className="space-y-6 route-content-enter">
       {/* Back button & Actions Bar */}
       <div className="flex items-center justify-between gap-2">
         <button
-          onClick={() => { void navigate('/app/opportunities'); }}
+          onClick={() => runViewTransition(() => { void navigate('/app/opportunities'); })}
           className="text-xs text-slate-500 font-semibold flex items-center gap-1 hover:text-slate-900 transition-colors cursor-pointer"
         >
           ← Back to Opportunities
@@ -244,7 +245,7 @@ export const OpportunityDetailPage: React.FC = () => {
       </div>
 
       {/* Header Card */}
-      <div className="bg-white border border-slate-200/90 p-4 sm:p-6 rounded-2xl sm:rounded-3xl space-y-4 shadow-xs">
+      <div data-spotlight="true" className="bg-white border border-slate-200/90 p-4 sm:p-6 rounded-2xl sm:rounded-3xl space-y-4 shadow-xs scroll-box-lift">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
@@ -305,7 +306,7 @@ export const OpportunityDetailPage: React.FC = () => {
         </div>
 
         {/* Opportunity Details Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-slate-100 text-xs">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 pt-4 border-t border-slate-100 text-xs stagger-children">
           <div>
             <span className="text-slate-500">Source:</span>
             <div className="font-semibold text-slate-900 mt-0.5">{opportunity.source}</div>
