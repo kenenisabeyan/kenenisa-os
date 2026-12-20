@@ -473,7 +473,8 @@ export const OpportunitiesPage: React.FC = () => {
                     colOpps.map((op) => (
                       <div
                         key={op.id}
-                        onClick={() => void navigate(`/app/opportunities/${op.id}`)}
+                        data-spotlight="true"
+                        onClick={() => runViewTransition(() => { void navigate(`/app/opportunities/${op.id}`); })}
                         className="bg-white border border-slate-200/90 rounded-xl p-3.5 shadow-2xs hover:shadow-md hover:-translate-y-0.5 hover:border-blue-300 scroll-box-lift space-y-3 group cursor-pointer"
                       >
                         <div className="flex items-start justify-between gap-1.5">
@@ -586,7 +587,9 @@ export const OpportunitiesPage: React.FC = () => {
             <div
               key={op.id}
               onClick={() => {
-                void navigate(`/app/opportunities/${op.id}`);
+                runViewTransition(() => {
+                  void navigate(`/app/opportunities/${op.id}`);
+                });
               }}
               data-spotlight="true" className="bg-white hover:border-blue-300 border border-slate-200/90 p-4 sm:p-5 rounded-2xl cursor-pointer scroll-box-lift hover:-translate-y-0.5 space-y-4 group shadow-xs hover:shadow-md conic-beam-ring"
             >
