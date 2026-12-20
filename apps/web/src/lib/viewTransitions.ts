@@ -31,6 +31,28 @@ export function canUseViewTransition(
   return true;
 }
 
+export interface NavClickEventLike {
+  metaKey?: boolean;
+  ctrlKey?: boolean;
+  shiftKey?: boolean;
+  altKey?: boolean;
+  button?: number;
+}
+
+/**
+ * Returns true only for primary unmodified clicks so Cmd/Ctrl/middle clicks still open new tabs natively.
+ */
+export function isPrimaryNavClick(event?: NavClickEventLike | null): boolean {
+  if (!event) return true;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+    return false;
+  }
+  if (typeof event.button === 'number' && event.button !== 0) {
+    return false;
+  }
+  return true;
+}
+
 /**
  * Runs a DOM/state transition via document.startViewTransition when supported, otherwise runs synchronously.
  */

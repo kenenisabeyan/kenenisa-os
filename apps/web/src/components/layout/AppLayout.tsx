@@ -101,7 +101,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
       className="group/app min-h-dvh bg-[#F8FAFC] text-slate-900 flex font-sans antialiased"
     >
       {/* Fixed Desktop Sidebar */}
-      <div className="hidden lg:block fixed top-0 left-0 bottom-0 w-64 z-40 bg-white">
+      <div className="vt-app-sidebar hidden lg:block fixed top-0 left-0 bottom-0 w-64 z-40 bg-white">
         <Sidebar />
       </div>
 

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { runViewTransition } from '../../lib/viewTransitions.js';
 
 interface GlobalSearchModalProps {
   isOpen: boolean;
@@ -43,8 +44,10 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
   );
 
   const handleSelect = (path: string) => {
-    onClose();
-    navigate(path);
+    runViewTransition(() => {
+      onClose();
+      navigate(path);
+    });
   };
 
   return (

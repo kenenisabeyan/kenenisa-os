@@ -94,7 +94,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             <p className="text-xs font-medium leading-snug flex-1">{toast.message}</p>
             <button
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-white p-0.5 rounded-lg transition-colors shrink-0"
+              className="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-0.5 rounded-lg transition-colors shrink-0 cursor-pointer"
               aria-label="Close notification"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

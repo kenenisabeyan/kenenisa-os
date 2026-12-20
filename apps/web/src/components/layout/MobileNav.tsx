@@ -1,7 +1,8 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Sidebar } from './Sidebar.js';
 import { prefetchApi } from '../../lib/api-client.js';
+import { isPrimaryNavClick, runViewTransition } from '../../lib/viewTransitions.js';
 
 const mobilePrefetchMap: Record<string, () => void> = {
   '/app/dashboard': () => prefetchApi('/api/v1/dashboard'),
@@ -62,6 +63,8 @@ interface MobileBottomBarProps {
 }
 
 export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({ onOpenMenu }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
   const primaryLinks = [
     { label: 'Today', path: '/app/dashboard', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
     { label: 'Tasks', path: '/app/tasks', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2' },
@@ -69,16 +72,24 @@ export const MobileBottomBar: React.FC<MobileBottomBarProps> = ({ onOpenMenu }) 
     { label: 'Results', path: '/app/results', icon: 'M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
   ];
 
+  const handleBottomNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!isPrimaryNavClick(e)) return;
+    e.preventDefault();
+    if (location.pathname === path) return;
+    runViewTransition(() => navigate(path));
+  };
+
   return (
     <nav
       aria-label="Mobile Navigation Bar"
-      className="lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200/90 backdrop-blur-md transform-gpu z-40 flex items-center justify-around px-1 select-none shadow-lg h-[calc(4rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)]"
+      className="vt-mobile-bottom-bar lg:hidden fixed bottom-0 left-0 right-0 bg-white/95 border-t border-slate-200/90 backdrop-blur-md transform-gpu z-40 flex items-center justify-around px-1 select-none shadow-lg h-[calc(4rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)]"
     >
       {primaryLinks.map((link) => (
         <NavLink
           key={link.path}
           to={link.path}
           aria-label={link.label}
+          onClick={(e) => handleBottomNavClick(e, link.path)}
           onMouseEnter={() => mobilePrefetchMap[link.path]?.()}
           className={({ isActive }) =>
             `flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 px-1 rounded-xl text-[10px] font-semibold transition-[background-color,color,border-color,transform] duration-150 ${

@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { runViewTransition } from '../../lib/viewTransitions.js';
 
 interface QuickActionModalProps {
   isOpen: boolean;
@@ -103,8 +104,10 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({ isOpen, onCl
   ];
 
   const handleSelect = (path: string) => {
-    onClose();
-    navigate(path);
+    runViewTransition(() => {
+      onClose();
+      navigate(path);
+    });
   };
 
   return (

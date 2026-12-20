@@ -11,7 +11,7 @@ import {
   smoothScrollToTop,
   cancelActiveSmoothScroll,
 } from '../../lib/smoothScroll.js';
-import { runViewTransition } from '../../lib/viewTransitions.js';
+import { isPrimaryNavClick, runViewTransition } from '../../lib/viewTransitions.js';
 
 const ROUTE_SECTIONS: Record<string, readonly ScrollSpySection[]> = {
   '/': [
@@ -172,6 +172,9 @@ export const PublicLayout: React.FC<PublicLayoutProps> = ({ children }) => {
   }, [location.pathname, location.hash]);
 
   const scrollToTarget = (targetPathWithHash: string, e?: React.MouseEvent) => {
+    if (e && !isPrimaryNavClick(e)) {
+      return;
+    }
     if (e) {
       e.preventDefault();
     }

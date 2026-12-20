@@ -1,7 +1,8 @@
 import React from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { prefetchApi } from '../../lib/api-client.js';
+import { isPrimaryNavClick, runViewTransition } from '../../lib/viewTransitions.js';
 
 // Route-to-API prefetch mappings for instant sidebar transitions on hover
 const routePrefetchMap: Record<string, () => void> = {
@@ -186,6 +187,22 @@ interface SidebarProps {
 export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
   const { user, logout } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!isPrimaryNavClick(e)) {
+      return;
+    }
+    e.preventDefault();
+    if (location.pathname === path) {
+      onCloseMobile?.();
+      return;
+    }
+    runViewTransition(() => {
+      onCloseMobile?.();
+      navigate(path);
+    });
+  };
 
   return (
     <aside
@@ -228,11 +245,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                 <NavLink
                   key={item.path}
                   to={item.path}
-                  onClick={onCloseMobile}
+                  onClick={(e) => handleNavClick(e, item.path)}
                   onMouseEnter={() => routePrefetchMap[item.path]?.()}
                   title={item.label}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`group relative flex items-center justify-between gap-2.5 w-full px-3 py-2 rounded-sm text-xs font-semibold transition-[background-color,color,border-color,box-shadow,transform] duration-150 ${
+                  className={`group relative flex items-center justify-between gap-2.5 w-full px-3 py-2 rounded-sm text-xs font-semibold scroll-surface-transition ${
                     isActive
                       ? 'bg-blue-50/90 text-blue-700 font-bold shadow-2xs border border-blue-200/70'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/70'
@@ -240,7 +257,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
                 >
                   {/* Left Active Accent Pill Bar */}
                   {isActive && (
-                    <span className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-gradient-to-b from-blue-600 to-cyan-500 rounded-r-full shadow-xs" />
+                    <span className="nav-active-pill absolute left-0 top-1.5 bottom-1.5 w-1 bg-gradient-to-b from-blue-600 to-cyan-500 rounded-r-full shadow-xs" />
                   )}
 
                   <div className="flex items-center gap-2.5 min-w-0 flex-1">
@@ -287,6 +304,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
           <div className="flex items-center gap-1 shrink-0">
             <NavLink
               to="/app/settings"
+              onClick={(e) => handleNavClick(e, '/app/settings')}
               title="Settings & Security"
               className="p-1.5 rounded-sm bg-white hover:bg-blue-50 text-slate-500 hover:text-blue-600 transition-colors shadow-2xs border border-slate-200 hover:border-blue-200"
             >

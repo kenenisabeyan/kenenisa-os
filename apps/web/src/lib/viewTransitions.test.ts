@@ -1,7 +1,15 @@
 import { describe, it, expect, vi } from 'vitest';
-import { canUseViewTransition, runViewTransition } from './viewTransitions.js';
+import { canUseViewTransition, isPrimaryNavClick, runViewTransition } from './viewTransitions.js';
 
 describe('viewTransitions helper', () => {
+  it('identifies primary unmodified navigation clicks safely', () => {
+    expect(isPrimaryNavClick(undefined)).toBe(true);
+    expect(isPrimaryNavClick({ button: 0 })).toBe(true);
+    expect(isPrimaryNavClick({ ctrlKey: true, button: 0 })).toBe(false);
+    expect(isPrimaryNavClick({ metaKey: true, button: 0 })).toBe(false);
+    expect(isPrimaryNavClick({ shiftKey: true, button: 0 })).toBe(false);
+    expect(isPrimaryNavClick({ button: 1 })).toBe(false);
+  });
   it('returns false cleanly when startViewTransition is unavailable or reduced motion is set', () => {
     expect(canUseViewTransition({}, undefined)).toBe(false);
 

@@ -783,7 +783,18 @@ dialog {
 .stagger-children > *:nth-child(n+7) { animation-delay: 200ms; }
 
 /* Purposeful Transition Primitives Replacing Generic transition-all */
+@keyframes gpuBarEnter {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .transition-gpu-bar {
+  transform-origin: left center;
+  animation: gpuBarEnter 580ms var(--ease-out-expo) both;
   transition-property: width, transform, opacity;
   transition-duration: 540ms;
   transition-timing-function: var(--ease-out-expo);
@@ -884,6 +895,34 @@ dialog {
   view-transition-name: app-header;
 }
 
+@media (min-width: 1024px) {
+  .vt-app-sidebar {
+    view-transition-name: app-sidebar;
+  }
+}
+
+@media (max-width: 1023px) {
+  .vt-mobile-bottom-bar {
+    view-transition-name: mobile-bottom-bar;
+  }
+}
+
+@keyframes navPillEnter {
+  from {
+    opacity: 0;
+    transform: scaleY(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.nav-active-pill {
+  transform-origin: center;
+  animation: navPillEnter 220ms var(--ease-spring-soft) both;
+}
+
 @keyframes vtFadeOut {
   from { opacity: 1; }
   to { opacity: 0; transform: translate3d(0, -4px, 0); }
@@ -905,7 +944,11 @@ dialog {
 ::view-transition-old(public-header),
 ::view-transition-new(public-header),
 ::view-transition-old(app-header),
-::view-transition-new(app-header) {
+::view-transition-new(app-header),
+::view-transition-old(app-sidebar),
+::view-transition-new(app-sidebar),
+::view-transition-old(mobile-bottom-bar),
+::view-transition-new(mobile-bottom-bar) {
   animation: none;
 }
 
@@ -1150,6 +1193,8 @@ select:focus-visible {
   .route-content-enter,
   .tab-panel-enter,
   .text-enter-fade,
+  .nav-active-pill,
+  .transition-gpu-bar,
   .stagger-children > *,
   .shimmer-skeleton::after,
   .link-underline-sweep::after,
