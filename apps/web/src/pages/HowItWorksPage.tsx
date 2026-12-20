@@ -170,74 +170,83 @@ export const HowItWorksPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {/* Pillar 1 */}
-            <div id="deterministic" data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal-left delay-100">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-[1.5rem] bg-gradient-to-br from-[#20B5D6] to-blue-600 text-white flex items-center justify-center font-black text-2xl sm:text-3xl shadow-xl shadow-cyan-500/20 group-hover:scale-110 transition-transform">
-                  🎯
+            {[
+              {
+                id: 'deterministic',
+                index: 'PILLAR 01',
+                title: 'Deterministic Execution',
+                description:
+                  'No guessing what to work on next. The Next Best Action engine evaluates open task dependencies, deadlines, and scheduled focus blocks.',
+                accent: 'cyan',
+                delay: 'scroll-reveal-left delay-100',
+                iconPath: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+              },
+              {
+                id: 'proof',
+                index: 'PILLAR 02',
+                title: 'Observable Proof Vault',
+                description:
+                  'Task completions generate verifiable evidence items (PRs, commits, test runs, architecture docs) stored directly in your Evidence Vault.',
+                accent: 'orange',
+                delay: 'scroll-reveal delay-200',
+                iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+              },
+              {
+                id: 'growth',
+                index: 'PILLAR 03',
+                title: 'Multi-Outcome Sync',
+                description:
+                  'Completing one task simultaneously advances coursework, software projects, skill capabilities, and target career opportunities.',
+                accent: 'cyan',
+                delay: 'scroll-reveal-right delay-300',
+                iconPath: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+              },
+            ].map((pillar) => {
+              const isOrange = pillar.accent === 'orange';
+              return (
+                <div
+                  key={pillar.id}
+                  id={pillar.id}
+                  data-spotlight="true"
+                  className={`group rounded-2xl bg-white border border-slate-200/90 ${
+                    isOrange ? 'hover:border-[#FE721D]/55' : 'hover:border-[#20B5D6]/55'
+                  } p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-surface-transition transition-[border-color,box-shadow,transform] duration-200 ${pillar.delay}`}
+                >
+                  <div
+                    className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${
+                      isOrange
+                        ? 'bg-orange-50/85 border-orange-200 text-[#FE721D]'
+                        : 'bg-cyan-50/85 border-cyan-200 text-[#0284C7]'
+                    }`}
+                  >
+                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d={pillar.iconPath} />
+                    </svg>
+                  </div>
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-[9px] xs:text-[10px] sm:text-xs font-mono font-bold uppercase tracking-widest ${
+                      isOrange
+                        ? 'bg-orange-50 border-orange-200 text-orange-800'
+                        : 'bg-cyan-50 border-cyan-200 text-cyan-800'
+                    }`}
+                  >
+                    {pillar.index}
+                  </span>
+                  <div className="space-y-1.5 sm:space-y-2 w-full min-w-0">
+                    <h3
+                      className={`text-lg xs:text-xl sm:text-2xl font-black text-slate-900 transition-colors break-words ${
+                        isOrange ? 'group-hover:text-[#FE721D]' : 'group-hover:text-[#0284C7]'
+                      }`}
+                    >
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-medium break-words">
+                      {pillar.description}
+                    </p>
+                  </div>
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-100/70 border border-cyan-200 text-[9px] xs:text-[10px] sm:text-xs font-mono font-bold text-cyan-800 uppercase tracking-widest text-center">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#20B5D6] animate-pulse" />
-                  <span>PILLAR 01</span>
-                </div>
-                <div className="space-y-1.5 sm:space-y-2 w-full min-w-0">
-                  <h3 className="text-lg xs:text-xl sm:text-2xl font-black text-slate-900 group-hover:text-[#20B5D6] transition-colors break-words">Deterministic Execution</h3>
-                  <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-medium break-words">
-                    No guessing what to work on next. The Next Best Action engine evaluates open task dependencies, deadlines, and scheduled focus blocks.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Pillar 2 */}
-            <div id="proof" data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-xl shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-200">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-orange-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-[1.5rem] bg-gradient-to-br from-[#FE721D] to-orange-600 text-white flex items-center justify-center font-black text-2xl sm:text-3xl shadow-xl shadow-orange-500/20 group-hover:scale-110 transition-transform">
-                  🛡️
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-100/70 border border-orange-200 text-[9px] xs:text-[10px] sm:text-xs font-mono font-bold text-orange-800 uppercase tracking-widest text-center">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FE721D] animate-pulse" />
-                  <span>PILLAR 02</span>
-                </div>
-                <div className="space-y-1.5 sm:space-y-2 w-full min-w-0">
-                  <h3 className="text-lg xs:text-xl sm:text-2xl font-black text-slate-900 group-hover:text-[#FE721D] transition-colors break-words">Observable Proof Vault</h3>
-                  <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-medium break-words">
-                    Task completions generate verifiable evidence items (PRs, commits, test runs, architecture docs) stored directly in your Evidence Vault.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Pillar 3 */}
-            <div id="growth" data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-sky-400/50 to-slate-200/60 shadow-xl shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal-right delay-300">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-[1.5rem] bg-gradient-to-br from-[#20B5D6] to-sky-600 text-white flex items-center justify-center font-black text-2xl sm:text-3xl shadow-xl shadow-cyan-500/20 group-hover:scale-110 transition-transform">
-                  ⚙️
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-100/70 border border-cyan-200 text-[9px] xs:text-[10px] sm:text-xs font-mono font-bold text-cyan-800 uppercase tracking-widest text-center">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#20B5D6] animate-pulse" />
-                  <span>PILLAR 03</span>
-                </div>
-                <div className="space-y-1.5 sm:space-y-2 w-full min-w-0">
-                  <h3 className="text-lg xs:text-xl sm:text-2xl font-black text-slate-900 group-hover:text-[#20B5D6] transition-colors break-words">Multi-Outcome Sync</h3>
-                  <p className="text-xs sm:text-sm md:text-base text-slate-600 leading-relaxed font-medium break-words">
-                    Completing one task simultaneously advances coursework, software projects, skill capabilities, and target career opportunities.
-                  </p>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -257,55 +266,26 @@ export const HowItWorksPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 xs:gap-3 sm:gap-4 text-center text-xs">
-            {/* 1. Problem */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-slate-400 via-slate-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-slate-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-75">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-slate-400/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-slate-500 to-transparent rounded-full shadow-[0_0_8px_rgba(100,116,139,0.6)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
-                <span className="text-[9px] xs:text-[10px] font-black text-slate-600 uppercase tracking-widest block truncate">{'// 01 · Problem'}</span>
-                <p className="font-black text-xs xs:text-sm sm:text-base text-indigo-950 group-hover/step:text-slate-700 transition-colors tracking-tight break-words">Identify Gap</p>
+            {[
+              { code: '01 · Problem', title: 'Identify Gap', color: 'text-slate-600', hoverBorder: 'hover:border-slate-400', hoverText: 'group-hover/step:text-slate-800', delay: 'delay-75', span: '' },
+              { code: '02 · Question', title: 'Hypothesize', color: 'text-[#0284C7]', hoverBorder: 'hover:border-[#20B5D6]/55', hoverText: 'group-hover/step:text-[#0284C7]', delay: 'delay-150', span: '' },
+              { code: '03 · Design', title: 'Architecture', color: 'text-teal-700', hoverBorder: 'hover:border-teal-400', hoverText: 'group-hover/step:text-teal-700', delay: 'delay-225', span: '' },
+              { code: '04 · Build', title: 'Implementation', color: 'text-[#FE721D]', hoverBorder: 'hover:border-[#FE721D]/55', hoverText: 'group-hover/step:text-[#FE721D]', delay: 'delay-300', span: '' },
+              { code: '05 · Verification', title: 'Evidence', color: 'text-emerald-700', hoverBorder: 'hover:border-emerald-400', hoverText: 'group-hover/step:text-emerald-700', delay: 'delay-375', span: 'col-span-2 sm:col-span-1' },
+            ].map((step) => (
+              <div
+                key={step.code}
+                data-spotlight="true"
+                className={`group/step rounded-2xl bg-white border border-slate-200/90 ${step.hoverBorder} p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center shadow-[0_8px_22px_-12px_rgba(15,23,42,0.07)] hover:-translate-y-1 scroll-surface-transition transition-[border-color,box-shadow,transform] duration-200 min-w-0 ${step.span} scroll-reveal ${step.delay}`}
+              >
+                <span className={`text-[9px] xs:text-[10px] font-mono font-bold uppercase tracking-widest block truncate ${step.color}`}>
+                  {step.code}
+                </span>
+                <p className={`font-black text-xs xs:text-sm sm:text-base text-slate-900 ${step.hoverText} transition-colors tracking-tight break-words`}>
+                  {step.title}
+                </p>
               </div>
-            </div>
-
-            {/* 2. Question */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-cyan-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-150">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full shadow-[0_0_8px_rgba(32,181,214,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
-                <span className="text-[9px] xs:text-[10px] font-black text-[#20B5D6] uppercase tracking-widest block truncate">{'// 02 · Question'}</span>
-                <p className="font-black text-xs xs:text-sm sm:text-base text-cyan-950 group-hover/step:text-[#20B5D6] transition-colors tracking-tight break-words">Hypothesize</p>
-              </div>
-            </div>
-
-            {/* 3. Design */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-teal-400 via-teal-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-teal-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-225">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-teal-400/20 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-teal-500 to-transparent rounded-full shadow-[0_0_8px_rgba(20,184,166,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
-                <span className="text-[9px] xs:text-[10px] font-black text-teal-600 uppercase tracking-widest block truncate">{'// 03 · Design'}</span>
-                <p className="font-black text-xs xs:text-sm sm:text-base text-indigo-950 group-hover/step:text-teal-600 transition-colors tracking-tight break-words">Architecture</p>
-              </div>
-            </div>
-
-            {/* 4. Build */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-orange-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step scroll-reveal delay-300">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/20 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full shadow-[0_0_8px_rgba(254,114,29,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
-                <span className="text-[9px] xs:text-[10px] font-black text-[#FE721D] uppercase tracking-widest block truncate">{'// 04 · Build'}</span>
-                <p className="font-black text-xs xs:text-sm sm:text-base text-orange-950 group-hover/step:text-[#FE721D] transition-colors tracking-tight break-words">Implementation</p>
-              </div>
-            </div>
-
-            {/* 5. Verification */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-emerald-400 via-emerald-300/50 to-slate-200/60 shadow-md hover:shadow-xl hover:shadow-emerald-400/20 hover:-translate-y-1.5 scroll-surface-transition group/step col-span-2 sm:col-span-1 scroll-reveal delay-375">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-emerald-400/20 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-emerald-500 to-transparent rounded-full shadow-[0_0_8px_rgba(16,185,129,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] p-3 xs:p-4 sm:p-5 space-y-1.5 sm:space-y-2 text-center overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)] min-w-0">
-                <span className="text-[9px] xs:text-[10px] font-black text-emerald-600 uppercase tracking-widest block truncate">{'// 05 · Verification'}</span>
-                <p className="font-black text-xs xs:text-sm sm:text-base text-emerald-950 group-hover/step:text-emerald-600 transition-colors tracking-tight break-words">Evidence</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

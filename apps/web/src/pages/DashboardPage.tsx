@@ -603,137 +603,95 @@ export const DashboardPage: React.FC = () => {
 
       {/* Summary Metrics Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-8 gap-3.5 stagger-children" id="summary-metrics">
-        {/* Workstreams */}
-        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-          <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
+        {[
+          {
+            label: 'Workstreams',
+            value: summary.activeWorkstreams,
+            sub: 'Active Core',
+            labelColor: 'text-blue-600',
+            dotColor: 'bg-blue-500',
+            valueColor: 'text-slate-900',
+            borderColor: 'border-slate-200/90 hover:border-blue-300',
+          },
+          {
+            label: 'Goals',
+            value: summary.activeGoals,
+            sub: 'In Progress',
+            labelColor: 'text-indigo-600',
+            dotColor: 'bg-indigo-500',
+            valueColor: 'text-slate-900',
+            borderColor: 'border-slate-200/90 hover:border-indigo-300',
+          },
+          {
+            label: 'Projects',
+            value: summary.activeProjects,
+            sub: 'Active Build',
+            labelColor: 'text-[#0284C7]',
+            dotColor: 'bg-[#20B5D6]',
+            valueColor: 'text-slate-900',
+            borderColor: 'border-slate-200/90 hover:border-cyan-300',
+          },
+          {
+            label: 'Ready',
+            value: summary.readyTasks,
+            sub: 'Candidate Queue',
+            labelColor: 'text-sky-600',
+            dotColor: 'bg-sky-500',
+            valueColor: 'text-sky-600',
+            borderColor: 'border-slate-200/90 hover:border-sky-300',
+          },
+          {
+            label: 'In Progress',
+            value: summary.inProgressTasks,
+            sub: 'Active Focus',
+            labelColor: 'text-blue-600',
+            dotColor: 'bg-blue-600',
+            valueColor: 'text-blue-600',
+            borderColor: 'border-slate-200/90 hover:border-blue-300',
+          },
+          {
+            label: 'Blocked',
+            value: summary.blockedTasks,
+            sub: 'Needs Action',
+            labelColor: 'text-rose-600',
+            dotColor: summary.blockedTasks > 0 ? 'bg-rose-500 animate-pulse' : 'bg-slate-300',
+            valueColor: summary.blockedTasks > 0 ? 'text-rose-600' : 'text-slate-400',
+            borderColor: summary.blockedTasks > 0 ? 'border-rose-200 hover:border-rose-300' : 'border-slate-200/90 hover:border-slate-300',
+          },
+          {
+            label: 'Overdue',
+            value: summary.overdueTasks,
+            sub: 'Past Target',
+            labelColor: 'text-amber-600',
+            dotColor: summary.overdueTasks > 0 ? 'bg-amber-500 animate-pulse' : 'bg-slate-300',
+            valueColor: summary.overdueTasks > 0 ? 'text-amber-600' : 'text-slate-400',
+            borderColor: summary.overdueTasks > 0 ? 'border-amber-200 hover:border-amber-300' : 'border-slate-200/90 hover:border-slate-300',
+          },
+          {
+            label: '7d Done',
+            value: summary.completedTasksRecent,
+            sub: 'Verified Impact',
+            labelColor: 'text-emerald-600',
+            dotColor: 'bg-emerald-500',
+            valueColor: 'text-emerald-600',
+            borderColor: 'border-slate-200/90 hover:border-emerald-300',
+          },
+        ].map((metric) => (
+          <div
+            key={metric.label}
+            data-spotlight="true"
+            className={`group bg-white rounded-2xl border ${metric.borderColor} p-4 flex flex-col justify-between shadow-2xs hover:shadow-md hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200`}
+          >
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">Workstreams</span>
-                <span className="w-2 h-2 rounded-full bg-blue-500 group-hover:scale-125 transition-transform" />
+                <span className={`text-[10px] font-black uppercase tracking-widest ${metric.labelColor}`}>{metric.label}</span>
+                <span className={`w-2 h-2 rounded-full ${metric.dotColor}`} />
               </div>
-              <div className="text-2xl font-black text-slate-900 mt-2 tracking-tight">{summary.activeWorkstreams}</div>
+              <div className={`text-2xl font-black mt-2 tracking-tight ${metric.valueColor}`}>{metric.value}</div>
             </div>
-            <div className="text-[10px] text-slate-500 font-semibold mt-1">Active Core</div>
+            <div className="text-[10px] text-slate-500 font-semibold mt-1">{metric.sub}</div>
           </div>
-        </div>
-
-        {/* Goals */}
-        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-indigo-500 via-purple-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-indigo-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-          <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent rounded-full shadow-[0_0_8px_rgba(192,132,252,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">Goals</span>
-                <span className="w-2 h-2 rounded-full bg-indigo-500 group-hover:scale-125 transition-transform" />
-              </div>
-              <div className="text-2xl font-black text-slate-900 mt-2 tracking-tight">{summary.activeGoals}</div>
-            </div>
-            <div className="text-[10px] text-slate-500 font-semibold mt-1">In Progress</div>
-          </div>
-        </div>
-
-        {/* Projects */}
-        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-cyan-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-cyan-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-          <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-transparent rounded-full shadow-[0_0_8px_rgba(45,212,191,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black text-cyan-600 uppercase tracking-widest">Projects</span>
-                <span className="w-2 h-2 rounded-full bg-cyan-500 group-hover:scale-125 transition-transform" />
-              </div>
-              <div className="text-2xl font-black text-slate-900 mt-2 tracking-tight">{summary.activeProjects}</div>
-            </div>
-            <div className="text-[10px] text-slate-500 font-semibold mt-1">Active Build</div>
-          </div>
-        </div>
-
-        {/* Ready Tasks */}
-        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-sky-500 via-blue-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-sky-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-sky-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-          <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-blue-400 to-transparent rounded-full shadow-[0_0_8px_rgba(96,165,250,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black text-sky-600 uppercase tracking-widest">Ready</span>
-                <span className="w-2 h-2 rounded-full bg-sky-500 group-hover:scale-125 transition-transform" />
-              </div>
-              <div className="text-2xl font-black text-sky-600 mt-2 tracking-tight">{summary.readyTasks}</div>
-            </div>
-            <div className="text-[10px] text-slate-500 font-semibold mt-1">Candidate Queue</div>
-          </div>
-        </div>
-
-        {/* In Progress */}
-        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-blue-600 via-indigo-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-blue-600/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-blue-600/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-          <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-indigo-400 to-transparent rounded-full shadow-[0_0_8px_rgba(129,140,248,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">In Progress</span>
-                <span className="w-2 h-2 rounded-full bg-blue-600 group-hover:scale-125 transition-transform" />
-              </div>
-              <div className="text-2xl font-black text-blue-600 mt-2 tracking-tight">{summary.inProgressTasks}</div>
-            </div>
-            <div className="text-[10px] text-slate-500 font-semibold mt-1">Active Focus</div>
-          </div>
-        </div>
-
-        {/* Blocked */}
-        <div data-spotlight="true" className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.blockedTasks > 0 ? 'from-rose-500 via-rose-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group`}>
-          <div className={`absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 ${summary.blockedTasks > 0 ? 'bg-rose-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300`} />
-          <div className={`absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent ${summary.blockedTasks > 0 ? 'via-rose-500' : 'via-slate-400'} to-transparent rounded-full shadow-[0_0_8px_rgba(244,63,94,0.7)] pointer-events-none laser-beam-sweep`} />
-          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black text-rose-600 uppercase tracking-widest">Blocked</span>
-                <span className={`w-2 h-2 rounded-full ${summary.blockedTasks > 0 ? 'bg-rose-500 animate-pulse' : 'bg-slate-300'}`} />
-              </div>
-              <div className={`text-2xl font-black mt-2 tracking-tight ${summary.blockedTasks > 0 ? 'text-rose-600' : 'text-slate-400'}`}>
-                {summary.blockedTasks}
-              </div>
-            </div>
-            <div className="text-[10px] text-slate-500 font-semibold mt-1">Needs Action</div>
-          </div>
-        </div>
-
-        {/* Overdue */}
-        <div data-spotlight="true" className={`relative p-[2px] rounded-2xl bg-gradient-to-b ${summary.overdueTasks > 0 ? 'from-amber-500 via-orange-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-amber-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group`}>
-          <div className={`absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 ${summary.overdueTasks > 0 ? 'bg-amber-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300`} />
-          <div className={`absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent ${summary.overdueTasks > 0 ? 'via-amber-500' : 'via-slate-400'} to-transparent rounded-full shadow-[0_0_8px_rgba(245,158,11,0.7)] pointer-events-none laser-beam-sweep`} />
-          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest">Overdue</span>
-                <span className={`w-2 h-2 rounded-full ${summary.overdueTasks > 0 ? 'bg-amber-500 animate-pulse' : 'bg-slate-300'}`} />
-              </div>
-              <div className={`text-2xl font-black mt-2 tracking-tight ${summary.overdueTasks > 0 ? 'text-amber-600' : 'text-slate-400'}`}>
-                {summary.overdueTasks}
-              </div>
-            </div>
-            <div className="text-[10px] text-slate-500 font-semibold mt-1">Past Target</div>
-          </div>
-        </div>
-
-        {/* 7d Completed */}
-        <div data-spotlight="true" className="relative p-[2px] rounded-2xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-2xs hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-          <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-emerald-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-          <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-teal-400 to-transparent rounded-full shadow-[0_0_8px_rgba(45,212,191,0.7)] pointer-events-none laser-beam-sweep" />
-          <div className="relative w-full h-full bg-white rounded-[14px] p-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">7d Done</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform" />
-              </div>
-              <div className="text-2xl font-black text-emerald-600 mt-2 tracking-tight">{summary.completedTasksRecent}</div>
-            </div>
-            <div className="text-[10px] text-slate-500 font-semibold mt-1">Verified Impact</div>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Main Grid Layout */}

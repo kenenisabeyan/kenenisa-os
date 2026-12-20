@@ -173,220 +173,162 @@ export const HomePage: React.FC = () => {
             </Link>
           </div>
 
-          {/* 3 Metric Cards with Cybernetic Gradient Perimeter: always in one row */}
+          {/* 3 Metric Cards */}
           <div id="metrics" className="grid grid-cols-3 gap-2 xs:gap-3.5 sm:gap-6 max-w-4xl mx-auto pt-4">
-            {/* Metric 1 */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal-left delay-150">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-6 sm:inset-x-8 h-[2.5px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-10 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/30 via-white to-white rounded-[10px] sm:rounded-[14px] p-2.5 xs:p-4 sm:p-7 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="text-2xl xs:text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">5+</div>
-                <div className="text-[9px] xs:text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-tight xs:tracking-wider sm:tracking-widest mt-1 sm:mt-2 leading-tight">Years Building Systems</div>
-                <p className="text-[8px] xs:text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 font-medium leading-tight">Architecture &amp; Full-Stack</p>
+            {[
+              {
+                value: '5+',
+                valueClass: 'text-slate-900',
+                label: 'Years Building Systems',
+                sub: 'Architecture & Full-Stack',
+                borderHover: 'hover:border-[#20B5D6]/55',
+                reveal: 'scroll-reveal-left delay-150',
+              },
+              {
+                value: '140+',
+                valueClass: 'text-[#FE721D]',
+                label: 'Projects & Milestones',
+                sub: 'Academic & Commercial',
+                borderHover: 'hover:border-[#FE721D]/55',
+                reveal: 'scroll-reveal delay-225',
+              },
+              {
+                value: '99%',
+                valueClass: 'text-[#0284C7]',
+                label: 'Verified Proof & Reliability',
+                sub: 'Deterministic Contracts',
+                borderHover: 'hover:border-[#20B5D6]/55',
+                reveal: 'scroll-reveal-right delay-300',
+              },
+            ].map((metric) => (
+              <div
+                key={metric.label}
+                data-spotlight="true"
+                className={`relative rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 ${metric.borderHover} p-2.5 xs:p-4 sm:p-7 text-center shadow-[0_10px_28px_-14px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 ${metric.reveal}`}
+              >
+                <div className={`text-2xl xs:text-3xl sm:text-5xl font-black tracking-tight ${metric.valueClass}`}>{metric.value}</div>
+                <div className="text-[9px] xs:text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-tight xs:tracking-wider sm:tracking-widest mt-1 sm:mt-2 leading-tight">{metric.label}</div>
+                <p className="text-[8px] xs:text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 font-medium leading-tight">{metric.sub}</p>
               </div>
-            </div>
-
-            {/* Metric 2 */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-md shadow-orange-500/10 hover:shadow-xl hover:shadow-orange-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal delay-225">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#FE721D]/20 blur-lg pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-6 sm:inset-x-8 h-[2.5px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-10 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-orange-50/30 via-white to-white rounded-[10px] sm:rounded-[14px] p-2.5 xs:p-4 sm:p-7 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="text-2xl xs:text-3xl sm:text-5xl font-black text-[#FE721D] tracking-tight">140+</div>
-                <div className="text-[9px] xs:text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-tight xs:tracking-wider sm:tracking-widest mt-1 sm:mt-2 leading-tight">Projects &amp; Milestones</div>
-                <p className="text-[8px] xs:text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 font-medium leading-tight">Academic &amp; Commercial</p>
-              </div>
-            </div>
-
-            {/* Metric 3 */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#20B5D6] via-teal-400/40 to-slate-200/60 shadow-md shadow-cyan-500/10 hover:shadow-xl hover:shadow-cyan-500/25 hover:-translate-y-1 scroll-box-lift conic-beam-ring overflow-clip scroll-reveal-right delay-300">
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-28 h-10 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-6 sm:inset-x-8 h-[2.5px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-10 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/30 via-white to-white rounded-[10px] sm:rounded-[14px] p-2.5 xs:p-4 sm:p-7 text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="text-2xl xs:text-3xl sm:text-5xl font-black text-[#20B5D6] tracking-tight">99%</div>
-                <div className="text-[9px] xs:text-[10px] sm:text-xs font-bold text-slate-500 uppercase tracking-tight xs:tracking-wider sm:tracking-widest mt-1 sm:mt-2 leading-tight">Verified Proof &amp; Reliability</div>
-                <p className="text-[8px] xs:text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 font-medium leading-tight">Deterministic Contracts</p>
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* System Architecture Bar */}
           <div className="pt-8 sm:pt-10 max-w-[1720px] mx-auto scroll-reveal" id="workstreams">
-            {/* 7-Step Grid Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4 relative z-10">
-              {/* Step 1 */}
-              <Link
-                to="/app/workstreams"
-                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-75"
-              >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-                <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-                <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 scroll-box-lift">
-                    <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#20B5D6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                    </svg>
-                  </div>
-                  <div className="space-y-0.5 sm:space-y-1 text-center w-full">
-                    <h3 className="font-black text-xs sm:text-sm md:text-base text-slate-900 group-hover/step:text-[#20B5D6] transition-colors">
-                      Workstreams
-                    </h3>
-                    <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight">
-                      Strategic Direction
-                    </p>
-                  </div>
-                </div>
-              </Link>
-
-              {/* Step 2 */}
-              <Link
-                to="/app/goals"
-                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-150"
-              >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-                <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-                <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#FE721D] group-hover/step:shadow-orange-500/20 scroll-box-lift">
-                    <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#FE721D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <circle cx="12" cy="12" r="9" strokeWidth={2} />
-                      <circle cx="12" cy="12" r="4" strokeWidth={2} />
-                    </svg>
-                  </div>
-                  <div className="space-y-0.5 sm:space-y-1 text-center w-full">
-                    <h3 className="font-black text-xs sm:text-sm md:text-base text-slate-900 group-hover/step:text-[#FE721D] transition-colors">
-                      Goals
-                    </h3>
-                    <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight">
-                      Target Objectives
-                    </p>
-                  </div>
-                </div>
-              </Link>
-
-              {/* Step 3 */}
-              <Link
-                to="/app/projects"
-                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-225"
-              >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-                <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-                <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 scroll-box-lift">
-                    <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#20B5D6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                    </svg>
-                  </div>
-                  <div className="space-y-0.5 sm:space-y-1 text-center w-full">
-                    <h3 className="font-black text-xs sm:text-sm md:text-base text-slate-900 group-hover/step:text-[#20B5D6] transition-colors">
-                      Projects
-                    </h3>
-                    <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight">
-                      Project Modules
-                    </p>
-                  </div>
-                </div>
-              </Link>
-
-              {/* Step 4 */}
-              <Link
-                to="/app/tasks"
-                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-300"
-              >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-                <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-                <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#FE721D] group-hover/step:shadow-orange-500/20 scroll-box-lift">
-                    <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#FE721D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  </div>
-                  <div className="space-y-0.5 sm:space-y-1 text-center w-full">
-                    <h3 className="font-black text-xs sm:text-sm md:text-base text-slate-900 group-hover/step:text-[#FE721D] transition-colors">
-                      Tasks
-                    </h3>
-                    <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight">
-                      Capacity Tasks
-                    </p>
-                  </div>
-                </div>
-              </Link>
-
-              {/* Step 5 */}
-              <Link
-                to="/app/evidence"
-                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-375"
-              >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-                <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-                <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 scroll-box-lift">
-                    <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#20B5D6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                  </div>
-                  <div className="space-y-0.5 sm:space-y-1 text-center w-full">
-                    <h3 className="font-black text-xs sm:text-sm md:text-base text-slate-900 group-hover/step:text-[#20B5D6] transition-colors">
-                      Evidence
-                    </h3>
-                    <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight">
-                      Proof Vault
-                    </p>
-                  </div>
-                </div>
-              </Link>
-
-              {/* Step 6 */}
-              <Link
-                to="/app/reviews"
-                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-orange-500/20 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-450"
-              >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#FE721D]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-                <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#FE721D] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-                <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 border border-orange-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#FE721D] group-hover/step:shadow-orange-500/20 scroll-box-lift">
-                    <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#FE721D]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                  </div>
-                  <div className="space-y-0.5 sm:space-y-1 text-center w-full">
-                    <h3 className="font-black text-xs sm:text-sm md:text-base text-slate-900 group-hover/step:text-[#FE721D] transition-colors">
-                      Reflect
-                    </h3>
-                    <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight">
-                      System Reflection
-                    </p>
-                  </div>
-                </div>
-              </Link>
-
-              {/* Step 7 */}
-              <Link
-                to="/app/career"
-                data-spotlight="true" className="relative group/step p-[2px] rounded-2xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-cyan-400/40 to-slate-200/60 shadow-sm hover:shadow-xl hover:shadow-cyan-500/20 hover:-translate-y-1.5 scroll-box-lift overflow-clip col-span-2 sm:col-span-1 lg:col-span-1 scroll-reveal delay-500"
-              >
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/15 blur-lg pointer-events-none group-hover/step:opacity-95 transition-opacity duration-300" />
-                <div className="absolute top-0 inset-x-1.5 h-[2px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-                <div className="relative w-full h-full bg-white rounded-[14px] p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-50 border border-cyan-200 shadow-md flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 group-hover/step:scale-110 group-hover/step:border-[#20B5D6] group-hover/step:shadow-cyan-500/20 scroll-box-lift">
-                    <svg className="w-6 h-6 sm:w-7 sm:h-7 text-[#20B5D6]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                    </svg>
-                  </div>
-                  <div className="space-y-0.5 sm:space-y-1 text-center w-full">
-                    <h3 className="font-black text-xs sm:text-sm md:text-base text-slate-900 group-hover/step:text-[#20B5D6] transition-colors">
-                      Career
-                    </h3>
-                    <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight">
-                      Verified Trajectory
-                    </p>
-                  </div>
-                </div>
-              </Link>
+              {[
+                {
+                  to: '/app/workstreams',
+                  title: 'Workstreams',
+                  sub: 'Strategic Direction',
+                  accent: 'cyan',
+                  delay: 'delay-75',
+                  spanClass: '',
+                  iconPath: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7',
+                  circleOnly: false,
+                },
+                {
+                  to: '/app/goals',
+                  title: 'Goals',
+                  sub: 'Target Objectives',
+                  accent: 'orange',
+                  delay: 'delay-150',
+                  spanClass: '',
+                  iconPath: '',
+                  circleOnly: true,
+                },
+                {
+                  to: '/app/projects',
+                  title: 'Projects',
+                  sub: 'Project Modules',
+                  accent: 'cyan',
+                  delay: 'delay-225',
+                  spanClass: '',
+                  iconPath: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10',
+                  circleOnly: false,
+                },
+                {
+                  to: '/app/tasks',
+                  title: 'Tasks',
+                  sub: 'Capacity Tasks',
+                  accent: 'orange',
+                  delay: 'delay-300',
+                  spanClass: '',
+                  iconPath: 'M13 10V3L4 14h7v7l9-11h-7z',
+                  circleOnly: false,
+                },
+                {
+                  to: '/app/evidence',
+                  title: 'Evidence',
+                  sub: 'Proof Vault',
+                  accent: 'cyan',
+                  delay: 'delay-375',
+                  spanClass: '',
+                  iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+                  circleOnly: false,
+                },
+                {
+                  to: '/app/reviews',
+                  title: 'Reflect',
+                  sub: 'System Reflection',
+                  accent: 'orange',
+                  delay: 'delay-450',
+                  spanClass: '',
+                  iconPath: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+                  circleOnly: false,
+                },
+                {
+                  to: '/app/career',
+                  title: 'Career',
+                  sub: 'Verified Trajectory',
+                  accent: 'cyan',
+                  delay: 'delay-500',
+                  spanClass: 'col-span-2 sm:col-span-1',
+                  iconPath: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
+                  circleOnly: false,
+                },
+              ].map((step) => {
+                const isOrange = step.accent === 'orange';
+                return (
+                  <Link
+                    key={step.title}
+                    to={step.to}
+                    data-spotlight="true"
+                    className={`group/step bg-white rounded-2xl border border-slate-200/90 ${
+                      isOrange ? 'hover:border-[#FE721D]/55' : 'hover:border-[#20B5D6]/55'
+                    } p-3.5 xs:p-4 sm:p-5 text-center flex flex-col items-center justify-between min-h-[148px] sm:min-h-[160px] shadow-[0_10px_24px_-14px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-surface-transition transition-[border-color,box-shadow,transform] duration-200 ${step.spanClass} scroll-reveal ${step.delay}`}
+                  >
+                    <div
+                      className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border flex items-center justify-center mx-auto mb-2 p-2.5 sm:p-3 transition-transform duration-200 group-hover/step:scale-105 ${
+                        isOrange
+                          ? 'bg-orange-50/80 border-orange-200/90 text-[#FE721D]'
+                          : 'bg-cyan-50/80 border-cyan-200/90 text-[#0284C7]'
+                      }`}
+                    >
+                      <svg className="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        {step.circleOnly ? (
+                          <>
+                            <circle cx="12" cy="12" r="9" strokeWidth={2} />
+                            <circle cx="12" cy="12" r="4" strokeWidth={2} />
+                          </>
+                        ) : (
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={step.iconPath} />
+                        )}
+                      </svg>
+                    </div>
+                    <div className="space-y-0.5 sm:space-y-1 text-center w-full">
+                      <h3
+                        className={`font-black text-xs sm:text-sm md:text-base text-slate-900 transition-colors ${
+                          isOrange ? 'group-hover/step:text-[#FE721D]' : 'group-hover/step:text-[#0284C7]'
+                        }`}
+                      >
+                        {step.title}
+                      </h3>
+                      <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 leading-tight">{step.sub}</p>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -422,114 +364,81 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 xs:gap-3.5 sm:gap-5 relative z-10">
-            {/* Academic */}
-            <div className="relative p-3.5 xs:p-4 sm:p-5 md:p-6 bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-2xl space-y-2 sm:space-y-3 shadow-xl shadow-blue-500/25 scroll-surface-transition hover:scale-105 hover:shadow-2xl hover:shadow-blue-500/40 group/item overflow-clip flex flex-col items-center justify-between min-h-[145px] xs:min-h-[160px] sm:min-h-[180px] text-center scroll-reveal delay-75">
-              <div className="absolute top-0 inset-x-2 h-[1.5px] sm:h-[2px] bg-gradient-to-r from-transparent via-white/80 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-              <div className="w-9 h-9 xs:w-10 xs:h-10 sm:w-12 sm:h-12 rounded-xl xs:rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto shadow-inner group-hover/item:scale-110 transition-transform duration-300 shrink-0">
-                <svg className="w-5 h-5 xs:w-5.5 xs:h-5.5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                </svg>
+            {[
+              {
+                title: 'Academic',
+                sub: 'Coursework & Research',
+                delay: 'delay-75',
+                iconBg: 'bg-blue-50 border-blue-200 text-blue-600',
+                hoverBorder: 'hover:border-blue-300',
+                paths: [
+                  'M12 14l9-5-9-5-9 5 9 5z',
+                  'M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z',
+                ],
+              },
+              {
+                title: 'Engineering',
+                sub: 'Software & Architecture',
+                delay: 'delay-150',
+                iconBg: 'bg-indigo-50 border-indigo-200 text-indigo-600',
+                hoverBorder: 'hover:border-indigo-300',
+                paths: ['M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4'],
+              },
+              {
+                title: 'Skill Gain',
+                sub: 'Verified Capabilities',
+                delay: 'delay-225',
+                iconBg: 'bg-purple-50 border-purple-200 text-purple-600',
+                hoverBorder: 'hover:border-purple-300',
+                paths: ['M13 10V3L4 14h7v7l9-11h-7z'],
+              },
+              {
+                title: 'Evidence',
+                sub: 'Proof of Output',
+                delay: 'delay-300',
+                iconBg: 'bg-emerald-50 border-emerald-200 text-emerald-600',
+                hoverBorder: 'hover:border-emerald-300',
+                paths: ['M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z'],
+              },
+              {
+                title: 'Portfolio',
+                sub: 'Tangible Artifacts',
+                delay: 'delay-375',
+                iconBg: 'bg-cyan-50 border-cyan-200 text-[#0284C7]',
+                hoverBorder: 'hover:border-cyan-300',
+                paths: ['M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10'],
+              },
+              {
+                title: 'Career Value',
+                sub: 'Opportunity Pipeline',
+                delay: 'delay-450',
+                iconBg: 'bg-orange-50 border-orange-200 text-[#FE721D]',
+                hoverBorder: 'hover:border-orange-300',
+                paths: ['M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'],
+              },
+            ].map((outcome) => (
+              <div
+                key={outcome.title}
+                data-spotlight="true"
+                className={`group/item rounded-2xl bg-white border border-slate-200/90 ${outcome.hoverBorder} p-3.5 xs:p-4 sm:p-5 md:p-6 space-y-2 sm:space-y-3 shadow-[0_10px_24px_-14px_rgba(15,23,42,0.08)] scroll-surface-transition hover:-translate-y-1 transition-[border-color,box-shadow,transform] duration-200 flex flex-col items-center justify-between min-h-[145px] xs:min-h-[160px] sm:min-h-[180px] text-center scroll-reveal ${outcome.delay}`}
+              >
+                <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl border ${outcome.iconBg} flex items-center justify-center mx-auto group-hover/item:scale-105 transition-transform duration-200 shrink-0`}>
+                  <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    {outcome.paths.map((d) => (
+                      <path key={d} strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d={d} />
+                    ))}
+                  </svg>
+                </div>
+                <div className="space-y-0.5 sm:space-y-1 w-full min-w-0">
+                  <span className="text-xs xs:text-sm sm:text-base md:text-lg font-black text-slate-900 block tracking-tight break-words max-w-full">
+                    {outcome.title}
+                  </span>
+                  <p className="text-[10px] xs:text-[11px] sm:text-xs md:text-sm text-slate-500 font-medium leading-snug break-words max-w-full">
+                    {outcome.sub}
+                  </p>
+                </div>
               </div>
-              <div className="space-y-0.5 sm:space-y-1 w-full min-w-0">
-                <span className="text-xs xs:text-sm sm:text-base md:text-lg font-black block tracking-tight break-words max-w-full">
-                  Academic
-                </span>
-                <p className="text-[10px] xs:text-[11px] sm:text-xs md:text-sm text-blue-100 font-medium leading-snug break-words max-w-full">
-                  Coursework &amp; Research
-                </p>
-              </div>
-            </div>
-
-            {/* Engineering */}
-            <div className="relative p-3.5 xs:p-4 sm:p-5 md:p-6 bg-gradient-to-br from-purple-600 to-indigo-800 text-white rounded-2xl space-y-2 sm:space-y-3 shadow-xl shadow-purple-500/25 scroll-surface-transition hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/40 group/item overflow-clip flex flex-col items-center justify-between min-h-[145px] xs:min-h-[160px] sm:min-h-[180px] text-center scroll-reveal delay-150">
-              <div className="absolute top-0 inset-x-2 h-[1.5px] sm:h-[2px] bg-gradient-to-r from-transparent via-white/80 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-              <div className="w-9 h-9 xs:w-10 xs:h-10 sm:w-12 sm:h-12 rounded-xl xs:rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto shadow-inner group-hover/item:scale-110 transition-transform duration-300 shrink-0">
-                <svg className="w-5 h-5 xs:w-5.5 xs:h-5.5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                </svg>
-              </div>
-              <div className="space-y-0.5 sm:space-y-1 w-full min-w-0">
-                <span className="text-xs xs:text-sm sm:text-base md:text-lg font-black block tracking-tight break-words max-w-full">
-                  Engineering
-                </span>
-                <p className="text-[10px] xs:text-[11px] sm:text-xs md:text-sm text-purple-100 font-medium leading-snug break-words max-w-full">
-                  Software &amp; Architecture
-                </p>
-              </div>
-            </div>
-
-            {/* Skill Gain */}
-            <div className="relative p-3.5 xs:p-4 sm:p-5 md:p-6 bg-gradient-to-br from-violet-600 to-fuchsia-700 text-white rounded-2xl space-y-2 sm:space-y-3 shadow-xl shadow-violet-500/25 scroll-surface-transition hover:scale-105 hover:shadow-2xl hover:shadow-violet-500/40 group/item overflow-clip flex flex-col items-center justify-between min-h-[145px] xs:min-h-[160px] sm:min-h-[180px] text-center scroll-reveal delay-225">
-              <div className="absolute top-0 inset-x-2 h-[1.5px] sm:h-[2px] bg-gradient-to-r from-transparent via-white/80 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-              <div className="w-9 h-9 xs:w-10 xs:h-10 sm:w-12 sm:h-12 rounded-xl xs:rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto shadow-inner group-hover/item:scale-110 transition-transform duration-300 shrink-0">
-                <svg className="w-5 h-5 xs:w-5.5 xs:h-5.5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <div className="space-y-0.5 sm:space-y-1 w-full min-w-0">
-                <span className="text-xs xs:text-sm sm:text-base md:text-lg font-black block tracking-tight break-words max-w-full">
-                  Skill Gain
-                </span>
-                <p className="text-[10px] xs:text-[11px] sm:text-xs md:text-sm text-violet-100 font-medium leading-snug break-words max-w-full">
-                  Verified Capabilities
-                </p>
-              </div>
-            </div>
-
-            {/* Evidence */}
-            <div className="relative p-3.5 xs:p-4 sm:p-5 md:p-6 bg-gradient-to-br from-emerald-600 to-teal-700 text-white rounded-2xl space-y-2 sm:space-y-3 shadow-xl shadow-emerald-500/25 scroll-surface-transition hover:scale-105 hover:shadow-2xl hover:shadow-emerald-500/40 group/item overflow-clip flex flex-col items-center justify-between min-h-[145px] xs:min-h-[160px] sm:min-h-[180px] text-center scroll-reveal delay-300">
-              <div className="absolute top-0 inset-x-2 h-[1.5px] sm:h-[2px] bg-gradient-to-r from-transparent via-white/80 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-              <div className="w-9 h-9 xs:w-10 xs:h-10 sm:w-12 sm:h-12 rounded-xl xs:rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto shadow-inner group-hover/item:scale-110 transition-transform duration-300 shrink-0">
-                <svg className="w-5 h-5 xs:w-5.5 xs:h-5.5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-              </div>
-              <div className="space-y-0.5 sm:space-y-1 w-full min-w-0">
-                <span className="text-xs xs:text-sm sm:text-base md:text-lg font-black block tracking-tight break-words max-w-full">
-                  Evidence
-                </span>
-                <p className="text-[10px] xs:text-[11px] sm:text-xs md:text-sm text-emerald-100 font-medium leading-snug break-words max-w-full">
-                  Proof of Output
-                </p>
-              </div>
-            </div>
-
-            {/* Portfolio */}
-            <div className="relative p-3.5 xs:p-4 sm:p-5 md:p-6 bg-gradient-to-br from-cyan-600 to-sky-700 text-white rounded-2xl space-y-2 sm:space-y-3 shadow-xl shadow-cyan-500/25 scroll-surface-transition hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/40 group/item overflow-clip flex flex-col items-center justify-between min-h-[145px] xs:min-h-[160px] sm:min-h-[180px] text-center scroll-reveal delay-375">
-              <div className="absolute top-0 inset-x-2 h-[1.5px] sm:h-[2px] bg-gradient-to-r from-transparent via-white/80 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-              <div className="w-9 h-9 xs:w-10 xs:h-10 sm:w-12 sm:h-12 rounded-xl xs:rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto shadow-inner group-hover/item:scale-110 transition-transform duration-300 shrink-0">
-                <svg className="w-5 h-5 xs:w-5.5 xs:h-5.5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                </svg>
-              </div>
-              <div className="space-y-0.5 sm:space-y-1 w-full min-w-0">
-                <span className="text-xs xs:text-sm sm:text-base md:text-lg font-black block tracking-tight break-words max-w-full">
-                  Portfolio
-                </span>
-                <p className="text-[10px] xs:text-[11px] sm:text-xs md:text-sm text-cyan-100 font-medium leading-snug break-words max-w-full">
-                  Tangible Artifacts
-                </p>
-              </div>
-            </div>
-
-            {/* Career Value */}
-            <div className="relative p-3.5 xs:p-4 sm:p-5 md:p-6 bg-gradient-to-br from-amber-600 to-orange-700 text-white rounded-2xl space-y-2 sm:space-y-3 shadow-xl shadow-amber-500/25 scroll-surface-transition hover:scale-105 hover:shadow-2xl hover:shadow-amber-500/40 group/item overflow-clip flex flex-col items-center justify-between min-h-[145px] xs:min-h-[160px] sm:min-h-[180px] text-center scroll-reveal delay-450">
-              <div className="absolute top-0 inset-x-2 h-[1.5px] sm:h-[2px] bg-gradient-to-r from-transparent via-white/80 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-              <div className="w-9 h-9 xs:w-10 xs:h-10 sm:w-12 sm:h-12 rounded-xl xs:rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto shadow-inner group-hover/item:scale-110 transition-transform duration-300 shrink-0">
-                <svg className="w-5 h-5 xs:w-5.5 xs:h-5.5 sm:w-6 sm:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                </svg>
-              </div>
-              <div className="space-y-0.5 sm:space-y-1 w-full min-w-0">
-                <span className="text-xs xs:text-sm sm:text-base md:text-lg font-black block tracking-tight break-words max-w-full">
-                  Career Value
-                </span>
-                <p className="text-[10px] xs:text-[11px] sm:text-xs md:text-sm text-amber-100 font-medium leading-snug break-words max-w-full">
-                  Opportunity Pipeline
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -554,118 +463,100 @@ export const HomePage: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             {/* Deterministic Next Best Action Card */}
-            <div data-spotlight="true" className="relative bg-gradient-to-br from-cyan-50/70 via-sky-50/50 to-blue-50/60 rounded-3xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 overflow-clip group scroll-reveal-left delay-100">
-              {/* Ambient Background Glow */}
-              <div className="absolute -top-24 -right-24 w-64 h-64 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-
-              <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-cyan-200/80">
-                <h3 className="text-lg xs:text-xl sm:text-2xl font-black tracking-tight text-indigo-950 flex items-center gap-2.5 break-words">
-                  <span className="w-3 h-3 rounded-full bg-cyan-500 shadow-lg shadow-cyan-500/50 animate-pulse shrink-0" />
+            <div data-spotlight="true" className="relative bg-slate-50/85 border border-slate-200/90 hover:border-[#20B5D6]/50 rounded-2xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 transition-[border-color,box-shadow] duration-200 group scroll-reveal-left delay-100">
+              <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-slate-200/80">
+                <h3 className="text-lg xs:text-xl sm:text-2xl font-black tracking-tight text-slate-900 flex items-center gap-2.5 break-words">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#20B5D6] shrink-0" />
                   <span>Deterministic Next Best Action</span>
                 </h3>
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-900 bg-white/90 px-3.5 py-1.5 rounded-full border border-cyan-300 shadow-sm uppercase tracking-wider shrink-0">
-                  <span className="w-2 h-2 rounded-full bg-cyan-500 animate-ping" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-cyan-800 bg-cyan-50 px-3 py-1 rounded-md border border-cyan-200/90 uppercase tracking-wider shrink-0">
                   System Derived
                 </span>
               </div>
 
-              <p className="text-sm xs:text-base sm:text-lg text-slate-700 leading-relaxed font-semibold break-words">
+              <p className="text-sm xs:text-base sm:text-lg text-slate-600 leading-relaxed font-medium break-words">
                 Instead of guessing what to work on next, the system analyzes open priorities (P0/P1), unblocked task dependencies, and scheduled capacity to recommend your exact next engineering task.
               </p>
 
               {/* Inner Recommendation Box */}
-              <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-[#20B5D6] via-cyan-300/50 to-slate-200/60 shadow-xl shadow-cyan-500/15 hover:shadow-2xl hover:shadow-cyan-500/25 conic-beam-ring scroll-box-lift group/box">
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-[#20B5D6]/20 blur-lg pointer-events-none group-hover/box:opacity-95 transition-opacity duration-300" />
-                <div className="absolute top-0 inset-x-3 h-[2.5px] bg-gradient-to-r from-transparent via-[#20B5D6] to-transparent rounded-full shadow-[0_0_10px_rgba(32,181,214,0.7)] pointer-events-none laser-beam-sweep" />
-                <div className="relative w-full h-full bg-white rounded-[14px] p-4 xs:p-5 sm:p-6 space-y-3 sm:space-y-4 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest px-3 py-1 rounded-full shadow-md shadow-cyan-500/20">
-                      <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                      </svg>
-                      <span>EXAMPLE RECOMMENDATION</span>
-                    </div>
-                    <span className="bg-rose-100 text-rose-800 border border-rose-300/80 px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider">
+              <div className="bg-white rounded-2xl border border-[#20B5D6]/35 hover:border-[#20B5D6]/65 p-4 xs:p-5 sm:p-6 space-y-3 sm:space-y-4 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.08)] scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group/box">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center gap-1.5 bg-cyan-50 text-[#0284C7] border border-cyan-200 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
+                    <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <span>EXAMPLE RECOMMENDATION</span>
+                  </div>
+                  <span className="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider">
+                    P0 Critical
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <p className="font-black text-base xs:text-lg sm:text-xl text-slate-900 group-hover/box:text-[#0284C7] transition-colors break-words">
+                    KENENISA OS Planning Engine Pull Request
+                  </p>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-slate-700 bg-slate-50 border border-slate-200 px-2.5 py-1 rounded-lg">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#20B5D6] shrink-0" />
+                      Engineering OS
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-lg">
+                      <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0" />
                       P0 Critical
                     </span>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="font-black text-base xs:text-lg sm:text-xl text-indigo-950 group-hover/box:text-cyan-700 transition-colors break-words">
-                      KENENISA OS Planning Engine Pull Request
-                    </p>
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-cyan-900 bg-cyan-50 border border-cyan-200/90 px-2.5 py-1 rounded-lg">
-                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-600 shrink-0" />
-                        Engineering OS
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-rose-900 bg-rose-50 border border-rose-200/90 px-2.5 py-1 rounded-lg">
-                        <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0" />
-                        P0 Critical
-                      </span>
-                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* AI Advisory Layer Card */}
-            <div data-spotlight="true" className="relative bg-gradient-to-br from-purple-50/70 via-fuchsia-50/50 to-indigo-50/60 rounded-3xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 overflow-clip group scroll-reveal-right delay-200">
-              {/* Ambient Background Glow */}
-              <div className="absolute -top-24 -right-24 w-64 h-64 bg-purple-400/15 rounded-full blur-3xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-
-              <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-purple-200/80">
-                <h3 className="text-lg xs:text-xl sm:text-2xl font-black tracking-tight text-indigo-950 flex items-center gap-2.5 break-words">
-                  <span className="w-3 h-3 rounded-full bg-purple-500 shadow-lg shadow-purple-500/50 animate-pulse shrink-0" />
+            <div data-spotlight="true" className="relative bg-white border border-[#20B5D6]/35 hover:border-[#20B5D6]/65 rounded-2xl p-4 xs:p-6 sm:p-8 space-y-4 sm:space-y-6 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] transition-[border-color,box-shadow] duration-200 group scroll-reveal-right delay-200">
+              <div className="flex flex-wrap justify-between items-center gap-3 pb-4 border-b border-slate-100">
+                <h3 className="text-lg xs:text-xl sm:text-2xl font-black tracking-tight text-slate-900 flex items-center gap-2.5 break-words">
+                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 shrink-0" />
                   <span>AI Advisory Layer</span>
                 </h3>
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-purple-900 bg-white/90 px-3.5 py-1.5 rounded-full border border-purple-300 shadow-sm uppercase tracking-wider shrink-0">
-                  <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-md border border-indigo-200/90 uppercase tracking-wider shrink-0">
                   AI Advisory
                 </span>
               </div>
 
-              <p className="text-sm xs:text-base sm:text-lg text-slate-700 leading-relaxed font-semibold break-words">
+              <p className="text-sm xs:text-base sm:text-lg text-slate-600 leading-relaxed font-medium break-words">
                 Intelligence Core acts as an advisory mentor over your system state. It analyzes work structure, identifies blockers, and provides actionable recommendations while keeping human decision-making authoritative.
               </p>
 
               {/* Inner Advisory Context Box */}
-              <div className="relative p-[2px] rounded-2xl bg-gradient-to-b from-purple-500 via-fuchsia-300/50 to-slate-200/60 shadow-xl shadow-purple-500/15 hover:shadow-2xl hover:shadow-purple-500/25 conic-beam-ring scroll-box-lift group/box">
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-3/4 h-8 bg-purple-500/20 blur-lg pointer-events-none group-hover/box:opacity-95 transition-opacity duration-300" />
-                <div className="absolute top-0 inset-x-3 h-[2.5px] bg-gradient-to-r from-transparent via-purple-500 to-transparent rounded-full shadow-[0_0_10px_rgba(168,85,247,0.7)] pointer-events-none laser-beam-sweep" />
-                <div className="relative w-full h-full bg-white rounded-[14px] p-4 xs:p-5 sm:p-6 space-y-3 sm:space-y-4 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 text-white text-[10px] sm:text-[11px] font-black uppercase tracking-wider sm:tracking-widest px-3 py-1 rounded-full shadow-md shadow-purple-500/20">
-                      <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-                      </svg>
-                      <span>AI ADVISORY CONTEXT</span>
-                    </div>
-                    <span className="bg-amber-100 text-amber-900 border border-amber-300/80 px-2.5 py-0.5 rounded-md text-xs font-extrabold uppercase tracking-wider">
-                      Action Required
-                    </span>
+              <div className="bg-slate-50/70 rounded-2xl border border-slate-200/90 hover:border-indigo-300/80 p-4 xs:p-5 sm:p-6 space-y-3 sm:space-y-4 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group/box">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
+                    <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    <span>AI ADVISORY CONTEXT</span>
                   </div>
+                  <span className="bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider">
+                    Action Required
+                  </span>
+                </div>
 
-                  <div className="space-y-2">
-                    <p className="text-indigo-950 font-bold text-sm xs:text-base sm:text-lg leading-relaxed break-words">
-                      "3 tasks in <span className="underline decoration-purple-400 decoration-2 underline-offset-2 font-black text-purple-950">'Engineering'</span> are blocked by pending PR review. Resolving these dependencies will unblock 2 upcoming milestones."
-                    </p>
-                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                      <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-purple-900 bg-purple-50 border border-purple-200/90 px-2.5 py-1 rounded-lg">
-                        <span className="w-1.5 h-1.5 rounded-full bg-purple-600 shrink-0" />
-                        Engineering
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200/90 px-2.5 py-1 rounded-lg">
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" />
-                        3 Pending PRs
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200/90 px-2.5 py-1 rounded-lg">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
-                        Unlocks 2 Milestones
-                      </span>
-                    </div>
+                <div className="space-y-2">
+                  <p className="text-slate-900 font-semibold text-sm xs:text-base sm:text-lg leading-relaxed break-words">
+                    "3 tasks in <span className="underline decoration-indigo-400 decoration-2 underline-offset-2 font-bold text-slate-900">'Engineering'</span> are blocked by pending PR review. Resolving these dependencies will unblock 2 upcoming milestones."
+                  </p>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                    <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-slate-700 bg-white border border-slate-200 px-2.5 py-1 rounded-lg">
+                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+                      Engineering
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" />
+                      3 Pending PRs
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
+                      Unlocks 2 Milestones
+                    </span>
                   </div>
                 </div>
               </div>
@@ -687,117 +578,81 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {/* Card 1: Students */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-purple-500 via-indigo-400/50 to-slate-200/60 shadow-lg shadow-purple-500/10 hover:shadow-2xl hover:shadow-purple-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-100">
-              {/* Top Volumetric Glow Orb */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-purple-500/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              {/* Top Luminous Laser Beam */}
-              <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
+            {[
+              {
+                index: '01',
+                title: 'Students',
+                description: 'Organize university coursework, engineering projects, skill learning, and academic portfolio evidence.',
+                delay: 'delay-100',
+                accentBorder: 'hover:border-indigo-300',
+                badgeColor: 'bg-indigo-50 border-indigo-200 text-indigo-700',
+                iconBox: 'bg-indigo-50 border-indigo-200 text-indigo-600',
+                icon: (
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.85} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  </svg>
+                ),
+              },
+              {
+                index: '02',
+                title: 'Engineers',
+                description: 'Connect code repositories, architecture deliverables, pull requests, and verified technical skills.',
+                delay: 'delay-200',
+                accentBorder: 'hover:border-[#20B5D6]/55',
+                badgeColor: 'bg-cyan-50 border-cyan-200 text-[#0284C7]',
+                iconBox: 'bg-cyan-50 border-cyan-200 text-[#0284C7]',
+                icon: <ZapIcon className="w-6 h-6" />,
+              },
+              {
+                index: '03',
+                title: 'Builders',
+                description: 'Turn product ideas into structured workstreams, goals, milestones, and shipping schedules.',
+                delay: 'delay-300',
+                accentBorder: 'hover:border-blue-300',
+                badgeColor: 'bg-blue-50 border-blue-200 text-blue-700',
+                iconBox: 'bg-blue-50 border-blue-200 text-blue-600',
+                icon: (
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.85} d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+                  </svg>
+                ),
+              },
+              {
+                index: '04',
+                title: 'Career Growth',
+                description: 'Track target roles, interview preparation, portfolio evidence, and skill-to-opportunity mapping.',
+                delay: 'delay-400',
+                accentBorder: 'hover:border-[#FE721D]/55',
+                badgeColor: 'bg-orange-50 border-orange-200 text-[#FE721D]',
+                iconBox: 'bg-orange-50 border-orange-200 text-[#FE721D]',
+                icon: (
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.85} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                ),
+              },
+            ].map((audience) => (
+              <div
+                key={audience.index}
+                data-spotlight="true"
+                className={`group rounded-2xl bg-white border border-slate-200/90 ${audience.accentBorder} p-5 sm:p-6 md:p-8 flex flex-col items-center text-center space-y-3 sm:space-y-4 shadow-[0_10px_28px_-14px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-surface-transition transition-[border-color,box-shadow,transform] duration-200 scroll-reveal ${audience.delay}`}
+              >
+                <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-[10px] font-mono font-bold uppercase tracking-widest ${audience.badgeColor}`}>
+                  {audience.index} · {audience.title}
+                </span>
 
-              {/* Inner Card Surface */}
-              <div className="relative h-full w-full bg-gradient-to-b from-purple-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 flex flex-col items-center text-center space-y-3 sm:space-y-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                {/* Technical Index Pill */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-100/70 border border-purple-200 text-[10px] font-mono font-bold text-purple-700 uppercase tracking-widest">
-                  <span className="w-1.5 h-1.5 rounded-full bg-purple-600 animate-pulse" />
-                  <span>AUDIENCE // 01</span>
-                </div>
-
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-black text-xl sm:text-2xl shadow-inner group-hover:scale-110 transition-transform">
-                  🎓
-                </div>
-
-                <div className="space-y-1.5 sm:space-y-2">
-                  <h3 className="text-xl xs:text-2xl font-black text-purple-950 break-words">Students</h3>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-semibold break-words">
-                    Organize university coursework, engineering projects, skill learning, and academic portfolio evidence.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2: Engineers */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-200">
-              {/* Top Volumetric Glow Orb */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:bg-[#20B5D6]/40 transition-opacity duration-500" />
-              {/* Top Luminous Laser Beam */}
-              <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              {/* Inner Card Surface */}
-              <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 flex flex-col items-center text-center space-y-3 sm:space-y-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                {/* Technical Index Pill */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-100/70 border border-cyan-200 text-[10px] font-mono font-bold text-cyan-800 uppercase tracking-widest">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#20B5D6] animate-pulse" />
-                  <span>AUDIENCE // 02</span>
-                </div>
-
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-cyan-100 text-cyan-700 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
-                  <ZapIcon className="w-6 h-6 sm:w-7 sm:h-7 text-cyan-600" />
-                </div>
-
-                <div className="space-y-1.5 sm:space-y-2">
-                  <h3 className="text-xl xs:text-2xl font-black text-cyan-950 break-words">Engineers</h3>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-semibold break-words">
-                    Connect code repositories, architecture deliverables, pull requests, and verified technical skills.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 3: Builders */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-600 via-indigo-400/50 to-slate-200/60 shadow-lg shadow-blue-500/10 hover:shadow-2xl hover:shadow-blue-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-300">
-              {/* Top Volumetric Glow Orb */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-blue-500/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              {/* Top Luminous Laser Beam */}
-              <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              {/* Inner Card Surface */}
-              <div className="relative h-full w-full bg-gradient-to-b from-blue-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 flex flex-col items-center text-center space-y-3 sm:space-y-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                {/* Technical Index Pill */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-100/70 border border-blue-200 text-[10px] font-mono font-bold text-blue-800 uppercase tracking-widest">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
-                  <span>AUDIENCE // 03</span>
-                </div>
-
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-black text-xl sm:text-2xl shadow-inner group-hover:scale-110 transition-transform">
-                  🛠️
+                <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border ${audience.iconBox} flex items-center justify-center group-hover:scale-105 transition-transform`}>
+                  {audience.icon}
                 </div>
 
                 <div className="space-y-1.5 sm:space-y-2">
-                  <h3 className="text-xl xs:text-2xl font-black text-blue-950 break-words">Builders</h3>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-semibold break-words">
-                    Turn product ideas into structured workstreams, goals, milestones, and shipping schedules.
+                  <h3 className="text-xl xs:text-2xl font-black text-slate-900 break-words">{audience.title}</h3>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-medium break-words">
+                    {audience.description}
                   </p>
                 </div>
               </div>
-            </div>
-
-            {/* Card 4: Career Growth */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-amber-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-2 scroll-surface-transition overflow-clip scroll-reveal delay-400">
-              {/* Top Volumetric Glow Orb */}
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:bg-[#FE721D]/40 transition-opacity duration-500" />
-              {/* Top Luminous Laser Beam */}
-              <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              {/* Inner Card Surface */}
-              <div className="relative h-full w-full bg-gradient-to-b from-orange-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 flex flex-col items-center text-center space-y-3 sm:space-y-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                {/* Technical Index Pill */}
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-100/70 border border-orange-200 text-[10px] font-mono font-bold text-orange-800 uppercase tracking-widest">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FE721D] animate-pulse" />
-                  <span>AUDIENCE // 04</span>
-                </div>
-
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-black text-xl sm:text-2xl shadow-inner group-hover:scale-110 transition-transform">
-                  🚀
-                </div>
-
-                <div className="space-y-1.5 sm:space-y-2">
-                  <h3 className="text-xl xs:text-2xl font-black text-amber-950 break-words">Career Growth</h3>
-                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-semibold break-words">
-                    Track target roles, interview preparation, portfolio evidence, and skill-to-opportunity mapping.
-                  </p>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>

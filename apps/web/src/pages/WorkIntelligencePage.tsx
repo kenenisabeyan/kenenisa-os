@@ -233,113 +233,74 @@ Recommend specific, high-leverage steps to unblock progress, sequence dependenci
         <>
           {/* Workload Concentration Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 stagger-children">
-            {/* Ready Work */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest">{'// READY WORK'}</span>
-                  <span className="w-2 h-2 rounded-full bg-blue-500 group-hover:scale-125 transition-transform" />
-                </div>
-                <p className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{readyCount}</p>
-                <div className="space-y-1.5">
-                  <div className="flex justify-between text-[11px] text-slate-500 font-semibold">
-                    <span>Share of Total</span>
-                    <span className="font-black text-slate-900">{Math.round((readyCount / totalTasks) * 100)}%</span>
+            {[
+              {
+                label: 'Ready Work',
+                count: readyCount,
+                subLabel: 'Share of Total',
+                countClass: 'text-slate-900',
+                labelClass: 'text-blue-600',
+                dotClass: 'bg-blue-500',
+                barClass: 'bg-gradient-to-r from-blue-500 to-cyan-500',
+                borderClass: 'border-slate-200/90 hover:border-blue-300',
+              },
+              {
+                label: 'In Progress',
+                count: inProgressCount,
+                subLabel: 'Active Execution',
+                countClass: 'text-slate-900',
+                labelClass: 'text-indigo-600',
+                dotClass: 'bg-indigo-500',
+                barClass: 'bg-gradient-to-r from-indigo-500 to-purple-500',
+                borderClass: 'border-slate-200/90 hover:border-indigo-300',
+              },
+              {
+                label: 'Blocked Work',
+                count: blockedCount,
+                subLabel: 'Blocked Ratio',
+                countClass: blockedCount > 0 ? 'text-rose-600' : 'text-slate-400',
+                labelClass: 'text-rose-600',
+                dotClass: blockedCount > 0 ? 'bg-rose-500 animate-pulse' : 'bg-slate-300',
+                barClass: 'bg-rose-500',
+                borderClass: blockedCount > 0 ? 'border-rose-200 hover:border-rose-300' : 'border-slate-200/90 hover:border-slate-300',
+              },
+              {
+                label: 'Completed',
+                count: doneCount,
+                subLabel: 'Completion Rate',
+                countClass: 'text-emerald-600',
+                labelClass: 'text-emerald-600',
+                dotClass: 'bg-emerald-500',
+                barClass: 'bg-gradient-to-r from-emerald-500 to-teal-500',
+                borderClass: 'border-slate-200/90 hover:border-emerald-300',
+              },
+            ].map((card) => {
+              const pct = Math.round((card.count / totalTasks) * 100);
+              return (
+                <div
+                  key={card.label}
+                  data-spotlight="true"
+                  className={`bg-white rounded-2xl border ${card.borderClass} p-4 sm:p-5 space-y-2.5 sm:space-y-3 shadow-2xs hover:shadow-md hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className={`text-[10px] font-mono font-bold uppercase tracking-widest ${card.labelClass}`}>{card.label}</span>
+                    <span className={`w-2 h-2 rounded-full ${card.dotClass}`} />
                   </div>
-                  <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                    <div
-                      className="bg-gradient-to-r from-blue-500 to-cyan-500 h-full rounded-full transition-gpu-bar"
-                      style={{ width: `${Math.round((readyCount / totalTasks) * 100)}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* In Progress */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-indigo-500 via-purple-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-indigo-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-purple-400 to-transparent rounded-full shadow-[0_0_8px_rgba(192,132,252,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">{'// IN PROGRESS'}</span>
-                  <span className="w-2 h-2 rounded-full bg-indigo-500 group-hover:scale-125 transition-transform" />
-                </div>
-                <p className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{inProgressCount}</p>
-                <div className="space-y-1.5">
-                  <div className="flex justify-between text-[11px] text-slate-500 font-semibold">
-                    <span>Active Execution</span>
-                    <span className="font-black text-slate-900">{Math.round((inProgressCount / totalTasks) * 100)}%</span>
-                  </div>
-                  <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                    <div
-                      className="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-gpu-bar"
-                      style={{ width: `${Math.round((inProgressCount / totalTasks) * 100)}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Blocked Work */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-rose-500 via-rose-300/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-rose-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-rose-500 to-transparent rounded-full shadow-[0_0_8px_rgba(244,63,94,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-rose-600 uppercase tracking-widest">{'// BLOCKED WORK'}</span>
-                  <span className={`w-2 h-2 rounded-full ${blockedCount > 0 ? 'bg-rose-500 animate-pulse' : 'bg-slate-300'}`} />
-                </div>
-                <p className={`text-2xl sm:text-3xl font-black tracking-tight ${blockedCount > 0 ? 'text-rose-600' : 'text-slate-400'}`}>
-                  {blockedCount}
-                </p>
-                <div className="space-y-1.5">
-                  <div className="flex justify-between text-[11px] text-slate-500 font-semibold">
-                    <span>Blocked Ratio</span>
-                    <span className={`font-black ${blockedCount > 0 ? 'text-rose-600' : 'text-slate-900'}`}>
-                      {Math.round((blockedCount / totalTasks) * 100)}%
-                    </span>
-                  </div>
-                  <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                    <div
-                      className="bg-rose-500 h-full rounded-full transition-gpu-bar"
-                      style={{ width: `${Math.round((blockedCount / totalTasks) * 100)}%` }}
-                    />
+                  <p className={`text-2xl sm:text-3xl font-black tracking-tight ${card.countClass}`}>{card.count}</p>
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between text-[11px] text-slate-500 font-semibold">
+                      <span>{card.subLabel}</span>
+                      <span className={`font-black ${card.label === 'Blocked Work' && blockedCount > 0 ? 'text-rose-600' : 'text-slate-900'}`}>
+                        {pct}%
+                      </span>
+                    </div>
+                    <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                      <div className={`${card.barClass} h-full rounded-full transition-gpu-bar`} style={{ width: `${pct}%` }} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-
-            {/* Completed */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-emerald-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent rounded-full shadow-[0_0_8px_rgba(52,211,153,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-4 sm:p-5 space-y-2.5 sm:space-y-3 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">{'// COMPLETED'}</span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform" />
-                </div>
-                <p className="text-2xl sm:text-3xl font-black text-emerald-600 tracking-tight">{doneCount}</p>
-                <div className="space-y-1.5">
-                  <div className="flex justify-between text-[11px] text-slate-500 font-semibold">
-                    <span>Completion Rate</span>
-                    <span className="font-black text-slate-900">{Math.round((doneCount / totalTasks) * 100)}%</span>
-                  </div>
-                  <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                    <div
-                      className="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full transition-gpu-bar"
-                      style={{ width: `${Math.round((doneCount / totalTasks) * 100)}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
 
           {/* Critical Bottlenecks & Blocker Chain */}

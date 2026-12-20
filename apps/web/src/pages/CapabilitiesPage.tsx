@@ -167,30 +167,85 @@ export const CapabilitiesPage: React.FC = () => {
           {/* ── INTERACTIVE SYSTEM ARCHITECTURE CAPABILITY MATRICES ── */}
           <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 xs:gap-3 sm:gap-4 max-w-5xl mx-auto text-center">
             {[
-              { id: 'execution', label: 'Execution Engine', code: 'MOD-01', color: 'from-blue-500 to-indigo-600', textColor: 'text-blue-700', bg: 'bg-blue-50/90 border-blue-200/90', icon: <ZapIcon className="w-5 h-5 text-white" /> },
-              { id: 'capacity', label: 'Capacity Planning', code: 'MOD-02', color: 'from-cyan-500 to-blue-600', textColor: 'text-cyan-700', bg: 'bg-cyan-50/90 border-cyan-200/90', icon: '⏱️' },
-              { id: undefined, label: 'Skill Development', code: 'MOD-03', color: 'from-indigo-500 to-purple-600', textColor: 'text-indigo-700', bg: 'bg-indigo-50/90 border-indigo-200/90', icon: '📘' },
-              { id: 'evidence', label: 'Evidence Vault', code: 'MOD-04', color: 'from-emerald-500 to-teal-600', textColor: 'text-emerald-700', bg: 'bg-emerald-50/90 border-emerald-200/90', icon: '🛡️' },
-              { id: undefined, label: 'Career Pipeline', code: 'MOD-05', color: 'from-amber-500 to-orange-600', textColor: 'text-amber-800', bg: 'bg-amber-50/90 border-amber-200/90', icon: '💼' },
-              { id: 'ai', label: 'AI Advisory', code: 'MOD-06', color: 'from-purple-500 to-pink-600', textColor: 'text-purple-700', bg: 'bg-purple-50/90 border-purple-200/90', icon: '🤖' },
+              { id: 'execution', label: 'Execution Engine', code: 'MOD-01', iconClass: 'bg-blue-50 border-blue-200 text-blue-600', hoverBorder: 'hover:border-blue-300', icon: <ZapIcon className="w-5 h-5" /> },
+              {
+                id: 'capacity',
+                label: 'Capacity Planning',
+                code: 'MOD-02',
+                iconClass: 'bg-cyan-50 border-cyan-200 text-[#0284C7]',
+                hoverBorder: 'hover:border-[#20B5D6]/55',
+                icon: (
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                ),
+              },
+              {
+                id: undefined,
+                label: 'Skill Development',
+                code: 'MOD-03',
+                iconClass: 'bg-indigo-50 border-indigo-200 text-indigo-600',
+                hoverBorder: 'hover:border-indigo-300',
+                icon: (
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                ),
+              },
+              {
+                id: 'evidence',
+                label: 'Evidence Vault',
+                code: 'MOD-04',
+                iconClass: 'bg-emerald-50 border-emerald-200 text-emerald-600',
+                hoverBorder: 'hover:border-emerald-300',
+                icon: (
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                ),
+              },
+              {
+                id: undefined,
+                label: 'Career Pipeline',
+                code: 'MOD-05',
+                iconClass: 'bg-orange-50 border-orange-200 text-[#FE721D]',
+                hoverBorder: 'hover:border-[#FE721D]/55',
+                icon: (
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                ),
+              },
+              {
+                id: 'ai',
+                label: 'AI Advisory',
+                code: 'MOD-06',
+                iconClass: 'bg-purple-50 border-purple-200 text-purple-600',
+                hoverBorder: 'hover:border-purple-300',
+                icon: (
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                ),
+              },
             ].map((item, idx) => (
               <div
                 key={idx}
                 id={item.id}
                 data-spotlight="true"
-                className={`relative rounded-2xl p-2.5 xs:p-3 sm:p-4 border-2 ${item.bg} shadow-sm hover:shadow-xl hover:-translate-y-1.5 scroll-surface-transition conic-beam-ring group cursor-pointer overflow-clip flex flex-col items-center justify-between text-center min-h-[140px] xs:min-h-[155px] sm:min-h-[165px] scroll-reveal delay-${(idx + 1) * 75}`}
+                className={`rounded-2xl p-2.5 xs:p-3 sm:p-4 bg-white border border-slate-200/90 ${item.hoverBorder} shadow-[0_10px_24px_-14px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-surface-transition transition-[border-color,box-shadow,transform] duration-200 group cursor-pointer flex flex-col items-center justify-between text-center min-h-[140px] xs:min-h-[155px] sm:min-h-[165px] scroll-reveal delay-${(idx + 1) * 75}`}
               >
                 <div className="w-full min-w-0 flex flex-col items-center">
-                  <div className={`w-9 h-9 xs:w-10 xs:h-10 rounded-xl bg-gradient-to-br ${item.color} text-white flex items-center justify-center font-bold text-sm xs:text-base shadow-md mb-1.5 group-hover:scale-110 transition-transform shrink-0`}>
+                  <div className={`w-9 h-9 xs:w-10 xs:h-10 rounded-xl border ${item.iconClass} flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform shrink-0`}>
                     {item.icon}
                   </div>
-                  <div className="text-[9px] xs:text-[10px] font-mono font-black tracking-wider text-slate-500 uppercase mb-0.5">{item.code}</div>
-                  <div className="text-[11px] xs:text-xs sm:text-sm font-black text-indigo-950 group-hover:text-blue-700 transition-colors leading-snug break-words max-w-full">
+                  <div className="text-[9px] xs:text-[10px] font-mono font-bold tracking-wider text-slate-400 uppercase mb-0.5">{item.code}</div>
+                  <div className="text-[11px] xs:text-xs sm:text-sm font-black text-slate-900 group-hover:text-[#0284C7] transition-colors leading-snug break-words max-w-full">
                     {item.label}
                   </div>
                 </div>
-                <div className="mt-2 inline-flex items-center gap-1.5 text-[8px] xs:text-[9px] font-bold text-slate-600 bg-white/90 px-2 py-0.5 rounded-md border border-slate-200/80 shadow-2xs shrink-0">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <div className="mt-2 inline-flex items-center gap-1.5 text-[8px] xs:text-[9px] font-semibold text-slate-600 bg-slate-50 px-2 py-0.5 rounded-md border border-slate-200 shrink-0">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                   State Active
                 </div>
               </div>
@@ -228,74 +283,80 @@ export const CapabilitiesPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 text-xs text-center">
-            {/* Card 1: Secure Enclave */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal-left delay-100">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-[1.5rem] bg-gradient-to-br from-[#20B5D6] to-blue-600 text-white flex items-center justify-center font-black text-xl sm:text-3xl shadow-lg shadow-cyan-500/20 group-hover:scale-110 transition-transform">
-                  🔒
+            {[
+              {
+                tag: 'SECURE ENCLAVE',
+                title: 'Isolated Private Operating Context',
+                description:
+                  'All personal tasks, goals, project artifacts, and evidence reside behind strict authenticated sessions. Public pages never expose private user data.',
+                accent: 'cyan',
+                extraCol: '',
+                delay: 'scroll-reveal-left delay-100',
+                iconPath: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+              },
+              {
+                tag: 'HUMAN CONTROL',
+                title: 'Human-In-The-Loop AI',
+                description:
+                  'Intelligence Core acts strictly as an advisory layer. The system will never mutate tasks, delete projects, or send external data without explicit human confirmation.',
+                accent: 'orange',
+                extraCol: '',
+                delay: 'scroll-reveal delay-200',
+                iconPath: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+              },
+              {
+                tag: 'DATABASE TRUTH',
+                title: 'Authoritative System State',
+                description:
+                  'Your PostgreSQL database state is the single source of truth. AI reasoning is transient and downstream from verified database state.',
+                accent: 'cyan',
+                extraCol: 'sm:col-span-2 lg:col-span-1',
+                delay: 'scroll-reveal-right delay-300',
+                iconPath: 'M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4',
+              },
+            ].map((card) => {
+              const isOrange = card.accent === 'orange';
+              return (
+                <div
+                  key={card.tag}
+                  data-spotlight="true"
+                  className={`group rounded-2xl bg-white border border-slate-200/90 ${
+                    isOrange ? 'hover:border-[#FE721D]/55' : 'hover:border-[#20B5D6]/55'
+                  } p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-surface-transition transition-[border-color,box-shadow,transform] duration-200 ${card.extraCol} ${card.delay}`}
+                >
+                  <div
+                    className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border flex items-center justify-center group-hover:scale-105 transition-transform ${
+                      isOrange
+                        ? 'bg-orange-50/85 border-orange-200 text-[#FE721D]'
+                        : 'bg-cyan-50/85 border-cyan-200 text-[#0284C7]'
+                    }`}
+                  >
+                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d={card.iconPath} />
+                    </svg>
+                  </div>
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-[9px] xs:text-[10px] font-mono font-bold uppercase tracking-widest ${
+                      isOrange
+                        ? 'bg-orange-50 border-orange-200 text-orange-800'
+                        : 'bg-cyan-50 border-cyan-200 text-cyan-800'
+                    }`}
+                  >
+                    {card.tag}
+                  </span>
+                  <h4
+                    className={`font-black text-sm xs:text-base sm:text-lg text-slate-900 transition-colors break-words ${
+                      isOrange ? 'group-hover:text-[#FE721D]' : 'group-hover:text-[#0284C7]'
+                    }`}
+                  >
+                    {card.title}
+                  </h4>
+                  <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm break-words">
+                    {card.description}
+                  </p>
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-100/70 border border-cyan-200 text-[9px] xs:text-[10px] font-mono font-bold text-cyan-800 uppercase tracking-widest">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#20B5D6] animate-pulse" />
-                  <span>SECURE ENCLAVE</span>
-                </div>
-                <h4 className="font-black text-sm xs:text-base sm:text-lg text-slate-900 group-hover:text-[#20B5D6] transition-colors break-words">
-                  Isolated Private Operating Context
-                </h4>
-                <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm break-words">
-                  All personal tasks, goals, project artifacts, and evidence reside behind strict authenticated sessions. Public pages never expose private user data.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 2: Human Control */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal delay-200">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-orange-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-[1.5rem] bg-gradient-to-br from-[#FE721D] to-orange-600 text-white flex items-center justify-center font-black text-xl sm:text-3xl shadow-lg shadow-orange-500/20 group-hover:scale-110 transition-transform">
-                  🤖
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-orange-100/70 border border-orange-200 text-[9px] xs:text-[10px] font-mono font-bold text-orange-800 uppercase tracking-widest">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FE721D] animate-pulse" />
-                  <span>HUMAN CONTROL</span>
-                </div>
-                <h4 className="font-black text-sm xs:text-base sm:text-lg text-slate-900 group-hover:text-[#FE721D] transition-colors break-words">
-                  Human-In-The-Loop AI
-                </h4>
-                <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm break-words">
-                  Intelligence Core acts strictly as an advisory layer. The system will never mutate tasks, delete projects, or send external data without explicit human confirmation.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 3: Database Truth */}
-            <div data-spotlight="true" className="relative group p-[2px] rounded-2xl sm:rounded-3xl conic-beam-ring bg-gradient-to-b from-[#20B5D6] via-sky-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip sm:col-span-2 lg:col-span-1 scroll-reveal-right delay-300">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-[1.5rem] bg-gradient-to-br from-[#20B5D6] to-sky-600 text-white flex items-center justify-center font-black text-xl sm:text-3xl shadow-lg shadow-cyan-500/20 group-hover:scale-110 transition-transform">
-                  🗄️
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-100/70 border border-cyan-200 text-[9px] xs:text-[10px] font-mono font-bold text-cyan-800 uppercase tracking-widest">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#20B5D6] animate-pulse" />
-                  <span>DATABASE TRUTH</span>
-                </div>
-                <h4 className="font-black text-sm xs:text-base sm:text-lg text-slate-900 group-hover:text-[#20B5D6] transition-colors break-words">
-                  Authoritative System State
-                </h4>
-                <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm break-words">
-                  Your PostgreSQL database state is the single source of truth. AI reasoning is transient and downstream from verified database state.
-                </p>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -182,8 +182,8 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
         }
       `}</style>
 
-      {/* ── TOP FULL-WIDTH GRADIENT BAR ─────────────────────────────────────────── */}
-      <div className="w-full h-1.5 bg-gradient-to-r from-cyan-400 via-purple-500 to-indigo-600 rounded-full mb-12 opacity-80" />
+      {/* ── SUBTLE TOP SECTION DIVIDER ─────────────────────────────────────────── */}
+      <div className="w-full h-px bg-slate-200/90 mb-12" />
 
       {/* ── BACKGROUND DOTTED GRID PATTERN (MATCHING DESIGN SCREENSHOT) ──────────── */}
       <div className="absolute inset-0 bg-[radial-gradient(#20B5D628_1.2px,transparent_1.2px)] [background-size:20px_20px] pointer-events-none z-0" />
@@ -201,10 +201,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
 
         {/* ── SUMMARY CARD (PLACED DIRECTLY BELOW HEADER WITH MARGIN) ─────────────── */}
         <div className="mb-16 md:mb-20 max-w-2xl scroll-reveal-scale">
-          <div data-spotlight="true" className="relative rounded-2xl bg-white p-7 sm:p-9 border border-cyan-100/90 shadow-xl shadow-cyan-900/5 overflow-clip conic-beam-ring scroll-box-lift hover:shadow-2xl hover:border-cyan-200 group/summary">
-            {/* Left Vertical Accent Bar */}
-            <div className="absolute left-0 top-0 bottom-0 w-2.5 bg-[#20B5D6] rounded-l-2xl" />
-
+          <div data-spotlight="true" className="relative rounded-2xl bg-white p-7 sm:p-9 border border-[#20B5D6]/35 hover:border-[#20B5D6]/65 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] overflow-clip scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group/summary">
             {/* Translucent Geometric Watermark */}
             <div className="absolute right-5 bottom-5 pointer-events-none opacity-20 select-none font-black text-[10px] text-[#20B5D6] tracking-widest uppercase flex flex-col items-end leading-tight">
               <svg className="w-16 h-16 mb-1 text-cyan-600 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -214,7 +211,7 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
               <span>GLOBAL</span>
             </div>
 
-            <div className="pl-3 relative z-10 space-y-3">
+            <div className="relative z-10 space-y-3">
               <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#20B5D6] block">
                 {summaryBadgeText}
               </span>

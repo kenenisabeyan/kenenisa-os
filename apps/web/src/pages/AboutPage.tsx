@@ -40,14 +40,13 @@ function useInView(threshold = 0.2) {
 
 /* ─── Stat Card Component ────────────────────────────────────────────────── */
 const StatCard: React.FC<{ value: number; suffix: string; label: string; icon: React.ReactNode; color: string; border: string; start: boolean }> =
-  ({ value, suffix, label, icon, color, border, start }) => {
+  ({ value, suffix, label, icon, border: _border, color: _color, start }) => {
     const count = useCountUp(value, 1600, start);
     return (
-      <div data-spotlight="true" className={`relative bg-white/95 rounded-2xl p-3.5 xs:p-4 sm:p-5 md:p-6 border-2 ${border} shadow-md hover:shadow-2xl hover:-translate-y-1.5 scroll-box-lift conic-beam-ring text-center group overflow-clip flex flex-col items-center justify-center min-h-[120px] xs:min-h-[135px] sm:min-h-[150px]`}>
-        <div className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br ${color} pointer-events-none`} />
+      <div data-spotlight="true" className="relative bg-white rounded-2xl p-3.5 xs:p-4 sm:p-5 md:p-6 border border-slate-200/90 hover:border-[#20B5D6]/50 shadow-[0_10px_24px_-14px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-box-lift text-center group transition-[border-color,box-shadow,transform] duration-200 flex flex-col items-center justify-center min-h-[120px] xs:min-h-[135px] sm:min-h-[150px]">
         <div className="relative z-10 space-y-1 w-full min-w-0">
           <div className="text-xl sm:text-2xl mb-1 flex items-center justify-center min-h-[28px] sm:min-h-[32px]">{icon}</div>
-          <div className="text-2xl xs:text-3xl sm:text-4xl font-black text-indigo-950 tracking-tight group-hover:scale-110 transition-transform duration-300">
+          <div className="text-2xl xs:text-3xl sm:text-4xl font-black text-slate-900 tracking-tight group-hover:scale-105 transition-transform duration-200">
             {count}{suffix}
           </div>
           <div className="text-[10px] xs:text-[11px] sm:text-xs font-bold text-slate-600 uppercase tracking-tight xs:tracking-wider break-words">{label}</div>
@@ -302,44 +301,54 @@ export const AboutPage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {[
               {
-                num: '01', icon: '🎯', title: 'High Operational Noise',
+                num: '01',
+                title: 'High Operational Noise',
                 body: 'Academic coursework sits in university portals; software engineering code lives in GitHub; task lists sit in personal todo apps; learning courses stay on tutorial sites; and career opportunities exist in scattered spreadsheets.',
-                border: 'border-[#20B5D6]/30', badge: 'bg-cyan-100 text-cyan-900 border-[#20B5D6]/30',
-                gradient: 'from-[#20B5D6] to-blue-600',
+                badge: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+                hoverBorder: 'hover:border-[#20B5D6]/55',
+                iconBox: 'bg-cyan-50 border-cyan-200 text-[#0284C7]',
+                icon: (
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                ),
               },
               {
-                num: '02', icon: <ZapIcon className="w-7 h-7 sm:w-8 sm:h-8 text-white" />, title: 'Artificial Separation',
+                num: '02',
+                title: 'Artificial Separation',
                 body: 'This fragmentation creates artificial separation between what you intend to do, what you actually work on, and the verifiable proof of what you accomplished.',
-                border: 'border-[#FE721D]/30', badge: 'bg-orange-100 text-orange-900 border-[#FE721D]/30',
-                gradient: 'from-[#FE721D] to-orange-600',
+                badge: 'bg-orange-50 text-orange-800 border-orange-200',
+                hoverBorder: 'hover:border-[#FE721D]/55',
+                iconBox: 'bg-orange-50 border-orange-200 text-[#FE721D]',
+                icon: <ZapIcon className="w-6 h-6" />,
               },
               {
-                num: '03', icon: '🛡️', title: 'Unified OS Is the Fix',
+                num: '03',
+                title: 'Unified OS Is the Fix',
                 body: 'KENENISA OS replaces fragmented tools with a single unified operating environment where every action contributes directly to strategic goals and verifiable evidence.',
-                border: 'border-[#20B5D6]/30', badge: 'bg-cyan-100 text-cyan-900 border-[#20B5D6]/30',
-                gradient: 'from-[#20B5D6] to-sky-600',
+                badge: 'bg-cyan-50 text-cyan-800 border-cyan-200',
+                hoverBorder: 'hover:border-[#20B5D6]/55',
+                iconBox: 'bg-cyan-50 border-cyan-200 text-[#0284C7]',
+                icon: (
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                ),
               },
             ].map((card, i) => (
               <div
                 key={i}
                 data-spotlight="true"
-                className={`relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b ${card.gradient} shadow-lg hover:shadow-2xl hover:-translate-y-1.5 scroll-surface-transition conic-beam-ring overflow-clip scroll-reveal delay-${(i + 1) * 150}`}
+                className={`group rounded-2xl bg-white border border-slate-200/90 ${card.hoverBorder} p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[0_10px_28px_-14px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-surface-transition transition-[border-color,box-shadow,transform] duration-200 scroll-reveal delay-${(i + 1) * 150}`}
               >
-                {/* Top Volumetric Glow Orb */}
-                <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-gradient-to-r ${card.gradient} opacity-25 blur-xl pointer-events-none group-hover:opacity-45 transition-opacity duration-500`} />
-                {/* Top Luminous Laser Beam */}
-                <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-                <div className="relative h-full w-full bg-gradient-to-b from-white via-white to-slate-50/40 rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                  <div className={`w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 rounded-2xl sm:rounded-[1.5rem] bg-gradient-to-br ${card.gradient} text-white flex items-center justify-center text-xl xs:text-2xl sm:text-3xl shadow-lg mx-auto group-hover:scale-110 transition-transform duration-300`}>
-                    {card.icon}
-                  </div>
-                  <span className={`text-[9px] xs:text-[10px] font-black px-3 py-1 rounded-full ${card.badge} border uppercase tracking-widest`}>
-                    PROBLEM {card.num}
-                  </span>
-                  <h4 className="text-base xs:text-lg sm:text-xl font-black text-slate-900 group-hover:text-[#20B5D6] transition-colors break-words">{card.title}</h4>
-                  <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm break-words">{card.body}</p>
+                <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border ${card.iconBox} flex items-center justify-center mx-auto group-hover:scale-105 transition-transform duration-200`}>
+                  {card.icon}
                 </div>
+                <span className={`text-[9px] xs:text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-md ${card.badge} border uppercase tracking-widest`}>
+                  PROBLEM {card.num}
+                </span>
+                <h4 className="text-base xs:text-lg sm:text-xl font-black text-slate-900 group-hover:text-[#0284C7] transition-colors break-words">{card.title}</h4>
+                <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm break-words">{card.body}</p>
               </div>
             ))}
           </div>
@@ -364,50 +373,38 @@ export const AboutPage: React.FC = () => {
                   <div
                     data-spotlight="true"
                     onClick={() => setActivePrinciple(isActive ? null : i)}
-                    className={`relative group p-[2px] rounded-2xl sm:rounded-3xl cursor-pointer scroll-box-lift conic-beam-ring overflow-clip w-full ${
+                    className={`group rounded-2xl bg-white cursor-pointer scroll-box-lift w-full p-5 sm:p-6 md:p-8 flex flex-col items-center text-center transition-[border-color,box-shadow,transform] duration-200 ${
                       isActive
-                        ? 'bg-gradient-to-b from-[#20B5D6] via-cyan-400/50 to-slate-200/60 shadow-2xl shadow-cyan-500/25 scale-[1.01] sm:scale-[1.02]'
-                        : 'bg-gradient-to-b from-slate-300/80 via-slate-200/50 to-slate-200/30 hover:from-[#20B5D6] hover:via-cyan-400/40 hover:to-slate-200/60 hover:shadow-xl hover:-translate-y-1.5'
+                        ? 'border border-[#20B5D6] shadow-[0_14px_34px_-12px_rgba(32,181,214,0.2)]'
+                        : 'border border-slate-200/90 hover:border-[#20B5D6]/55 shadow-[0_10px_24px_-14px_rgba(15,23,42,0.08)] hover:-translate-y-1'
                     }`}
                   >
-                    {/* Top Volumetric Glow Orb */}
-                    <div className={`absolute -top-10 left-1/2 -translate-x-1/2 w-44 h-16 bg-gradient-to-r ${p.color} opacity-20 blur-xl pointer-events-none group-hover:opacity-40 transition-opacity duration-500`} />
-                    {/* Top Luminous Laser Beam */}
-                    <div className="absolute top-0 inset-x-8 sm:inset-x-10 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-                    <div className="relative w-full bg-gradient-to-b from-white via-white to-slate-50/50 rounded-[14px] sm:rounded-[22px] p-4 xs:p-5 sm:p-6 md:p-8 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                      {/* Centered Squircle Icon Box: Adaptive sizing */}
-                      <div className={`w-14 h-14 sm:w-20 sm:h-20 rounded-2xl sm:rounded-[1.75rem] bg-gradient-to-br ${p.color} text-white flex items-center justify-center text-2xl sm:text-4xl shadow-xl shadow-cyan-500/20 group-hover:scale-110 group-hover:rotate-2 transition-transform duration-300 mx-auto mb-3 shrink-0`}>
+                      <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border ${p.bg} flex items-center justify-center text-xl sm:text-2xl group-hover:scale-105 transition-transform duration-200 mx-auto mb-3 shrink-0`}>
                         {p.icon}
                       </div>
 
-                      {/* Centered Eyebrow & Title */}
                       <div className="space-y-1 sm:space-y-1.5 text-center mb-2 sm:mb-3 w-full min-w-0">
-                        <div className="text-[10px] sm:text-xs font-black text-slate-500 uppercase tracking-widest text-center truncate">{p.tagline}</div>
-                        <h3 className={`text-base xs:text-lg sm:text-xl lg:text-2xl font-black text-slate-900 transition-colors duration-300 text-center leading-snug break-words ${isActive ? p.hoverText : `group-hover:${p.hoverText}`}`}>
+                        <div className="text-[10px] sm:text-xs font-mono font-bold text-slate-500 uppercase tracking-widest text-center truncate">{p.tagline}</div>
+                        <h3 className={`text-base xs:text-lg sm:text-xl lg:text-2xl font-black text-slate-900 transition-colors duration-200 text-center leading-snug break-words ${isActive ? p.hoverText : ''}`}>
                           {p.title}
                         </h3>
                       </div>
 
-                      {/* Centered Body */}
                       <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm text-center max-w-sm mb-3 sm:mb-4 break-words">{p.body}</p>
 
-                      {/* Smooth CSS Grid accordion expansion */}
                       <div className={`w-full grid transition-[grid-template-rows,opacity,margin-bottom] duration-300 ease-out ${isActive ? 'grid-rows-[1fr] opacity-100 mb-3 sm:mb-4' : 'grid-rows-[0fr] opacity-0'}`}>
                         <div className="overflow-hidden">
-                          <div className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border-2 ${p.detailBg} space-y-1.5 text-center`}>
-                            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500 text-center">Engineering Rationale</div>
+                          <div className={`p-3.5 sm:p-4 rounded-xl border ${p.detailBg} space-y-1.5 text-center`}>
+                            <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-500 text-center">Engineering Rationale</div>
                             <p className="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed text-center">{p.detail}</p>
                           </div>
                         </div>
                       </div>
 
-                      {/* Expand indicator: Stays compactly below content with no empty stretching */}
-                      <div className={`pt-1 sm:pt-2 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-black uppercase tracking-widest transition-colors ${isActive ? 'text-[#20B5D6]' : 'text-slate-400 group-hover:text-[#20B5D6]'}`}>
+                      <div className={`pt-1 sm:pt-2 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-widest transition-colors ${isActive ? 'text-[#0284C7]' : 'text-slate-400 group-hover:text-[#0284C7]'}`}>
                         <span className={`inline-block transition-transform duration-300 ${isActive ? 'rotate-90' : ''}`}>▶</span>
                         <span>{isActive ? 'Collapse' : 'Expand Rationale'}</span>
                       </div>
-                    </div>
                   </div>
                 </div>
               );
@@ -446,13 +443,13 @@ export const AboutPage: React.FC = () => {
 
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 xs:gap-2.5 sm:gap-3">
             {techStack.map((tech, i) => (
-              <div key={i} data-spotlight="true" className={`relative border-2 ${tech.color} rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center space-y-1.5 sm:space-y-2.5 hover:shadow-lg hover:-translate-y-1 scroll-box-lift conic-beam-ring group cursor-default overflow-clip flex flex-col items-center justify-between min-h-[110px] xs:min-h-[120px] sm:min-h-[135px] scroll-reveal delay-${Math.min((i + 1) * 75, 450)}`}>
+              <div key={i} data-spotlight="true" className={`bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl p-2.5 xs:p-3 sm:p-4 text-center space-y-1.5 sm:space-y-2.5 shadow-[0_8px_20px_-14px_rgba(15,23,42,0.07)] hover:-translate-y-1 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group cursor-default flex flex-col items-center justify-between min-h-[110px] xs:min-h-[120px] sm:min-h-[135px] scroll-reveal delay-${Math.min((i + 1) * 75, 450)}`}>
                 <div className="w-full min-w-0 space-y-1">
-                  <div className={`w-2 h-2 rounded-full ${tech.dot} mx-auto animate-pulse`} />
-                  <div className="text-[8px] xs:text-[9px] font-black uppercase tracking-widest opacity-60 truncate">{tech.badge}</div>
-                  <div className="font-black text-xs xs:text-sm leading-tight break-words">{tech.name}</div>
+                  <div className={`w-2 h-2 rounded-full ${tech.dot} mx-auto`} />
+                  <div className="text-[8px] xs:text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400 truncate">{tech.badge}</div>
+                  <div className="font-black text-xs xs:text-sm leading-tight text-slate-900 break-words">{tech.name}</div>
                 </div>
-                <div className="text-[9px] xs:text-[10px] font-semibold opacity-70 leading-snug break-words w-full">{tech.role}</div>
+                <div className="text-[9px] xs:text-[10px] font-semibold text-slate-500 leading-snug break-words w-full">{tech.role}</div>
               </div>
             ))}
           </div>
@@ -484,17 +481,17 @@ export const AboutPage: React.FC = () => {
             <div className="lg:hidden flex flex-col gap-2.5">
               {aiPipeline.map((step, i) => (
                 <React.Fragment key={i}>
-                  <div className={`relative w-full border-2 ${step.color} rounded-2xl p-4 text-center space-y-1.5 shadow-xs`}>
+                  <div className="w-full bg-white border border-slate-200/90 rounded-2xl p-4 text-center space-y-1.5 shadow-2xs">
                     <div className="flex items-center justify-center gap-2">
                       <span className="text-xl">{step.icon}</span>
-                      <span className="text-[10px] font-black uppercase tracking-widest opacity-70">STEP {step.step}</span>
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-slate-400">STEP {step.step}</span>
                     </div>
                     <div className="font-black text-sm text-slate-900">{step.label}</div>
                     <div className="text-xs font-semibold text-slate-600">{step.desc}</div>
                   </div>
                   {i < aiPipeline.length - 1 && (
                     <div className="flex justify-center py-0.5 text-[#20B5D6]">
-                      <svg width="16" height="16" viewBox="0 0 12 12" fill="none" className="animate-pulse">
+                      <svg width="16" height="16" viewBox="0 0 12 12" fill="none">
                         <path d="M6 2v8M2 6l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </div>
@@ -509,15 +506,11 @@ export const AboutPage: React.FC = () => {
                 <React.Fragment key={i}>
                   <div className="flex flex-col items-center gap-3 flex-1 min-w-0">
                     {/* Step card */}
-                    <div data-spotlight="true" className={`relative w-full border-2 ${step.color} rounded-2xl p-4 text-center space-y-2 hover:shadow-xl hover:-translate-y-1 scroll-box-lift conic-beam-ring group cursor-default overflow-clip`}>
+                    <div data-spotlight="true" className="w-full bg-white border border-slate-200/90 hover:border-[#20B5D6]/55 rounded-2xl p-4 text-center space-y-2 shadow-[0_8px_20px_-14px_rgba(15,23,42,0.07)] hover:-translate-y-1 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group cursor-default">
                       <div className="text-2xl">{step.icon}</div>
-                      <div className="text-[9px] font-black uppercase tracking-widest opacity-60">STEP {step.step}</div>
+                      <div className="text-[9px] font-mono font-bold uppercase tracking-widest text-slate-400">STEP {step.step}</div>
                       <div className="font-black text-sm leading-tight text-slate-900">{step.label}</div>
-                      <div className="text-[10px] font-semibold opacity-70 leading-snug">{step.desc}</div>
-                      {/* Animated active dot */}
-                      <div className="flex justify-center">
-                        <span className="w-2 h-2 rounded-full bg-current animate-ping opacity-60" />
-                      </div>
+                      <div className="text-[10px] font-semibold text-slate-500 leading-snug">{step.desc}</div>
                     </div>
                   </div>
                   {/* Arrow connector */}
@@ -563,48 +556,44 @@ export const AboutPage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {/* Public Experience */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#20B5D6] via-blue-400/50 to-slate-200/60 shadow-lg shadow-cyan-500/10 hover:shadow-2xl hover:shadow-cyan-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal-left delay-100">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#20B5D6]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-cyan-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-6 sm:p-8 space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl sm:rounded-[1.5rem] bg-gradient-to-br from-[#20B5D6] to-blue-600 text-white text-2xl sm:text-3xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">🌐</div>
-                <div className="space-y-1">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-[#20B5D6]">Unauthenticated Layer</div>
-                  <h4 className="font-black text-xl sm:text-2xl text-slate-900">Public Experience</h4>
-                </div>
-                <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm max-w-md">
-                  Communicates product methodology, system flow architecture, capabilities breakdown, and engineering philosophy without exposing private records or internal user state.
-                </p>
-                <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 pt-2">
-                  {['Homepage', 'How It Works', 'Capabilities', 'About'].map(p => (
-                    <span key={p} className="text-[11px] sm:text-xs font-bold text-cyan-900 bg-cyan-50 border border-cyan-200 px-2.5 sm:px-3 py-1 rounded-sm">{p}</span>
-                  ))}
-                </div>
+            <div className="group rounded-2xl bg-white border border-[#20B5D6]/40 hover:border-[#20B5D6]/70 p-6 sm:p-8 space-y-4 flex flex-col items-center text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-surface-transition transition-[border-color,box-shadow,transform] duration-200 scroll-reveal-left delay-100">
+              <div className="w-14 h-14 rounded-2xl bg-cyan-50 border border-cyan-200 text-[#0284C7] flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.85} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                </svg>
+              </div>
+              <div className="space-y-1">
+                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#0284C7]">Unauthenticated Layer</div>
+                <h4 className="font-black text-xl sm:text-2xl text-slate-900">Public Experience</h4>
+              </div>
+              <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm max-w-md">
+                Communicates product methodology, system flow architecture, capabilities breakdown, and engineering philosophy without exposing private records or internal user state.
+              </p>
+              <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 pt-2">
+                {['Homepage', 'How It Works', 'Capabilities', 'About'].map(p => (
+                  <span key={p} className="text-[11px] sm:text-xs font-semibold text-cyan-800 bg-cyan-50 border border-cyan-200 px-2.5 sm:px-3 py-1 rounded-md">{p}</span>
+                ))}
               </div>
             </div>
 
             {/* Private Operating System */}
-            <div className="relative group p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-[#FE721D] via-orange-400/50 to-slate-200/60 shadow-lg shadow-orange-500/10 hover:shadow-2xl hover:shadow-orange-500/25 hover:-translate-y-1.5 scroll-surface-transition overflow-clip scroll-reveal-right delay-200">
-              <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-48 h-16 bg-[#FE721D]/25 blur-xl pointer-events-none group-hover:opacity-90 transition-opacity duration-500" />
-              <div className="absolute top-0 inset-x-8 sm:inset-x-12 h-[3px] bg-gradient-to-r from-transparent via-white to-transparent laser-beam-sweep z-20 pointer-events-none" />
-
-              <div className="relative h-full w-full bg-gradient-to-b from-orange-50/40 via-white to-white rounded-[14px] sm:rounded-[22px] p-6 sm:p-8 space-y-4 flex flex-col items-center text-center shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-
-                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl sm:rounded-[1.5rem] bg-gradient-to-br from-[#FE721D] to-amber-600 text-white text-2xl sm:text-3xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">🔒</div>
-                <div className="space-y-1">
-                  <div className="text-[10px] font-black uppercase tracking-wider text-[#FE721D]">Authenticated Layer</div>
-                  <h4 className="font-black text-xl sm:text-2xl text-slate-900">Private Operating System</h4>
-                </div>
-                <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm max-w-md">
-                  Secure environment containing user workstreams, strategic goals, active tasks, capacity schedules, skill logs, career opportunity pipelines, evidence items, and intelligence advisory.
-                </p>
-                <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 pt-2">
-                  {['Workstreams', 'Goals', 'Evidence Vault', 'AI Advisory', 'Career Pipeline'].map(p => (
-                    <span key={p} className="text-[11px] sm:text-xs font-bold text-orange-900 bg-orange-50 border border-orange-200 px-2.5 sm:px-3 py-1 rounded-sm">{p}</span>
-                  ))}
-                </div>
+            <div className="group rounded-2xl bg-white border border-[#FE721D]/40 hover:border-[#FE721D]/70 p-6 sm:p-8 space-y-4 flex flex-col items-center text-center shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] hover:-translate-y-1 scroll-surface-transition transition-[border-color,box-shadow,transform] duration-200 scroll-reveal-right delay-200">
+              <div className="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-200 text-[#FE721D] flex items-center justify-center group-hover:scale-105 transition-transform">
+                <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.85} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <div className="space-y-1">
+                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#FE721D]">Authenticated Layer</div>
+                <h4 className="font-black text-xl sm:text-2xl text-slate-900">Private Operating System</h4>
+              </div>
+              <p className="text-slate-600 leading-relaxed font-medium text-xs sm:text-sm max-w-md">
+                Secure environment containing user workstreams, strategic goals, active tasks, capacity schedules, skill logs, career opportunity pipelines, evidence items, and intelligence advisory.
+              </p>
+              <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 pt-2">
+                {['Workstreams', 'Goals', 'Evidence Vault', 'AI Advisory', 'Career Pipeline'].map(p => (
+                  <span key={p} className="text-[11px] sm:text-xs font-semibold text-orange-800 bg-orange-50 border border-orange-200 px-2.5 sm:px-3 py-1 rounded-md">{p}</span>
+                ))}
               </div>
             </div>
           </div>

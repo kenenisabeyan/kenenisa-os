@@ -227,17 +227,14 @@ export const ExecutivePage: React.FC = () => {
                     key={ws.id}
                     onClick={() => runViewTransition(() => navigate('/app/workstreams'))}
                     data-spotlight="true"
-                className="relative group p-[2px] rounded-3xl bg-gradient-to-b from-blue-500 via-indigo-400/40 to-slate-200/60 shadow-xs hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring cursor-pointer overflow-clip"
+                    className="group bg-white rounded-2xl border border-slate-200/90 hover:border-blue-300 p-4 sm:p-5 space-y-4 flex flex-col justify-between shadow-2xs hover:shadow-md hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 cursor-pointer"
                   >
-                    <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-                    <div className="absolute top-0 inset-x-2 h-[2px] bg-gradient-to-r from-transparent via-blue-500 to-transparent rounded-full pointer-events-none laser-beam-sweep" />
-                    <div className="relative w-full h-full bg-white rounded-[22px] p-4 sm:p-5 space-y-4 flex flex-col justify-between overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
                       <div className="space-y-2.5">
                         <div className="flex items-start justify-between gap-2">
                           <span className="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-[10px] font-black uppercase tracking-wider shadow-2xs">
                             Priority {ws.priorityWeight}/10
                           </span>
-                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100 group-hover:scale-125 transition-transform" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100 group-hover:scale-110 transition-transform" />
                         </div>
                         <h3 className="text-base font-black text-slate-900 group-hover:text-blue-600 transition-colors tracking-tight break-words">
                           {ws.name}
@@ -270,7 +267,6 @@ export const ExecutivePage: React.FC = () => {
                           </span>
                         </div>
                       </div>
-                    </div>
                   </div>
                 );
               })}

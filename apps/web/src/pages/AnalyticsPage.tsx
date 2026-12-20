@@ -285,114 +285,93 @@ export const AnalyticsPage: React.FC = () => {
           {/* Top KPI Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 stagger-children">
             {/* Tasks Done */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-blue-500 via-cyan-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-blue-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-blue-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_0_8px_rgba(34,211,238,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] xs:text-[10px] uppercase font-black text-blue-600 tracking-wider truncate">{'// TASKS DONE'}</span>
-                  <span className="w-2 h-2 rounded-full bg-blue-500 group-hover:scale-125 transition-transform shrink-0" />
-                </div>
-                <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">
-                  {overview.execution.completedTasks}
-                  <span className="text-xs text-slate-400 font-normal ml-1">/ {overview.execution.totalTasks}</span>
-                </div>
-                <div className="text-[10px] xs:text-[11px] text-blue-600 font-bold truncate">
-                  {overview.execution.completionRate !== null ? `${overview.execution.completionRate}% completion` : 'N/A'}
-                </div>
+            <div data-spotlight="true" className="bg-white rounded-2xl border border-slate-200/90 hover:border-blue-300 p-3 xs:p-3.5 sm:p-4 space-y-2 shadow-2xs hover:shadow-md hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group min-w-0">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] xs:text-[10px] uppercase font-mono font-bold text-blue-600 tracking-wider truncate">Tasks Done</span>
+                <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
+              </div>
+              <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">
+                {overview.execution.completedTasks}
+                <span className="text-xs text-slate-400 font-normal ml-1">/ {overview.execution.totalTasks}</span>
+              </div>
+              <div className="text-[10px] xs:text-[11px] text-blue-600 font-bold truncate">
+                {overview.execution.completionRate !== null ? `${overview.execution.completionRate}% completion` : 'N/A'}
               </div>
             </div>
 
             {/* Capacity */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-emerald-500 via-teal-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-emerald-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-emerald-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent rounded-full shadow-[0_0_8px_rgba(52,211,153,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] xs:text-[10px] uppercase font-black text-emerald-600 tracking-wider truncate">{'// CAPACITY'}</span>
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform shrink-0" />
-                </div>
-                <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">
-                  {Math.round(overview.planning.plannedMinutes / 60)}h
-                  <span className="text-xs text-slate-400 font-normal ml-1">
-                    / {Math.round((capacity?.totalAvailableMinutes || 0) / 60)}h
-                  </span>
-                </div>
-                <div className="text-[10px] xs:text-[11px] text-emerald-600 font-bold truncate">
-                  {capacity?.utilizationPercentage !== null ? `${capacity?.utilizationPercentage}% utilized` : 'N/A'}
-                </div>
+            <div data-spotlight="true" className="bg-white rounded-2xl border border-slate-200/90 hover:border-emerald-300 p-3 xs:p-3.5 sm:p-4 space-y-2 shadow-2xs hover:shadow-md hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group min-w-0">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] xs:text-[10px] uppercase font-mono font-bold text-emerald-600 tracking-wider truncate">Capacity</span>
+                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+              </div>
+              <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">
+                {Math.round(overview.planning.plannedMinutes / 60)}h
+                <span className="text-xs text-slate-400 font-normal ml-1">
+                  / {Math.round((capacity?.totalAvailableMinutes || 0) / 60)}h
+                </span>
+              </div>
+              <div className="text-[10px] xs:text-[11px] text-emerald-600 font-bold truncate">
+                {capacity?.utilizationPercentage !== null ? `${capacity?.utilizationPercentage}% utilized` : 'N/A'}
               </div>
             </div>
 
             {/* Learning */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-purple-500 via-indigo-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-purple-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-purple-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-purple-400 to-transparent rounded-full shadow-[0_0_8px_rgba(192,132,252,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] xs:text-[10px] uppercase font-black text-purple-600 tracking-wider truncate">{'// LEARNING'}</span>
-                  <span className="w-2 h-2 rounded-full bg-purple-500 group-hover:scale-125 transition-transform shrink-0" />
-                </div>
-                <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">
-                  {Math.round(overview.learning.learningMinutes / 60)}h
-                </div>
-                <div className="text-[10px] xs:text-[11px] text-purple-600 font-bold truncate">
-                  {overview.learning.learningActivityDays} active days
-                </div>
+            <div data-spotlight="true" className="bg-white rounded-2xl border border-slate-200/90 hover:border-purple-300 p-3 xs:p-3.5 sm:p-4 space-y-2 shadow-2xs hover:shadow-md hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group min-w-0">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] xs:text-[10px] uppercase font-mono font-bold text-purple-600 tracking-wider truncate">Learning</span>
+                <span className="w-2 h-2 rounded-full bg-purple-500 shrink-0" />
+              </div>
+              <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">
+                {Math.round(overview.learning.learningMinutes / 60)}h
+              </div>
+              <div className="text-[10px] xs:text-[11px] text-purple-600 font-bold truncate">
+                {overview.learning.learningActivityDays} active days
               </div>
             </div>
 
             {/* Evidence */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-amber-500 via-orange-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-amber-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-amber-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-amber-400 to-transparent rounded-full shadow-[0_0_8px_rgba(251,191,36,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] xs:text-[10px] uppercase font-black text-amber-600 tracking-wider truncate">{'// EVIDENCE'}</span>
-                  <span className="w-2 h-2 rounded-full bg-amber-500 group-hover:scale-125 transition-transform shrink-0" />
-                </div>
-                <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">{overview.evidence.evidenceCreated}</div>
-                <div className="text-[10px] xs:text-[11px] text-amber-600 font-bold truncate">
-                  {overview.evidence.evidenceVerified} verified
-                </div>
+            <div data-spotlight="true" className="bg-white rounded-2xl border border-slate-200/90 hover:border-amber-300 p-3 xs:p-3.5 sm:p-4 space-y-2 shadow-2xs hover:shadow-md hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group min-w-0">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] xs:text-[10px] uppercase font-mono font-bold text-amber-600 tracking-wider truncate">Evidence</span>
+                <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
+              </div>
+              <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">{overview.evidence.evidenceCreated}</div>
+              <div className="text-[10px] xs:text-[11px] text-amber-600 font-bold truncate">
+                {overview.evidence.evidenceVerified} verified
               </div>
             </div>
 
             {/* Projects */}
-            <div data-spotlight="true" className="relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b from-indigo-500 via-blue-400/40 to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-indigo-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0">
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 bg-indigo-500/15 blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300" />
-              <div className="absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent via-blue-400 to-transparent rounded-full shadow-[0_0_8px_rgba(96,165,250,0.7)] pointer-events-none laser-beam-sweep" />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] xs:text-[10px] uppercase font-black text-indigo-600 tracking-wider truncate">{'// PROJECTS'}</span>
-                  <span className="w-2 h-2 rounded-full bg-indigo-500 group-hover:scale-125 transition-transform shrink-0" />
-                </div>
-                <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">{overview.projects.activeProjects}</div>
-                <div className="text-[10px] xs:text-[11px] text-slate-500 font-bold truncate">
-                  {overview.projects.completedProjects} completed
-                </div>
+            <div data-spotlight="true" className="bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-3 xs:p-3.5 sm:p-4 space-y-2 shadow-2xs hover:shadow-md hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group min-w-0">
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] xs:text-[10px] uppercase font-mono font-bold text-indigo-600 tracking-wider truncate">Projects</span>
+                <span className="w-2 h-2 rounded-full bg-indigo-500 shrink-0" />
+              </div>
+              <div className="text-xl xs:text-2xl sm:text-3xl font-black text-slate-900 tracking-tight truncate">{overview.projects.activeProjects}</div>
+              <div className="text-[10px] xs:text-[11px] text-slate-500 font-bold truncate">
+                {overview.projects.completedProjects} completed
               </div>
             </div>
 
             {/* Overdue */}
-            <div data-spotlight="true" className={`relative p-[2px] rounded-2xl sm:rounded-3xl bg-gradient-to-b ${overview.execution.overdueTasks > 0 ? 'from-rose-500 via-rose-300/40' : 'from-slate-400 via-slate-300/40'} to-slate-200/60 shadow-lg hover:shadow-xl hover:shadow-rose-500/20 hover:-translate-y-1 scroll-box-lift conic-beam-ring group min-w-0`}>
-              <div className={`absolute -top-8 left-1/2 -translate-x-1/2 w-3/4 h-10 ${overview.execution.overdueTasks > 0 ? 'bg-rose-500/15' : 'bg-slate-400/10'} blur-lg pointer-events-none group-hover:opacity-95 transition-opacity duration-300`} />
-              <div className={`absolute top-0 inset-x-2 h-[2.5px] bg-gradient-to-r from-transparent ${overview.execution.overdueTasks > 0 ? 'via-rose-500' : 'via-slate-400'} to-transparent rounded-full shadow-[0_0_8px_rgba(244,63,94,0.7)] pointer-events-none laser-beam-sweep`} />
-              <div className="relative w-full h-full bg-white rounded-[14px] sm:rounded-[22px] p-3 xs:p-3.5 sm:p-4 space-y-2 overflow-clip shadow-[inset_0_1px_1px_rgba(255,255,255,0.9)]">
-                
-                <div className="flex items-center justify-between">
-                  <span className="text-[9px] xs:text-[10px] uppercase font-black text-rose-600 tracking-wider truncate">{'// OVERDUE'}</span>
-                  <span className={`w-2 h-2 rounded-full ${overview.execution.overdueTasks > 0 ? 'bg-rose-500 animate-pulse' : 'bg-slate-300'} shrink-0`} />
-                </div>
-                <div className="text-xl xs:text-2xl sm:text-3xl font-black text-rose-600 tracking-tight truncate">{overview.execution.overdueTasks}</div>
-                <div className="text-[10px] xs:text-[11px] text-amber-600 font-bold truncate">
-                  {blocked?.currentlyBlocked || 0} blocked
-                </div>
+            <div
+              data-spotlight="true"
+              className={`bg-white rounded-2xl border ${
+                overview.execution.overdueTasks > 0
+                  ? 'border-rose-200 hover:border-rose-300'
+                  : 'border-slate-200/90 hover:border-slate-300'
+              } p-3 xs:p-3.5 sm:p-4 space-y-2 shadow-2xs hover:shadow-md hover:-translate-y-0.5 scroll-box-lift transition-[border-color,box-shadow,transform] duration-200 group min-w-0`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="text-[9px] xs:text-[10px] uppercase font-mono font-bold text-rose-600 tracking-wider truncate">Overdue</span>
+                <span className={`w-2 h-2 rounded-full ${overview.execution.overdueTasks > 0 ? 'bg-rose-500 animate-pulse' : 'bg-slate-300'} shrink-0`} />
+              </div>
+              <div className={`text-xl xs:text-2xl sm:text-3xl font-black tracking-tight truncate ${overview.execution.overdueTasks > 0 ? 'text-rose-600' : 'text-slate-400'}`}>
+                {overview.execution.overdueTasks}
+              </div>
+              <div className="text-[10px] xs:text-[11px] text-amber-600 font-bold truncate">
+                {blocked?.currentlyBlocked || 0} blocked
               </div>
             </div>
           </div>
