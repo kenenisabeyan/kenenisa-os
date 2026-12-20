@@ -23,6 +23,7 @@ import {
 } from '../features/users/api.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { PageHeader } from '../components/layout/PageHeader.js';
+import { UserAvatar } from '../components/common/BrandAvatar.js';
 import { ErrorStateCard, LoadingSkeleton } from '../components/ui/StateCard.js';
 import { useToast } from '../components/ui/Toast.js';
 import { getCachedApiData, isApiError } from '../lib/api-client.js';
@@ -654,9 +655,13 @@ export const UsersPage: React.FC = () => {
                     <tr key={usr.id} className="hover:bg-slate-50/80">
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#20B5D6] to-[#3B82F6] text-white font-black text-xs flex items-center justify-center shrink-0 shadow-2xs">
-                            {getInitials(usr)}
-                          </div>
+                          <UserAvatar
+                            user={usr}
+                            initials={getInitials(usr)}
+                            sizeClassName="w-8 h-8"
+                            pixelSize={32}
+                            fallbackClassName="rounded-full bg-gradient-to-tr from-[#20B5D6] to-[#3B82F6] text-white font-black text-xs flex items-center justify-center shadow-2xs"
+                          />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <span className="font-bold text-slate-900 truncate">{usr.displayName}</span>
@@ -764,9 +769,13 @@ export const UsersPage: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#20B5D6] to-[#3B82F6] text-white font-black text-sm flex items-center justify-center shrink-0 shadow-xs">
-                        {getInitials(usr)}
-                      </div>
+                      <UserAvatar
+                        user={usr}
+                        initials={getInitials(usr)}
+                        sizeClassName="w-10 h-10"
+                        pixelSize={40}
+                        fallbackClassName="rounded-full bg-gradient-to-tr from-[#20B5D6] to-[#3B82F6] text-white font-black text-sm flex items-center justify-center shadow-xs"
+                      />
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
                           <h3 className="font-bold text-slate-900 text-sm truncate">
@@ -863,9 +872,13 @@ export const UsersPage: React.FC = () => {
           <div className="bg-white max-w-md w-full h-full p-6 shadow-2xl overflow-y-auto custom-scrollbar space-y-6 animate-in slide-in-from-right duration-200">
             <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-100">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#20B5D6] to-[#3B82F6] text-white font-black text-base flex items-center justify-center shrink-0 shadow-md">
-                  {getInitials(inspectedUser)}
-                </div>
+                <UserAvatar
+                  user={inspectedUser}
+                  initials={getInitials(inspectedUser)}
+                  sizeClassName="w-12 h-12"
+                  pixelSize={48}
+                  fallbackClassName="rounded-2xl bg-gradient-to-tr from-[#20B5D6] to-[#3B82F6] text-white font-black text-base flex items-center justify-center shadow-md"
+                />
                 <div className="min-w-0">
                   <h3 className="text-base font-bold text-slate-900 truncate">
                     {inspectedUser.displayName}

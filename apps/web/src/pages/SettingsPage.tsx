@@ -7,6 +7,7 @@ import { apiClient, ApiError } from '../lib/api-client.js';
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { runViewTransition } from '../lib/viewTransitions.js';
+import { UserAvatar } from '../components/common/BrandAvatar.js';
 
 export const SettingsPage: React.FC = () => {
   const { showToast } = useToast();
@@ -261,9 +262,12 @@ export const SettingsPage: React.FC = () => {
         {/* Profile Info Overview Card */}
         <div data-spotlight="true" className="md:col-span-1 bg-white border border-slate-200/90 rounded-2xl p-6 shadow-sm space-y-5 scroll-box-lift">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-white font-black text-lg flex items-center justify-center shadow-md shadow-cyan-500/20">
-              {(user?.displayName || 'K')[0]}
-            </div>
+            <UserAvatar
+              user={user}
+              sizeClassName="w-12 h-12"
+              pixelSize={48}
+              fallbackClassName="rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-white font-black text-lg flex items-center justify-center shadow-md shadow-cyan-500/20"
+            />
             <div>
               <h2 className="text-sm font-bold text-slate-900">{user?.displayName || 'Kenenisa Beyan'}</h2>
               <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold uppercase bg-cyan-50 text-cyan-700 border border-cyan-200/80">

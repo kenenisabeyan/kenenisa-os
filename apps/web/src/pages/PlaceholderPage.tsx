@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { fetchHealth } from '../services/api.js';
 import { formatUptime } from '../lib/dateTime.js';
 import type { HealthData } from '@kenenisa-os/shared';
+import { BrandAvatar } from '../components/common/BrandAvatar.js';
 
 const MODULES = [
   {
@@ -88,9 +89,12 @@ export const PlaceholderPage: React.FC = () => {
       {/* Header / Navbar: Fixed Position */}
       <header className="fixed top-0 inset-x-0 z-30 border-b border-slate-200/90 bg-white/90 backdrop-blur-md px-6 py-4 flex items-center justify-between shadow-xs">
         <div className="flex items-center gap-3">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-black text-white shadow-md shadow-blue-500/20">
-            K
-          </div>
+          <BrandAvatar
+            sizeClassName="w-9 h-9"
+            pixelSize={36}
+            showStatusDot
+            statusDotClassName="-bottom-0.5 -right-0.5 w-2.5 h-2.5"
+          />
           <div>
             <h1 className="text-lg font-bold tracking-tight text-slate-900 flex items-center gap-2">
               KENENISA OS

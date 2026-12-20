@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../features/auth/useAuth.js';
+import { BrandAvatar } from './common/BrandAvatar.js';
 
 export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { authState, isLoading } = useAuth();
@@ -25,8 +26,8 @@ export const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ childr
       <div className="min-h-dvh bg-[#F8FAFC] flex flex-col items-center justify-center p-4 text-center">
         <div className="relative flex items-center justify-center">
           <div className="w-16 h-16 border-4 border-blue-500/20 border-t-blue-600 rounded-full animate-spin"></div>
-          <div className="absolute inset-0 flex items-center justify-center text-blue-600 font-extrabold text-xs">
-            K-OS
+          <div className="absolute inset-1.5 rounded-full overflow-hidden flex items-center justify-center pointer-events-none">
+            <BrandAvatar sizeClassName="w-full h-full" pixelSize={52} shadowClassName="" />
           </div>
         </div>
         <p className="mt-4 text-slate-600 text-sm font-semibold animate-pulse">

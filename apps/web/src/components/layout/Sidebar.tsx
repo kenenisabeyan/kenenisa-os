@@ -4,6 +4,7 @@ import type { UserRole } from '@kenenisa-os/shared';
 import { useAuth } from '../../features/auth/useAuth.js';
 import { prefetchApi } from '../../lib/api-client.js';
 import { isPrimaryNavClick, runViewTransition } from '../../lib/viewTransitions.js';
+import { BrandAvatar, UserAvatar } from '../common/BrandAvatar.js';
 
 // Route-to-API prefetch mappings for instant sidebar transitions on hover
 const routePrefetchMap: Record<string, () => void> = {
@@ -222,22 +223,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
       {/* Brand Header */}
       <div className="h-16 px-5 border-b border-slate-200/90 flex items-center justify-between shrink-0 bg-white/95 backdrop-blur-sm">
         <div className="flex items-center gap-3">
-          <div className="relative shrink-0 w-9 h-9">
-            <div className="w-full h-full rounded-full overflow-hidden shadow-md shadow-blue-500/20 hover:scale-105 transition-transform duration-200">
-              <img
-                src="/kenenisa-avatar.jpg"
-                alt="KENENISA OS"
-                width={36}
-                height={36}
-                decoding="async"
-                className="w-full h-full object-cover aspect-square rounded-full"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/logo-icon.jpg';
-                }}
-              />
-            </div>
-            <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse" />
-          </div>
+          <BrandAvatar
+            sizeClassName="w-9 h-9"
+            pixelSize={36}
+            shadowClassName="shadow-md shadow-blue-500/20 hover:scale-105 transition-transform duration-200"
+            showStatusDot
+            statusDotPulse
+            statusDotClassName="-bottom-0.5 -right-0.5 w-2.5 h-2.5"
+          />
           <div className="flex flex-col">
             <span className="font-black text-sm tracking-tight text-slate-900 leading-tight">KENENISA OS</span>
             <span className="text-[10px] text-cyan-600 font-extrabold tracking-wider uppercase flex items-center gap-1">
@@ -312,12 +305,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ onCloseMobile }) => {
       <div className="p-3 border-t border-slate-200/90 bg-gradient-to-b from-slate-50/60 to-slate-100/80 shrink-0">
         <div className="flex items-center justify-between px-2 py-1.5">
           <div className="flex items-center gap-2.5 min-w-0 pr-2">
-            <div className="relative">
-              <div className="w-8 h-8 rounded-sm bg-gradient-to-tr from-blue-600 to-indigo-600 border border-blue-400/40 flex items-center justify-center font-black text-xs text-white shadow-xs">
-                {(user?.displayName || 'K')[0]}
-              </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white" title="System Connected" />
-            </div>
+            <UserAvatar
+              user={user}
+              sizeClassName="w-8 h-8"
+              pixelSize={32}
+              fallbackClassName="rounded-sm bg-gradient-to-tr from-blue-600 to-indigo-600 border border-blue-400/40 flex items-center justify-center font-black text-xs text-white shadow-xs"
+              showStatusDot
+              statusDotClassName="-bottom-0.5 -right-0.5 w-2.5 h-2.5"
+              statusDotTitle="System Connected"
+            />
             <div className="flex flex-col min-w-0">
               <span className="text-xs font-extrabold text-slate-900 truncate leading-tight">{user?.displayName || 'Kenenisa Beyan'}</span>
               <span className="text-[10px] text-slate-500 truncate font-medium">{user?.email || 'beyankenenisa@gmail.com'}</span>

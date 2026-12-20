@@ -4,6 +4,7 @@ import { useAuth } from '../features/auth/useAuth.js';
 import { loginSchema } from '@kenenisa-os/shared';
 import { ApiError, isApiError, wakeBackend } from '../lib/api-client.js';
 import { ZapIcon } from '../components/common/ZapIcon.js';
+import { BrandAvatar } from '../components/common/BrandAvatar.js';
 
 export const LoginPage: React.FC = () => {
   const { login, authState } = useAuth();
@@ -99,8 +100,16 @@ export const LoginPage: React.FC = () => {
               Pre-Auth
             </span>
           </div>
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#3AB1EC] to-[#3B82F6] text-white font-extrabold text-2xl shadow-lg shadow-blue-500/20 mb-4">
-            K
+          <div className="flex justify-center mb-4">
+            <BrandAvatar
+              sizeClassName="w-16 h-16"
+              pixelSize={64}
+              fetchPriority="high"
+              showStatusDot
+              statusDotClassName="bottom-0 right-0 w-3.5 h-3.5"
+              ringClassName="ring-2 ring-cyan-400/40"
+              shadowClassName="shadow-lg shadow-cyan-500/20"
+            />
           </div>
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
             KENENISA OS

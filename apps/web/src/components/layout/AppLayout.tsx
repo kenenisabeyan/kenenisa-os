@@ -7,6 +7,7 @@ import { QuickActionModal } from '../ui/QuickActionModal.js';
 import { GlobalSearchModal } from '../ui/GlobalSearchModal.js';
 import { PerformanceInspectorModal } from '../performance/PerformanceInspectorModal.js';
 import { ZapIcon } from '../common/ZapIcon.js';
+import { BrandAvatar } from '../common/BrandAvatar.js';
 import { useScrollReveal } from '../../lib/useScrollReveal.js';
 import { useInteractiveMotion } from '../../lib/useInteractiveMotion.js';
 import {
@@ -134,22 +135,14 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
               </svg>
             </button>
             <div className="flex items-center gap-2">
-              <div className="relative w-7 h-7 shrink-0">
-                <div className="w-full h-full rounded-full overflow-hidden shadow-xs ring-1 ring-cyan-400/40">
-                  <img
-                    src="/kenenisa-avatar.jpg"
-                    alt="KENENISA OS"
-                    width={28}
-                    height={28}
-                    decoding="async"
-                    className="w-full h-full object-cover aspect-square rounded-full"
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = '/logo-icon.jpg';
-                    }}
-                  />
-                </div>
-                <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white" />
-              </div>
+              <BrandAvatar
+                sizeClassName="w-7 h-7"
+                pixelSize={28}
+                ringClassName="ring-1 ring-cyan-400/40"
+                shadowClassName="shadow-xs"
+                showStatusDot
+                statusDotClassName="-bottom-0.5 -right-0.5 w-2 h-2"
+              />
               <span className="font-black text-xs text-slate-900 tracking-tight">KENENISA OS</span>
             </div>
           </div>
