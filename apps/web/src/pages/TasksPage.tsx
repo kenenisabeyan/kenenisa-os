@@ -20,6 +20,7 @@ import { LoadingSkeleton, EmptyStateCard, ErrorStateCard } from '../components/u
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { getCachedApiData } from '../lib/api-client.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 const KANBAN_COLUMNS: {
   status: TaskStatus;
@@ -469,7 +470,7 @@ export const TasksPage: React.FC = () => {
             <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shadow-2xs">
               <button
                 type="button"
-                onClick={() => handleSetViewMode('board')}
+                onClick={() => runViewTransition(() => handleSetViewMode('board'))}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                   viewMode === 'board'
                     ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
@@ -484,7 +485,7 @@ export const TasksPage: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => handleSetViewMode('list')}
+                onClick={() => runViewTransition(() => handleSetViewMode('list'))}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                   viewMode === 'list'
                     ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
@@ -609,7 +610,7 @@ export const TasksPage: React.FC = () => {
         /* ══════════════════════════════════════════════════════════════════════════
            NOTION-STYLE KANBAN BOARD VIEW
            ══════════════════════════════════════════════════════════════════════════ */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-start overflow-x-auto pb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-start overflow-x-auto pb-6 tab-panel-enter stagger-children">
           {KANBAN_COLUMNS.map((col) => {
             const colTasks = tasksByStatus[col.status] || [];
             const totalEstMin = colTasks.reduce((sum, t) => sum + (t.estimateMinutes || 0), 0);
@@ -927,7 +928,7 @@ export const TasksPage: React.FC = () => {
         /* ══════════════════════════════════════════════════════════════════════════
            LIST VIEW (UPGRADED WITH INTERACTIVE SUBTASKS & NOTION TOUCHES)
            ══════════════════════════════════════════════════════════════════════════ */
-        <div className="space-y-3">
+        <div className="space-y-3 tab-panel-enter stagger-children">
           {tasks.map((task) => {
             const completedSubtasks = task.subtasks?.filter((s: any) => s.status === 'DONE').length || 0;
             const totalSubtasks = task.subtasks?.length || 0;
@@ -936,6 +937,7 @@ export const TasksPage: React.FC = () => {
             return (
               <div
                 key={task.id}
+                data-spotlight="true"
                 className="bg-white border border-slate-200/90 rounded-2xl p-4 hover:border-slate-300 scroll-box-lift space-y-3 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-4">

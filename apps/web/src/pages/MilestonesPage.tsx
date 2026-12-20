@@ -12,6 +12,7 @@ import { fetchProjects } from '../features/projects/api.js';
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { getCachedApiData } from '../lib/api-client.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 const MILESTONE_BOARD_COLUMNS: {
   status: MilestoneStatus;
@@ -288,7 +289,7 @@ export const MilestonesPage: React.FC = () => {
           <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shadow-2xs">
             <button
               type="button"
-              onClick={() => handleSetViewMode('timeline')}
+              onClick={() => runViewTransition(() => handleSetViewMode('timeline'))}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                 viewMode === 'timeline'
                   ? 'bg-white text-purple-700 shadow-2xs border border-purple-200/80 font-black'
@@ -303,7 +304,7 @@ export const MilestonesPage: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => handleSetViewMode('board')}
+              onClick={() => runViewTransition(() => handleSetViewMode('board'))}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                 viewMode === 'board'
                   ? 'bg-white text-purple-700 shadow-2xs border border-purple-200/80 font-black'
@@ -407,7 +408,7 @@ export const MilestonesPage: React.FC = () => {
         /* ══════════════════════════════════════════════════════════════════════════
            NOTION-STYLE CHECKPOINT BOARD VIEW
            ══════════════════════════════════════════════════════════════════════════ */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start overflow-x-auto pb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start overflow-x-auto pb-6 tab-panel-enter stagger-children">
           {MILESTONE_BOARD_COLUMNS.map((col) => {
             const colMilestones = milestonesByStatus[col.status] || [];
 
@@ -545,10 +546,11 @@ export const MilestonesPage: React.FC = () => {
         /* ══════════════════════════════════════════════════════════════════════════
            TIMELINE ORDER LIST VIEW
            ══════════════════════════════════════════════════════════════════════════ */
-        <div className="space-y-3">
+        <div className="space-y-3 tab-panel-enter stagger-children">
           {milestones.map((m, idx) => (
             <div
               key={m.id}
+              data-spotlight="true"
               className="bg-white border border-slate-200/90 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 shadow-xs hover:border-purple-200 scroll-box-lift"
             >
               <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
