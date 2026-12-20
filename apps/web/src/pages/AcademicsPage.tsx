@@ -264,7 +264,7 @@ export const AcademicsPage: React.FC = () => {
             </Link>
             <button
               onClick={openCreateModal}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-xl transition-colors shadow-xs flex items-center gap-1.5"
+              className="btn-sheen px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-xl scroll-box-lift shadow-xs flex items-center gap-1.5 cursor-pointer"
             >
               <span>+ Add Course</span>
             </button>
@@ -334,12 +334,13 @@ export const AcademicsPage: React.FC = () => {
           </button>
         </div>
       ) : (
-        <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="divide-y divide-slate-100">
+        <div key={selectedSemesterId} className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden tab-panel-enter">
+          <div className="divide-y divide-slate-100 stagger-children">
             {courses.map((course) => (
               <div
                 key={course.id}
-                className="p-6 hover:bg-slate-50/50 transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+                data-spotlight="true"
+                className="p-6 hover:bg-slate-50/50 scroll-box-lift flex flex-col lg:flex-row lg:items-center justify-between gap-6"
               >
                 <div className="space-y-1.5 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

@@ -4,6 +4,7 @@ import type { SkillDto, SkillDetailDto, SkillLevel } from '@kenenisa-os/shared';
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { getCachedApiData } from '../lib/api-client.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 const SKILL_LEVELS: SkillLevel[] = ['BEGINNER', 'ELEMENTARY', 'INTERMEDIATE', 'ADVANCED', 'EXPERT'];
 
@@ -290,7 +291,7 @@ export function SkillsPage() {
         {/* View Switcher: Matrix Board vs List & Inspector vs Category Gallery */}
         <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shrink-0">
           <button
-            onClick={() => handleSetViewMode('matrix')}
+            onClick={() => runViewTransition(() => handleSetViewMode('matrix'))}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
               viewMode === 'matrix'
                 ? 'bg-white text-blue-700 shadow-2xs'
@@ -300,7 +301,7 @@ export function SkillsPage() {
             📋 Matrix Board
           </button>
           <button
-            onClick={() => handleSetViewMode('list')}
+            onClick={() => runViewTransition(() => handleSetViewMode('list'))}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
               viewMode === 'list'
                 ? 'bg-white text-blue-700 shadow-2xs'
@@ -310,7 +311,7 @@ export function SkillsPage() {
             📑 List & Inspector
           </button>
           <button
-            onClick={() => handleSetViewMode('category')}
+            onClick={() => runViewTransition(() => handleSetViewMode('category'))}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
               viewMode === 'category'
                 ? 'bg-white text-blue-700 shadow-2xs'
@@ -336,7 +337,7 @@ export function SkillsPage() {
         <>
           {/* MODE 1: MATRIX BOARD (BY LEVEL) */}
           {viewMode === 'matrix' && (
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 tab-panel-enter stagger-children">
               {SKILL_LEVELS.map((level) => {
                 const columnSkills = skills.filter((s) => s.currentLevel === level);
 
@@ -367,6 +368,7 @@ export function SkillsPage() {
                         columnSkills.map((s) => (
                           <div
                             key={s.id}
+                            data-spotlight="true"
                             onClick={() => { void handleSelectSkill(s.id); }}
                             className={`p-3.5 rounded-xl border scroll-box-lift hover:-translate-y-0.5 cursor-pointer bg-white shadow-2xs hover:shadow-xs hover:border-slate-300 space-y-2.5 ${
                               selectedSkill?.id === s.id ? 'ring-2 ring-purple-400 border-purple-300' : 'border-slate-200/90'
@@ -418,7 +420,7 @@ export function SkillsPage() {
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   void handleSelectSkill(s.id);
-                                  handleSetViewMode('list');
+                                  runViewTransition(() => handleSetViewMode('list'));
                                 }}
                                 className="text-[10px] text-blue-600 hover:underline font-bold cursor-pointer"
                               >
@@ -437,12 +439,13 @@ export function SkillsPage() {
 
           {/* MODE 2: MASTER LIST & DETAIL INSPECTOR */}
           {viewMode === 'list' && (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 tab-panel-enter">
               {/* Left Column: Skill List */}
-              <div className="lg:col-span-1 space-y-3">
+              <div className="lg:col-span-1 space-y-3 stagger-children">
                 {skills.map((skill) => (
                   <div
                     key={skill.id}
+                    data-spotlight="true"
                     onClick={() => { void handleSelectSkill(skill.id); }}
                     className={`p-4 rounded-2xl border scroll-box-lift cursor-pointer ${
                       selectedSkill?.id === skill.id
@@ -492,7 +495,7 @@ export function SkillsPage() {
               {/* Right Column: Skill Detail Panel */}
               <div className="lg:col-span-2">
                 {selectedSkill ? (
-                  <div className="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-6 space-y-6 shadow-xs">
+                  <div key={selectedSkill.id} data-spotlight="true" className="bg-white border border-slate-200/90 rounded-2xl sm:rounded-3xl p-5 sm:p-6 space-y-6 shadow-xs tab-panel-enter">
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                       <div className="min-w-0">
                         {selectedSkill.category && (
@@ -622,9 +625,9 @@ export function SkillsPage() {
 
           {/* MODE 3: CATEGORY GALLERY */}
           {viewMode === 'category' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 tab-panel-enter stagger-children">
               {Array.from(skillsByCategory.entries()).map(([cat, catSkills]) => (
-                <div key={cat} className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs space-y-4">
+                <div key={cat} data-spotlight="true" className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-xs space-y-4 scroll-box-lift conic-beam-ring">
                   <div className="flex justify-between items-center pb-2 border-b border-slate-100">
                     <div>
                       <h3 className="text-sm font-bold text-slate-900">{cat}</h3>
@@ -641,8 +644,9 @@ export function SkillsPage() {
                         key={s.id}
                         onClick={() => {
                           void handleSelectSkill(s.id);
-                          handleSetViewMode('list');
+                          runViewTransition(() => handleSetViewMode('list'));
                         }}
+                        data-spotlight="true"
                         className="p-3 bg-slate-50/80 hover:bg-purple-50/30 rounded-xl border border-slate-200/90 scroll-box-lift cursor-pointer flex items-center justify-between gap-2"
                       >
                         <div className="min-w-0">

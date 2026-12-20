@@ -261,7 +261,7 @@ export const GraduationPage: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 stagger-children">
           {/* 1. Academic Requirements */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-blue-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
+          <div data-spotlight="true" className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-blue-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -297,7 +297,7 @@ export const GraduationPage: React.FC = () => {
           </div>
 
           {/* 2. Individual Project */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-indigo-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
+          <div data-spotlight="true" className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-indigo-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -333,7 +333,7 @@ export const GraduationPage: React.FC = () => {
           </div>
 
           {/* 3. Group Project */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-purple-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
+          <div data-spotlight="true" className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-purple-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -369,7 +369,7 @@ export const GraduationPage: React.FC = () => {
           </div>
 
           {/* 4. Final Documentation */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-emerald-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
+          <div data-spotlight="true" className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-emerald-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -405,7 +405,7 @@ export const GraduationPage: React.FC = () => {
           </div>
 
           {/* 5. Defense Preparation */}
-          <div className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-amber-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
+          <div data-spotlight="true" className="p-4 bg-slate-50/90 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-amber-300 hover:shadow-xs hover:-translate-y-0.5 scroll-box-lift">
             <div>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="min-w-0 flex-1">
@@ -665,11 +665,12 @@ export const GraduationPage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 stagger-children">
           {activeProjects.map((project, idx) => (
             <div
               key={project.id}
-              className="p-6 bg-slate-50/70 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-slate-300 transition-colors"
+              data-spotlight="true"
+              className="p-6 bg-slate-50/70 border border-slate-200/80 rounded-2xl flex flex-col justify-between hover:border-blue-200 hover:shadow-sm hover:-translate-y-0.5 scroll-box-lift conic-beam-ring"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">

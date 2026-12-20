@@ -332,13 +332,13 @@ export const PlanningPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={handleGenerateFactualSummary}
-            className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-bold transition shadow-2xs"
+            className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-bold scroll-box-lift shadow-2xs cursor-pointer"
           >
             📊 Generate Factual Summary
           </button>
           <button
             onClick={() => setIsOutcomeModalOpen(true)}
-            className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition shadow-sm active:scale-95"
+            className="btn-sheen px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold scroll-box-lift shadow-sm active:scale-95 cursor-pointer"
           >
             + Add Planned Outcome
           </button>
