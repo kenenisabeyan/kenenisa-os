@@ -141,23 +141,16 @@ export const WorkflowComparisonSection: React.FC = () => {
             return (
               <div
                 key={col.variant}
-                className={`relative rounded-2xl overflow-clip flex flex-col scroll-box-lift ${
+                className={`relative rounded-2xl overflow-clip flex flex-col scroll-box-lift transition-[border-color,box-shadow] duration-200 ${
                   isUnified
-                    ? 'bg-white border border-slate-200/90 shadow-xl shadow-slate-900/5 scroll-reveal-right delay-200'
-                    : 'bg-slate-50/90 border border-slate-200/90 shadow-xs scroll-reveal-left delay-100'
+                    ? 'bg-white border border-[#20B5D6]/40 hover:border-[#20B5D6]/70 shadow-[0_12px_32px_-12px_rgba(15,23,42,0.08)] scroll-reveal-right delay-200'
+                    : 'bg-slate-50/85 border border-slate-200/90 hover:border-slate-300 shadow-2xs scroll-reveal-left delay-100'
                 }`}
               >
-                {/* Crisp 3px accent hairline only on the KENENISA OS panel */}
-                {isUnified ? (
-                  <div className="h-[3px] w-full bg-gradient-to-r from-[#20B5D6] via-sky-500 to-[#FE721D]" />
-                ) : (
-                  <div className="h-[3px] w-full bg-slate-200/90" />
-                )}
-
                 {/* Panel Header */}
                 <div
                   className={`px-5 py-4 sm:px-7 sm:py-5 border-b flex flex-wrap items-center justify-between gap-3 ${
-                    isUnified ? 'border-slate-100 bg-white' : 'border-slate-200/80 bg-slate-100/55'
+                    isUnified ? 'border-slate-100 bg-white' : 'border-slate-200/75 bg-slate-100/50'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -218,7 +211,7 @@ export const WorkflowComparisonSection: React.FC = () => {
                       >
                         {/* Synchronized left highlight edge */}
                         <span
-                          className={`absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full transition-opacity duration-150 ${
+                          className={`absolute left-0 top-2.5 bottom-2.5 w-[2px] rounded-r-full transition-opacity duration-150 ${
                             isUnified ? 'bg-[#20B5D6]' : 'bg-[#FE721D]'
                           } ${isRowActive ? 'opacity-100' : 'opacity-0'}`}
                           aria-hidden="true"
