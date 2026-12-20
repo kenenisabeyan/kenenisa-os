@@ -25,7 +25,7 @@
 | **Security &amp; Cryptography** | `Argon2 0.45.1` (`Argon2id`), `Helmet 8.3`, `express-rate-limit 8.7`, `CORS 2.8.5`, `cookie-parser 1.4.7`, Node `crypto` (`SHA-256`, `AES-256-GCM`) | Memory-hard password hashing, `HttpOnly` cookie sessions, RBAC (`OWNER`/`ADMIN`/`USER`), encrypted integration tokens &amp; 3-tier rate limits |
 | **Contracts &amp; Serialization** | `Zod 3.23`, `ExcelJS 4.4`, `dotenv 16.4` | Shared validation parity via `@kenenisa-os/shared` &amp; styled 3-sheet `.xlsx` reporting |
 | **AI Core &amp; Telemetry** | `OpenAI SDK 7.47`, Gemini REST Adapter, `GroundedReasoningEngine`, `Pino 10.3.1`, `AsyncLocalStorage`, `process.hrtime.bigint()` | Resilient provider factory with automatic DB-grounded fallback, microsecond SQL spans &amp; `Server-Timing` headers |
-| **Testing &amp; Code Quality** | `Vitest 2.1`, `Supertest 7.0`, `jsdom 29.1.1`, `Playwright 1.47`, `ESLint 9`, `Prettier 3.3`, `tsx 4.19` | `21` API suites, `16` Web suites (`64` tests), `10` Playwright E2E specs, zero-warning CI lint |
+| **Testing &amp; Code Quality** | `Vitest 2.1`, `Supertest 7.0`, `jsdom 29.1.1`, `Playwright 1.47`, `ESLint 9`, `Prettier 3.3`, `tsx 4.19` | `21` API suites, `16` Web suites (`66` tests), `10` Playwright E2E specs, zero-warning CI lint |
 | **Hosting &amp; Delivery** | `Vercel` ([`vercel.json`](../../vercel.json)), `Render` ([`render.yaml`](../../render.yaml)), `Docker` + `Nginx`, `GitHub Actions` ([`ci.yml`](../../.github/workflows/ci.yml)) | Edge CDN SPA caching (`no-store` HTML, immutable assets), PaaS API hosting &amp; 3-stage CI |
 
 ---

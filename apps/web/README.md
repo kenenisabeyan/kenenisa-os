@@ -11,7 +11,7 @@
 [![Vite 5](https://img.shields.io/badge/Vite-5.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![React Router 7](https://img.shields.io/badge/Router-v7.18-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)](https://reactrouter.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Web Tests](https://img.shields.io/badge/Vitest-64/64_Passing-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--build)
+[![Web Tests](https://img.shields.io/badge/Vitest-66/66_Passing-22C55E?style=for-the-badge&logo=vitest&logoColor=white)](#-testing--build)
 
 </div>
 
@@ -73,7 +73,7 @@ npm run dev:web
 # Compile strict TypeScript & production Vite bundle into dist/
 npm run build --workspace=@kenenisa-os/web
 
-# Run Vitest unit suite (64 tests across 16 files) & Playwright E2E (10 specs)
+# Run Vitest unit suite (66 tests across 16 files) & Playwright E2E (10 specs)
 npm test --workspace=@kenenisa-os/web
 npm run test:e2e --workspace=@kenenisa-os/web
 ```

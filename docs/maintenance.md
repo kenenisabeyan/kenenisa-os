@@ -18,7 +18,7 @@ Engineering reference for routine maintenance, schema/session hygiene, cold-star
 | Cadence | Maintenance Task | Command / Interface | Target Outcome |
 | :--- | :--- | :--- | :--- |
 | **Daily / Per Deploy** | Liveness &amp; DB readiness verify | `GET /api/v1/health` · `GET /api/v1/ready` | Confirms Express process (`200 ok`) &amp; PostgreSQL connection within `2s` probe budget |
-| **Weekly** | Expired &amp; revoked session purge | `npm run db:cleanup-sessions --workspace=apps/api` | Keeps `Session` table lean via `cleanupExpiredSessions()` without disrupting active logins |
+| **Weekly** | Expired &amp; revoked session purge | `npm run db:cleanup-sessions --workspace=apps/api` or `/app/users` → *Purge Stale Sessions* | Keeps `Session` table lean via `cleanupExpiredSessions()` without disrupting active logins |
 | **Weekly** | Query &amp; route latency audit | `PerformanceInspectorModal` · `Server-Timing` (`db;dur`) · Pino `> 150ms` warnings | Flags SQL regressions (`P95`, query count spikes) before users notice UI lag |
 | **Before Every Release** | Static, lint, format &amp; build gates | `npm run typecheck && npm run lint && npm run format:check && npm run build` | Enforces zero TS errors, `0` ESLint warnings, Prettier alignment, and Vite/TSC output |
 | **Schema Change** | Safe additive migration workflow | `npx prisma migrate status` → `npx prisma migrate deploy` | Applies additive migrations cleanly; never runs `migrate reset` on shared/prod DB |

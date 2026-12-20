@@ -1,11 +1,11 @@
 import type { Request, Response, NextFunction } from 'express';
 import { UserService } from './user.service.js';
 import { sendSuccess } from '../../utils/response.js';
-import {
-  adminResetUserPasswordSchema,
-  createUserSchema,
-  updateUserSchema,
-  usersQuerySchema,
+import type {
+  AdminResetUserPasswordInput,
+  CreateUserInput,
+  UpdateUserInput,
+  UsersQueryInput,
 } from '@kenenisa-os/shared';
 import type { AuthenticatedRequest } from '../auth/auth.types.js';
 
@@ -15,7 +15,7 @@ export class UserController {
    */
   public static async getAllUsers(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
-      const validatedQuery = usersQuerySchema.parse(req.query);
+      const validatedQuery = req.query as unknown as UsersQueryInput;
       const users = await UserService.getAllUsers(validatedQuery);
       sendSuccess({
         res,
@@ -77,7 +77,7 @@ export class UserController {
   public static async createUser(req: Request, res: Response, next: NextFunction): Promise<void> {
     try {
       const authReq = req as AuthenticatedRequest;
-      const validatedInput = createUserSchema.parse(req.body);
+      const validatedInput = req.body as CreateUserInput;
       const ipAddress = req.ip || req.socket.remoteAddress;
 
       const user = await UserService.createUser(
@@ -106,7 +106,7 @@ export class UserController {
     try {
       const authReq = req as AuthenticatedRequest;
       const id = req.params.id as string;
-      const validatedInput = updateUserSchema.parse(req.body);
+      const validatedInput = req.body as UpdateUserInput;
       const ipAddress = req.ip || req.socket.remoteAddress;
 
       const user = await UserService.updateUser(
@@ -172,7 +172,7 @@ export class UserController {
     try {
       const authReq = req as AuthenticatedRequest;
       const id = req.params.id as string;
-      const validatedInput = adminResetUserPasswordSchema.parse(req.body);
+      const validatedInput = req.body as AdminResetUserPasswordInput;
       const ipAddress = req.ip || req.socket.remoteAddress;
 
       await UserService.resetUserPassword(

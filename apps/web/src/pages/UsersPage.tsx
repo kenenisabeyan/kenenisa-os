@@ -1,19 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
+  adminResetUserPasswordSchema,
   createUserSchema,
   PASSWORD_MIN_LENGTH,
   updateUserSchema,
   type CreateUserInput,
   type PublicUserDto,
   type UserRole,
+  type UserSecuritySummaryDto,
 } from '@kenenisa-os/shared';
 import { useAuth } from '../features/auth/useAuth.js';
 import {
+  cleanupStaleSessions,
   createUser,
   deleteUser,
-  fetchUserById,
+  fetchUserSecurity,
   fetchUsers,
+  resetUserPassword,
+  revokeUserSessions,
   updateUser,
 } from '../features/users/api.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
@@ -49,7 +54,9 @@ export const UsersPage: React.FC = () => {
   const { showToast } = useToast();
   const navigate = useNavigate();
 
-  const isOwnerOrAdmin = user?.role === 'OWNER' || user?.role === 'ADMIN';
+  const isOwner = user?.role === 'OWNER';
+  const isOwnerOrAdmin = isOwner || user?.role === 'ADMIN';
+  const canManageAccount = (target: PublicUserDto) => isOwner || target.role !== 'OWNER';
 
   const [users, setUsers] = useState<PublicUserDto[]>(
     () => getCachedApiData<{ users: PublicUserDto[] }>('/api/v1/users')?.users || [],
@@ -94,7 +101,19 @@ export const UsersPage: React.FC = () => {
 
   // Inspect User Modal state
   const [inspectedUser, setInspectedUser] = useState<PublicUserDto | null>(null);
+  const [inspectedSecurity, setInspectedSecurity] = useState<UserSecuritySummaryDto | null>(null);
   const [isInspectLoading, setIsInspectLoading] = useState(false);
+  const [isRevokingUserSessions, setIsRevokingUserSessions] = useState(false);
+
+  // Admin Password Reset Modal state
+  const [resettingUser, setResettingUser] = useState<PublicUserDto | null>(null);
+  const [resetPasswordValue, setResetPasswordValue] = useState('');
+  const [showResetPassword, setShowResetPassword] = useState(false);
+  const [resetPasswordError, setResetPasswordError] = useState<string | null>(null);
+  const [isResettingPassword, setIsResettingPassword] = useState(false);
+
+  // Session Hygiene Maintenance state
+  const [isCleaningSessions, setIsCleaningSessions] = useState(false);
 
   // Edit User Modal state
   const [editingUser, setEditingUser] = useState<PublicUserDto | null>(null);
@@ -176,14 +195,86 @@ export const UsersPage: React.FC = () => {
 
   const handleOpenInspect = async (usr: PublicUserDto) => {
     setInspectedUser(usr);
+    setInspectedSecurity(null);
     setIsInspectLoading(true);
     try {
-      const latest = await fetchUserById(usr.id);
-      setInspectedUser(latest);
+      const summary = await fetchUserSecurity(usr.id);
+      setInspectedUser(summary.user);
+      setInspectedSecurity(summary);
     } catch {
-      // Keep optimistic row payload if inspect fetch hits transient error
+      // Keep optimistic row payload if security summary fetch fails transiently
     } finally {
       setIsInspectLoading(false);
+    }
+  };
+
+  const handleCleanupSessions = async () => {
+    setIsCleaningSessions(true);
+    try {
+      const res = await cleanupStaleSessions();
+      showToast(`Maintenance complete: purged ${res.deletedCount} expired/revoked session(s)`, 'success');
+      if (inspectedUser) {
+        void handleOpenInspect(inspectedUser);
+      }
+    } catch (err: unknown) {
+      showToast(isApiError(err) ? err.message : 'Failed to purge stale sessions', 'error');
+    } finally {
+      setIsCleaningSessions(false);
+    }
+  };
+
+  const handleRevokeAllUserSessions = async (targetUser: PublicUserDto) => {
+    setIsRevokingUserSessions(true);
+    try {
+      const res = await revokeUserSessions(targetUser.id);
+      showToast(`Force signed out ${targetUser.displayName} (${res.revokedCount} session(s) revoked)`, 'info');
+      void handleOpenInspect(targetUser);
+    } catch (err: unknown) {
+      showToast(isApiError(err) ? err.message : 'Failed to revoke user sessions', 'error');
+    } finally {
+      setIsRevokingUserSessions(false);
+    }
+  };
+
+  const handleOpenResetPassword = (targetUser: PublicUserDto) => {
+    setResettingUser(targetUser);
+    setResetPasswordValue('');
+    setShowResetPassword(false);
+    setResetPasswordError(null);
+  };
+
+  const handleResetPasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resettingUser) return;
+    setResetPasswordError(null);
+
+    const validation = adminResetUserPasswordSchema.safeParse({
+      newPassword: resetPasswordValue,
+    });
+    if (!validation.success) {
+      setResetPasswordError(validation.error.errors[0]?.message || 'Password validation failed');
+      return;
+    }
+
+    setIsResettingPassword(true);
+    try {
+      await resetUserPassword(resettingUser.id, validation.data);
+      showToast(`Password reset for ${resettingUser.displayName}; all active sessions revoked`, 'success');
+      const target = resettingUser;
+      setResettingUser(null);
+      if (inspectedUser?.id === target.id) {
+        void handleOpenInspect(target);
+      }
+    } catch (err: unknown) {
+      const message = isApiError(err)
+        ? err.message
+        : err instanceof Error
+        ? err.message
+        : 'Failed to reset user password.';
+      setResetPasswordError(message);
+      showToast(message, 'error');
+    } finally {
+      setIsResettingPassword(false);
     }
   };
 
@@ -379,6 +470,16 @@ export const UsersPage: React.FC = () => {
 
             <button
               type="button"
+              onClick={() => void handleCleanupSessions()}
+              disabled={isCleaningSessions}
+              className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 scroll-surface-transition disabled:opacity-50 cursor-pointer"
+              title="Purge expired and revoked session records from PostgreSQL"
+            >
+              {isCleaningSessions ? 'Cleaning...' : 'Purge Stale Sessions'}
+            </button>
+
+            <button
+              type="button"
               id="open-provision-user-btn"
               onClick={() => {
                 resetCreateForm();
@@ -548,6 +649,7 @@ export const UsersPage: React.FC = () => {
               <tbody key={filterTransitionKey} className="divide-y divide-slate-100 tab-panel-enter">
                 {filteredUsers.map((usr) => {
                   const isSelf = usr.id === user?.id;
+                  const canManage = canManageAccount(usr);
                   return (
                     <tr key={usr.id} className="hover:bg-slate-50/80">
                       <td className="py-3.5 px-4">
@@ -603,30 +705,38 @@ export const UsersPage: React.FC = () => {
                           >
                             Inspect
                           </button>
-                          <button
-                            type="button"
-                            onClick={() => handleOpenEdit(usr)}
-                            className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 scroll-surface-transition cursor-pointer"
-                          >
-                            Edit
-                          </button>
-                          {!isSelf && (
+                          {canManage ? (
                             <>
                               <button
                                 type="button"
-                                onClick={() => void handleToggleStatus(usr)}
-                                className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 scroll-surface-transition cursor-pointer"
+                                onClick={() => handleOpenEdit(usr)}
+                                className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 scroll-surface-transition cursor-pointer"
                               >
-                                {usr.isActive ? 'Suspend' : 'Activate'}
+                                Edit
                               </button>
-                              <button
-                                type="button"
-                                onClick={() => setDeletingUser(usr)}
-                                className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 scroll-surface-transition cursor-pointer"
-                              >
-                                Delete
-                              </button>
+                              {!isSelf && (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleToggleStatus(usr)}
+                                    className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 scroll-surface-transition cursor-pointer"
+                                  >
+                                    {usr.isActive ? 'Suspend' : 'Activate'}
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setDeletingUser(usr)}
+                                    className="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 scroll-surface-transition cursor-pointer"
+                                  >
+                                    Delete
+                                  </button>
+                                </>
+                              )}
                             </>
+                          ) : (
+                            <span className="px-2 py-1 text-[10px] font-bold rounded-lg bg-purple-50 text-purple-700 border border-purple-200">
+                              Owner Protected
+                            </span>
                           )}
                         </div>
                       </td>
@@ -644,6 +754,7 @@ export const UsersPage: React.FC = () => {
         >
           {filteredUsers.map((usr) => {
             const isSelf = usr.id === user?.id;
+            const canManage = canManageAccount(usr);
             return (
               <div
                 key={usr.id}
@@ -705,30 +816,38 @@ export const UsersPage: React.FC = () => {
                     Inspect
                   </button>
                   <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => handleOpenEdit(usr)}
-                      className="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 scroll-surface-transition cursor-pointer"
-                    >
-                      Edit
-                    </button>
-                    {!isSelf && (
+                    {canManage ? (
                       <>
                         <button
                           type="button"
-                          onClick={() => void handleToggleStatus(usr)}
-                          className="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 scroll-surface-transition cursor-pointer"
+                          onClick={() => handleOpenEdit(usr)}
+                          className="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 scroll-surface-transition cursor-pointer"
                         >
-                          {usr.isActive ? 'Suspend' : 'Activate'}
+                          Edit
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeletingUser(usr)}
-                          className="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 scroll-surface-transition cursor-pointer"
-                        >
-                          Delete
-                        </button>
+                        {!isSelf && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => void handleToggleStatus(usr)}
+                              className="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 scroll-surface-transition cursor-pointer"
+                            >
+                              {usr.isActive ? 'Suspend' : 'Activate'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDeletingUser(usr)}
+                              className="px-2.5 py-1.5 text-[11px] font-bold rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 scroll-surface-transition cursor-pointer"
+                            >
+                              Delete
+                            </button>
+                          </>
+                        )}
                       </>
+                    ) : (
+                      <span className="px-2 py-1 text-[10px] font-bold rounded-lg bg-purple-50 text-purple-700 border border-purple-200">
+                        Owner Protected
+                      </span>
                     )}
                   </div>
                 </div>
@@ -809,27 +928,82 @@ export const UsersPage: React.FC = () => {
                   <span className="text-slate-400">Updated</span>
                   <span className="text-slate-800">{formatDate(inspectedUser.updatedAt)}</span>
                 </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-slate-400">Active Sessions</span>
+                  <span className="text-blue-700 font-bold">
+                    {inspectedSecurity ? inspectedSecurity.activeSessionCount : '—'}
+                  </span>
+                </div>
               </div>
-            </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center gap-2 flex-wrap">
-              <button
-                type="button"
-                onClick={() => handleOpenEdit(inspectedUser)}
-                className="flex-1 py-2 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs scroll-box-lift cursor-pointer"
-              >
-                Edit Profile &amp; Role
-              </button>
-              {inspectedUser.id !== user?.id && (
-                <button
-                  type="button"
-                  onClick={() => void handleToggleStatus(inspectedUser)}
-                  className="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs scroll-surface-transition cursor-pointer"
-                >
-                  {inspectedUser.isActive ? 'Suspend' : 'Activate'}
-                </button>
+              {inspectedSecurity && inspectedSecurity.recentAuditLogs.length > 0 && (
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-slate-500 block">
+                    Recent Security Audit Trail
+                  </span>
+                  <div className="space-y-1.5 max-h-40 overflow-y-auto custom-scrollbar">
+                    {inspectedSecurity.recentAuditLogs.map((log) => (
+                      <div
+                        key={log.id}
+                        className="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80 text-[11px]"
+                      >
+                        <span className="font-mono font-bold text-slate-800 truncate">{log.action}</span>
+                        <span className="text-slate-400 font-mono shrink-0">
+                          {formatDate(log.createdAt)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
+
+            {canManageAccount(inspectedUser) ? (
+              <div className="pt-4 border-t border-slate-100 space-y-2">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => handleOpenEdit(inspectedUser)}
+                    className="flex-1 py-2 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs scroll-box-lift cursor-pointer"
+                  >
+                    Edit Profile &amp; Role
+                  </button>
+                  {inspectedUser.id !== user?.id && (
+                    <button
+                      type="button"
+                      onClick={() => void handleToggleStatus(inspectedUser)}
+                      className="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs scroll-surface-transition cursor-pointer"
+                    >
+                      {inspectedUser.isActive ? 'Suspend' : 'Activate'}
+                    </button>
+                  )}
+                </div>
+
+                {inspectedUser.id !== user?.id && (
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenResetPassword(inspectedUser)}
+                      className="flex-1 py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold text-xs scroll-surface-transition cursor-pointer"
+                    >
+                      Reset Password
+                    </button>
+                    <button
+                      type="button"
+                      disabled={isRevokingUserSessions}
+                      onClick={() => void handleRevokeAllUserSessions(inspectedUser)}
+                      className="flex-1 py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs scroll-surface-transition disabled:opacity-50 cursor-pointer"
+                    >
+                      {isRevokingUserSessions ? 'Revoking...' : 'Force Sign Out'}
+                    </button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="pt-4 border-t border-slate-100 text-[11px] font-semibold text-purple-700 bg-purple-50 border border-purple-200 rounded-xl p-3">
+                Owner Protected: Only an authenticated Owner account may modify, reset credentials for, or revoke sessions on this account.
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -969,7 +1143,7 @@ export const UsersPage: React.FC = () => {
                 >
                   <option value="USER">USER (Standard Access)</option>
                   <option value="ADMIN">ADMIN (Administrative Access)</option>
-                  <option value="OWNER">OWNER (Full System Privilege)</option>
+                  {isOwner && <option value="OWNER">OWNER (Full System Privilege)</option>}
                 </select>
               </div>
 
@@ -1083,7 +1257,7 @@ export const UsersPage: React.FC = () => {
                 >
                   <option value="USER">USER (Standard Access)</option>
                   <option value="ADMIN">ADMIN (Administrative Access)</option>
-                  <option value="OWNER">OWNER (Full System Privilege)</option>
+                  {isOwner && <option value="OWNER">OWNER (Full System Privilege)</option>}
                 </select>
                 {editingUser.id === user?.id && (
                   <p className="text-[11px] text-amber-600 mt-1">
@@ -1156,6 +1330,81 @@ export const UsersPage: React.FC = () => {
                 {isDeleting ? 'Deleting...' : 'Confirm Delete'}
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Admin Password Reset Modal */}
+      {resettingUser && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fade-in">
+          <div className="w-full max-w-md bg-white border border-slate-200/90 rounded-2xl shadow-2xl p-6 space-y-4 animate-in zoom-in-95 duration-200">
+            <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+              <div>
+                <h3 className="text-base font-bold text-slate-900">Reset User Password</h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Sets a new Argon2id password for <strong>{resettingUser.displayName}</strong> and invalidates all active device sessions.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setResettingUser(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                aria-label="Close reset password modal"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {resetPasswordError && (
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
+                {resetPasswordError}
+              </div>
+            )}
+
+            <form onSubmit={(e) => void handleResetPasswordSubmit(e)} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                  New Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showResetPassword ? 'text' : 'password'}
+                    value={resetPasswordValue}
+                    onChange={(e) => setResetPasswordValue(e.target.value)}
+                    placeholder={`Min. ${PASSWORD_MIN_LENGTH} characters`}
+                    disabled={isResettingPassword}
+                    className="w-full px-3 py-2 pr-14 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowResetPassword((prev) => !prev)}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-500 hover:text-slate-800 px-1.5 py-0.5 rounded bg-slate-200/70 cursor-pointer"
+                  >
+                    {showResetPassword ? 'Hide' : 'Show'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setResettingUser(null)}
+                  disabled={isResettingPassword}
+                  className="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isResettingPassword}
+                  className="btn-sheen py-2 px-4 rounded-xl bg-[#FE721D] hover:bg-[#e56315] text-white font-bold text-xs shadow-sm cursor-pointer"
+                >
+                  {isResettingPassword ? 'Resetting...' : 'Reset & Revoke Sessions'}
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

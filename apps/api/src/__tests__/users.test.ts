@@ -103,7 +103,7 @@ describe('User Management API Test Suite (Owner / Admin Hierarchical RBAC)', () 
 
   let ownerToken: string;
 
-  const mockSessionFor = (targetUser: typeof mockOwner) => {
+  const mockSessionFor = (targetUser: { id: string; role: UserRole } & Record<string, unknown>) => {
     const { rawToken, tokenHash } = generateSessionToken();
     const mockSessionRepo = prisma.session as unknown as MockPrismaSession;
     mockSessionRepo.findUnique.mockResolvedValue({
@@ -244,14 +244,14 @@ describe('User Management API Test Suite (Owner / Admin Hierarchical RBAC)', () 
       .set('Cookie', [`auth_session=${ownerToken}`])
       .send({ role: 'USER' });
 
-    expect(roleRes.status).toBe(400);
+    expect(roleRes.status).toBe(422);
 
     const deactivateRes = await request(app)
       .patch(`/api/v1/users/${mockOwner.id}`)
       .set('Cookie', [`auth_session=${ownerToken}`])
       .send({ isActive: false });
 
-    expect(deactivateRes.status).toBe(400);
+    expect(deactivateRes.status).toBe(422);
   });
 
   it('8. POST /api/v1/users/:id/revoke-sessions revokes all active sessions', async () => {
@@ -277,7 +277,7 @@ describe('User Management API Test Suite (Owner / Admin Hierarchical RBAC)', () 
       .set('Cookie', [`auth_session=${ownerToken}`])
       .send({ newPassword: 'short' });
 
-    expect(weakRes.status).toBe(400);
+    expect(weakRes.status).toBe(422);
 
     mockUserRepo.findUnique.mockResolvedValue(mockStandardUser);
     mockUserRepo.update.mockResolvedValue(mockStandardUser);

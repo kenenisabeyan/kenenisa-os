@@ -399,7 +399,7 @@ curl -s http://localhost:3000/api/v1/ready
 
 ## 🧪 Testing & Quality Gates
 
-KENENISA OS enforces zero-warning TypeScript & ESLint validation in CI alongside **21 API suites (Vitest + Supertest)**, **16 Web unit suites (64 Vitest + JSDOM tests)**, and **10 Playwright E2E specs**:
+KENENISA OS enforces zero-warning TypeScript & ESLint validation in CI alongside **21 API suites (Vitest + Supertest)**, **16 Web unit suites (66 Vitest + JSDOM tests)**, and **10 Playwright E2E specs**:
 
 ```bash
 npm run typecheck                  # Strict monorepo TS project references + Web typecheck

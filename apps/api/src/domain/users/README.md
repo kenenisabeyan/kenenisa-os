@@ -29,7 +29,7 @@ userRouter.use(requireAuth, requireRole('OWNER', 'ADMIN'));
 - Unauthenticated requests &rarr; **`401 Unauthorized`**
 - Authenticated `USER` role accounts &rarr; **`403 Forbidden`**
 - `ADMIN` attempting to provision, escalate to, modify, reset password on, revoke sessions for, suspend, or delete an `OWNER` &rarr; **`403 Forbidden`** (`AuthorizationError`)
-- Self-role downgrade, self-deactivation, or self-deletion &rarr; **`400 Bad Request`** (`ValidationError`)
+- Self-role downgrade, self-deactivation, or self-deletion &rarr; **`422 Unprocessable Entity`** (`ValidationError`)
 - Sanitized DTO projection via `toPublicUser()` guarantees `passwordHash` and token hashes never leave the server.
 
 ---
