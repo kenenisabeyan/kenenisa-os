@@ -163,37 +163,10 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
     return () => clearInterval(interval);
   }, [autoTourActive, steps.length]);
 
-  // Generate 100% smooth C2-continuous serpentine ribbon path
-  const stepHeight = 440;
-  const topPadding = 180;
-  const totalSvgHeight = steps.length * stepHeight + topPadding;
-
-  let pathD = `M 50 0 L 50 ${topPadding} `;
-  for (let i = 0; i < steps.length - 1; i++) {
-    const yStart = topPadding + i * stepHeight;
-    const yEnd = topPadding + (i + 1) * stepHeight;
-    const yMid = (yStart + yEnd) / 2;
-
-    // Tight localized sway curving right around step numbers (xSway = 55 right, 45 left)
-    const xSway = i % 2 === 0 ? 55 : 45;
-
-    pathD += `C 50 ${yStart + 60}, ${xSway} ${yMid - 50}, ${xSway} ${yMid} `;
-    pathD += `C ${xSway} ${yMid + 50}, 50 ${yEnd - 60}, 50 ${yEnd} `;
-  }
-  pathD += `L 50 ${totalSvgHeight} `;
-
   return (
     <div className="w-full relative overflow-x-clip py-16 sm:py-20 px-4 sm:px-8 lg:px-12 font-sans bg-slate-50/40">
-      {/* ── WATER FLOW & AMBIENT PULSE ANIMATION KEYFRAMES ───────────────────── */}
+      {/* ── AMBIENT PULSE ANIMATION KEYFRAMES ─────────────────────────────────── */}
       <style>{`
-        @keyframes waterFlow {
-          0% {
-            stroke-dashoffset: 0;
-          }
-          100% {
-            stroke-dashoffset: -40;
-          }
-        }
         @keyframes waterPulse {
           0%, 100% {
             opacity: 0.65;
@@ -203,9 +176,6 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
             opacity: 0.95;
             transform: translate3d(0, 0, 0) scale(1.50);
           }
-        }
-        .animate-water-flow {
-          animation: waterFlow 0.75s linear infinite;
         }
         .animate-water-pulse {
           animation: waterPulse 1.8s ease-in-out infinite;
@@ -261,49 +231,8 @@ export const SerpentineRoadmap: React.FC<SerpentineRoadmapProps> = ({
           </div>
         </div>
 
-        {/* ── SERPENTINE TIMELINE ROADMAP GRAPHIC ────────────────────────────────── */}
+        {/* ── TIMELINE ROADMAP STEPS & MOBILE SPINE ──────────────────────────────── */}
         <div className="relative">
-          {/* Central Serpentine SVG Ribbon Line (Visible on Desktop md:) - GPU Composited */}
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 w-56 lg:w-64 xl:w-72 pointer-events-none z-0 transform-gpu will-change-transform">
-            <svg
-              className="w-full h-full"
-              preserveAspectRatio="none"
-              viewBox={`0 0 100 ${totalSvgHeight}`}
-            >
-              <defs>
-                <linearGradient id="serpentineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#20B5D6" />
-                  <stop offset="25%" stopColor="#FE721D" />
-                  <stop offset="50%" stopColor="#20B5D6" />
-                  <stop offset="75%" stopColor="#FE721D" />
-                  <stop offset="100%" stopColor="#20B5D6" />
-                </linearGradient>
-              </defs>
-
-              {/* Outer 3D Gradient Ribbon Track (GPU Composited) */}
-              <path
-                d={pathD}
-                fill="none"
-                stroke="url(#serpentineGradient)"
-                strokeWidth="32"
-                strokeLinecap="round"
-                className="opacity-95"
-                style={{ filter: 'drop-shadow(0px 10px 14px rgba(15, 23, 42, 0.22))' }}
-              />
-
-              {/* Inner White Animated Water Flow Capsule Slots */}
-              <path
-                d={`M 50 0 L 50 ${totalSvgHeight}`}
-                fill="none"
-                stroke="#FFFFFF"
-                strokeWidth="6.5"
-                strokeLinecap="round"
-                strokeDasharray="18 22"
-                className="animate-water-flow opacity-95"
-              />
-            </svg>
-          </div>
-
           {/* ── Interactive Mobile Stage Switcher & Flow Bar (Visible on Mobile) ── */}
           <div className="md:hidden flex items-center justify-between bg-white/95 p-2.5 rounded-2xl border border-slate-200/90 shadow-sm mb-6 relative z-20">
             <div className="flex items-center gap-1.5 overflow-x-auto touch-pan-x scroll-snap-track no-scrollbar py-0.5">

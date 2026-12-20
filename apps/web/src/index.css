@@ -242,20 +242,7 @@ dialog {
   animation: pulseGlow 4s ease-in-out infinite;
 }
 
-/* ── Serpentine & Mobile Timeline Left-Side Movement Animations ─────────── */
-@keyframes waterFlow {
-  from {
-    stroke-dashoffset: 40;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.animate-water-flow {
-  animation: waterFlow 1.6s linear infinite;
-}
-
+/* ── Mobile Timeline Left-Side Movement Animations ──────────────────────── */
 @keyframes laserTravelDown {
   0% {
     top: -5%;
