@@ -24,6 +24,7 @@ import {
 import { PageHeader } from '../components/layout/PageHeader.js';
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 export const PlanningPage: React.FC = () => {
   const { showToast } = useToast();
@@ -352,8 +353,8 @@ export const PlanningPage: React.FC = () => {
           {(['year', 'month', 'week', 'day'] as const).map((h) => (
             <button
               key={h}
-              onClick={() => setHorizon(h)}
-              className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold capitalize whitespace-nowrap transition cursor-pointer ${
+              onClick={() => runViewTransition(() => setHorizon(h))}
+              className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold capitalize whitespace-nowrap scroll-surface-transition cursor-pointer ${
                 horizon === h
                   ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-sm'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
@@ -418,7 +419,7 @@ export const PlanningPage: React.FC = () => {
         <>
           {/* YEAR VIEW */}
           {horizon === 'year' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="bg-white border border-slate-200/90 p-6 rounded-3xl col-span-2 shadow-xs space-y-3">
                   <h3 className="text-lg font-black text-slate-900 tracking-tight">
@@ -461,7 +462,7 @@ export const PlanningPage: React.FC = () => {
                     {outcomes.filter((o) => o.horizon === 'YEARLY').length} Outcomes
                   </span>
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-3 stagger-children">
                   {outcomes.filter((o) => o.horizon === 'YEARLY').length === 0 ? (
                     <div className="text-xs text-slate-400 italic p-6 text-center border border-dashed border-slate-200 rounded-2xl">
                       No yearly outcomes planned yet. Click "+ Add Planned Outcome" to create one.
@@ -470,7 +471,7 @@ export const PlanningPage: React.FC = () => {
                     outcomes
                       .filter((o) => o.horizon === 'YEARLY')
                       .map((o) => (
-                        <div key={o.id} className="p-4 bg-slate-50/80 hover:bg-blue-50/20 rounded-2xl border border-slate-200/90 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors shadow-2xs">
+                        <div key={o.id} data-spotlight="true" className="p-4 bg-slate-50/80 hover:bg-blue-50/20 rounded-2xl border border-slate-200/90 flex flex-col md:flex-row md:items-center justify-between gap-4 scroll-box-lift shadow-2xs">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2.5 flex-wrap">
                               <span className="font-bold text-slate-900 text-sm">{o.title}</span>
@@ -532,7 +533,7 @@ export const PlanningPage: React.FC = () => {
 
           {/* MONTH VIEW */}
           {horizon === 'month' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               <div className="bg-white border border-slate-200/90 p-6 rounded-3xl shadow-xs space-y-2">
                 <h3 className="text-lg font-black text-slate-900 tracking-tight">
                   {overviewData?.activeMonthPlan ? overviewData.activeMonthPlan.title : `Monthly Target (${selectedDate.split('-')[0]}-${selectedDate.split('-')[1]})`}
@@ -549,7 +550,7 @@ export const PlanningPage: React.FC = () => {
                     {outcomes.filter((o) => o.horizon === 'MONTHLY').length} Outcomes
                   </span>
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-3 stagger-children">
                   {outcomes.filter((o) => o.horizon === 'MONTHLY').length === 0 ? (
                     <div className="text-xs text-slate-400 italic p-6 text-center border border-dashed border-slate-200 rounded-2xl">
                       No monthly outcomes recorded for this period.
@@ -558,7 +559,7 @@ export const PlanningPage: React.FC = () => {
                     outcomes
                       .filter((o) => o.horizon === 'MONTHLY')
                       .map((o) => (
-                        <div key={o.id} className="p-4 bg-slate-50/80 hover:bg-blue-50/20 rounded-2xl border border-slate-200/90 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors shadow-2xs">
+                        <div key={o.id} data-spotlight="true" className="p-4 bg-slate-50/80 hover:bg-blue-50/20 rounded-2xl border border-slate-200/90 flex flex-col md:flex-row md:items-center justify-between gap-4 scroll-box-lift shadow-2xs">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2.5 flex-wrap">
                               <span className="font-bold text-slate-900 text-sm">{o.title}</span>
@@ -619,7 +620,7 @@ export const PlanningPage: React.FC = () => {
 
           {/* WEEK VIEW */}
           {horizon === 'week' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div className="bg-white border border-slate-200/90 p-6 rounded-3xl col-span-2 shadow-xs space-y-2">
                   <h3 className="text-lg font-black text-slate-900 tracking-tight">
@@ -644,7 +645,7 @@ export const PlanningPage: React.FC = () => {
                     {outcomes.filter((o) => o.horizon === 'WEEKLY').length} Outcomes
                   </span>
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-3 stagger-children">
                   {outcomes.filter((o) => o.horizon === 'WEEKLY').length === 0 ? (
                     <div className="text-xs text-slate-400 italic p-6 text-center border border-dashed border-slate-200 rounded-2xl">
                       No weekly outcomes configured.
@@ -653,7 +654,7 @@ export const PlanningPage: React.FC = () => {
                     outcomes
                       .filter((o) => o.horizon === 'WEEKLY')
                       .map((o) => (
-                        <div key={o.id} className="p-4 bg-slate-50/80 hover:bg-blue-50/20 rounded-2xl border border-slate-200/90 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors shadow-2xs">
+                        <div key={o.id} data-spotlight="true" className="p-4 bg-slate-50/80 hover:bg-blue-50/20 rounded-2xl border border-slate-200/90 flex flex-col md:flex-row md:items-center justify-between gap-4 scroll-box-lift shadow-2xs">
                           <div className="space-y-1">
                             <div className="flex items-center gap-2.5 flex-wrap">
                               <span className="font-bold text-slate-900 text-sm">{o.title}</span>
@@ -714,9 +715,9 @@ export const PlanningPage: React.FC = () => {
 
           {/* DAY VIEW */}
           {horizon === 'day' && (
-            <div className="space-y-6">
+            <div className="space-y-6 tab-panel-enter">
               {/* Daily Summary & Objectives */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 stagger-children">
                 <div className="bg-white border border-slate-200/90 p-5 rounded-2xl shadow-xs">
                   <span className="text-xs font-mono uppercase tracking-wider text-slate-500 block mb-1">TOTAL PLANNED</span>
                   <span className="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900">{overviewData?.todaySummary.totalPlanned || 0}</span>
@@ -752,7 +753,7 @@ export const PlanningPage: React.FC = () => {
                       {/* View Switcher: Visual Time-Grid vs List View */}
                       <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
                         <button
-                          onClick={() => handleSetDailyScheduleView('grid')}
+                          onClick={() => runViewTransition(() => handleSetDailyScheduleView('grid'))}
                           className={`px-3 py-1 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                             dailyScheduleView === 'grid'
                               ? 'bg-white text-blue-700 shadow-2xs'
@@ -762,7 +763,7 @@ export const PlanningPage: React.FC = () => {
                           ⏱️ Visual Grid
                         </button>
                         <button
-                          onClick={() => handleSetDailyScheduleView('list')}
+                          onClick={() => runViewTransition(() => handleSetDailyScheduleView('list'))}
                           className={`px-3 py-1 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                             dailyScheduleView === 'list'
                               ? 'bg-white text-blue-700 shadow-2xs'
@@ -791,7 +792,7 @@ export const PlanningPage: React.FC = () => {
 
                   {/* VISUAL TIME-GRID VIEW */}
                   {dailyScheduleView === 'grid' && (
-                    <div className="space-y-2 border border-slate-200 rounded-2xl p-3 bg-slate-50/50">
+                    <div className="space-y-2 border border-slate-200 rounded-2xl p-3 bg-slate-50/50 tab-panel-enter">
                       {['07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '22'].map((hr) => {
                         const hrNum = parseInt(hr, 10);
                         const matchedBlocks = (dailyData?.timeBlocks || []).filter((tb) => {
@@ -814,7 +815,8 @@ export const PlanningPage: React.FC = () => {
                                   {matchedBlocks.map((tb) => (
                                     <div
                                       key={tb.id}
-                                      className="p-3 bg-blue-50/80 border border-blue-200/90 rounded-xl flex items-center justify-between gap-3 shadow-2xs"
+                                      data-spotlight="true"
+                                      className="p-3 bg-blue-50/80 border border-blue-200/90 rounded-xl flex items-center justify-between gap-3 scroll-box-lift shadow-2xs"
                                     >
                                       <div className="min-w-0">
                                         <div className="flex items-center gap-2 flex-wrap">
@@ -878,14 +880,14 @@ export const PlanningPage: React.FC = () => {
 
                   {/* LIST VIEW */}
                   {dailyScheduleView === 'list' && (
-                    <div className="space-y-3">
+                    <div className="space-y-3 tab-panel-enter stagger-children">
                       {dailyData?.timeBlocks.length === 0 ? (
                         <div className="text-xs text-slate-400 italic p-6 text-center border border-dashed border-slate-200 rounded-2xl">
                           No time blocks scheduled for this date.
                         </div>
                       ) : (
                         dailyData?.timeBlocks.map((tb) => (
-                          <div key={tb.id} className="p-4 bg-slate-50/80 hover:bg-blue-50/20 rounded-2xl border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors shadow-2xs">
+                          <div key={tb.id} data-spotlight="true" className="p-4 bg-slate-50/80 hover:bg-blue-50/20 rounded-2xl border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3 scroll-box-lift shadow-2xs">
                             <div>
                               <div className="flex items-center space-x-3 flex-wrap gap-y-1">
                                 <span className="font-mono text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-lg border border-blue-100">
@@ -990,14 +992,14 @@ export const PlanningPage: React.FC = () => {
                       <h3 className="text-sm font-extrabold text-slate-900 tracking-tight">Ready Tasks Available</h3>
                       <p className="text-xs text-slate-500">1-click schedule into daily calendar</p>
                     </div>
-                    <div className="space-y-2.5">
+                    <div className="space-y-2.5 stagger-children">
                       {dailyData?.unscheduledReadyTasks.length === 0 ? (
                         <div className="text-xs text-slate-400 italic p-6 text-center border border-dashed border-slate-200 rounded-2xl">
                           No unscheduled ready tasks.
                         </div>
                       ) : (
                         dailyData?.unscheduledReadyTasks.slice(0, 6).map((t) => (
-                          <div key={t.id} className="p-3 bg-slate-50/80 hover:bg-slate-100/80 rounded-2xl border border-slate-200/90 transition-colors shadow-2xs flex items-center justify-between gap-2">
+                          <div key={t.id} data-spotlight="true" className="p-3 bg-slate-50/80 hover:bg-slate-100/80 rounded-2xl border border-slate-200/90 scroll-box-lift shadow-2xs flex items-center justify-between gap-2">
                             <div className="min-w-0">
                               <span className="text-xs font-bold text-slate-900 block truncate">{t.title}</span>
                               <span className="text-[10px] font-mono font-bold text-indigo-600 mt-0.5 inline-block">P{t.priority} • {t.estimateMinutes} min</span>

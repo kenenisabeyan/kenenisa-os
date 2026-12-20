@@ -170,8 +170,8 @@ export const AboutPage: React.FC = () => {
       ══════════════════════════════════════════════════════════════════════ */}
       <section className="w-full pt-4 pb-10 sm:pb-14 bg-white relative overflow-x-clip" id="hero">
         {/* Ambient Lighting & Micro-texture */}
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#20B5D6]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute top-1/2 right-0 w-96 h-96 bg-[#FE721D]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="scroll-orb-parallax absolute -top-24 -left-24 w-96 h-96 bg-[#20B5D6]/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="scroll-orb-parallax absolute top-1/2 right-0 w-96 h-96 bg-[#FE721D]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(#20B5D612_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" />
 
         <div className="max-w-[1720px] mx-auto px-4 sm:px-8 lg:px-14 relative z-10">
@@ -196,7 +196,7 @@ export const AboutPage: React.FC = () => {
               <div className="flex flex-nowrap items-center gap-1 xs:gap-1.5 sm:gap-4 pt-1 max-w-[calc(100%-2rem)] sm:max-w-full w-fit">
                 <a
                   href="#principles"
-                  className="shrink-0 px-1.5 xs:px-2.5 sm:px-6 md:px-7 py-1.5 xs:py-2 sm:py-3.5 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-lg shadow-orange-500/20 hover:shadow-orange-500/35 hover:-translate-y-0.5 active:translate-y-0 scroll-box-lift flex items-center justify-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
+                  className="btn-sheen shrink-0 px-1.5 xs:px-2.5 sm:px-6 md:px-7 py-1.5 xs:py-2 sm:py-3.5 bg-[#FE721D] hover:bg-[#e56315] text-white font-extrabold text-[7.5px] xs:text-[9.5px] sm:text-sm tracking-normal sm:tracking-wider uppercase rounded-sm shadow-lg shadow-orange-500/20 hover:shadow-orange-500/35 hover:-translate-y-0.5 active:translate-y-0 scroll-box-lift flex items-center justify-center gap-0.5 xs:gap-1 sm:gap-2 whitespace-nowrap"
                 >
                   <span>EXPLORE WORK</span>
                   <span>▾</span>

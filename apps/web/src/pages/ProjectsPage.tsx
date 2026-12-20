@@ -9,6 +9,7 @@ import { LoadingSkeleton, EmptyStateCard, ErrorStateCard } from '../components/u
 import { useToast } from '../components/ui/Toast.js';
 import { PageAiCopilot } from '../components/ai/PageAiCopilot.js';
 import { getCachedApiData } from '../lib/api-client.js';
+import { runViewTransition } from '../lib/viewTransitions.js';
 
 const PROJECT_BOARD_COLUMNS: {
   status: ProjectStatus;
@@ -285,7 +286,7 @@ export const ProjectsPage: React.FC = () => {
             <div className="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200 shadow-2xs">
               <button
                 type="button"
-                onClick={() => handleSetViewMode('grid')}
+                onClick={() => runViewTransition(() => handleSetViewMode('grid'))}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                   viewMode === 'grid'
                     ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
@@ -300,7 +301,7 @@ export const ProjectsPage: React.FC = () => {
               </button>
               <button
                 type="button"
-                onClick={() => handleSetViewMode('board')}
+                onClick={() => runViewTransition(() => handleSetViewMode('board'))}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold scroll-surface-transition cursor-pointer ${
                   viewMode === 'board'
                     ? 'bg-white text-blue-700 shadow-2xs border border-blue-200/80 font-black'
@@ -424,7 +425,7 @@ export const ProjectsPage: React.FC = () => {
         /* ══════════════════════════════════════════════════════════════════════════
            NOTION-STYLE PROJECT STATUS BOARD VIEW
            ══════════════════════════════════════════════════════════════════════════ */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start overflow-x-auto pb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start overflow-x-auto pb-6 tab-panel-enter stagger-children">
           {PROJECT_BOARD_COLUMNS.map((col) => {
             const colProjects = projectsByStatus[col.status] || [];
             const totalTasks = colProjects.reduce((sum, p) => sum + (p._count?.tasks || 0), 0);
@@ -590,7 +591,7 @@ export const ProjectsPage: React.FC = () => {
         /* ══════════════════════════════════════════════════════════════════════════
            GRID GALLERY VIEW
            ══════════════════════════════════════════════════════════════════════════ */
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 stagger-children">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 tab-panel-enter stagger-children">
           {projects.map((p) => (
             <div
               key={p.id}
